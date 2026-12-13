@@ -4,9 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sujo Rajan - Spiritual Video Library &amp; സത്യപ്രകാശം</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
   /* Date-നു താഴെ വരുന്ന PDF ബട്ടൺ സ്റ്റൈൽ */
 .top-download-pdf-btn {
@@ -26,6 +24,17 @@
     cursor: pointer;
     transition: all 0.2s ease;
 }
+.top-download-pdf-btn:hover {
+    background: rgba(218, 177, 91, 0.25);
+    color: #fff;
+}
+.top-download-pdf-btn svg {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
 /* ഭാഗം 1, ഭാഗം 2, ഭാഗം 3 പ്രാധാന്യം (Section Badges & Highlight Cards) */
 .sp-part-badge {
     display: inline-block;
@@ -39,7 +48,6 @@
     letter-spacing: 0.4px;
     vertical-align: middle;
 }
-
 .sp-part-1-heading {
     margin: 20px 0 12px;
     padding: 10px 14px;
@@ -50,7 +58,6 @@
     font-size: 16px;
     font-weight: 700;
 }
-
 .sp-part-2-box {
     margin: 16px 0 20px;
     padding: 14px 16px;
@@ -80,7 +87,6 @@
 .sp-part-2-list li:last-child {
     margin-bottom: 0;
 }
-
 .sp-part-3-heading {
     margin: 20px 0 8px;
     padding: 10px 14px;
@@ -147,71 +153,129 @@
     color: #fff4d6;
     text-align: center;
 }
-.sp-gb-table-wrap {
-    overflow-x: auto;
-    margin: 14px 0;
-    border-radius: 8px;
-    border: 1px solid rgba(218, 177, 91, 0.4);
+
+/* Menu Button & Slide-Out Transparent Drawer CSS */
+.video-tab-menu-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 38px;
+    height: 35px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(15, 28, 48, 0.94);
+    border: 1px solid rgba(218, 177, 91, 0.55);
+    cursor: pointer;
+    position: relative;
+    z-index: 1005;
+    transition: all 0.2s ease;
 }
-.sp-gb-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 600px;
-    font-size: 13.5px;
-    line-height: 1.55;
+.video-tab-menu-btn:hover {
+    border-color: #f7dfa6;
+    background: rgba(25, 48, 84, 0.98);
 }
-.sp-gb-table th,
-.sp-gb-table td {
-    padding: 10px 12px;
-    border: 1px solid rgba(119, 157, 202, 0.25);
-    vertical-align: middle;
+.video-tab-menu-btn span {
+    display: block;
+    width: 17px;
+    height: 2px;
+    border-radius: 2px;
+    background: #f2d28d;
 }
-.sp-gb-table th {
-    font-weight: 700;
-    text-align: center;
+.sp-trans-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 10, 20, 0.45);
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    pointer-events: auto;
 }
-.sp-gb-table th.gb-h-topic {
-    background: #14233a;
+.sp-trans-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+}
+.sp-trans-window {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(275px, 78vw);
+    padding: 20px 16px;
+    background: rgba(10, 20, 38, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-right: 1px solid rgba(218, 177, 91, 0.55);
+    box-shadow: 6px 0 28px rgba(0, 0, 0, 0.65);
+    z-index: 10001;
+    transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: auto;
+}
+.sp-trans-window.open {
+    transform: translateX(0);
+}
+.sp-trans-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgba(218, 177, 91, 0.3);
+}
+.sp-trans-title {
     color: #f2d28d;
-    width: 18%;
-}
-.sp-gb-table th.gb-h-col2 {
-    background: #1d4ed8;
-    color: #ffffff;
-    width: 41%;
-}
-.sp-gb-table th.gb-h-col3 {
-    background: #d99b26;
-    color: #080d19;
-    width: 41%;
-}
-.sp-gb-table td.gb-c-topic {
-    background: rgba(20, 35, 58, 0.65);
-    color: #f2d28d;
+    font-size: 15px;
     font-weight: 700;
-    text-align: left;
+    letter-spacing: 0.4px;
 }
-.sp-gb-table td.gb-c-col2 {
-    background: rgba(29, 78, 216, 0.16);
-    color: #e2ecff;
-    text-align: center;
+.sp-trans-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(218, 177, 91, 0.45);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f2d28d;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
 }
-.sp-gb-table td.gb-c-col3 {
-    background: rgba(217, 155, 38, 0.18);
-    color: #fff4d6;
-    text-align: center;
-}
-```[cite: 9]
-.top-download-pdf-btn:hover {
+.sp-trans-close:hover {
     background: rgba(218, 177, 91, 0.25);
     color: #fff;
 }
-.top-download-pdf-btn svg {
-    width: 13px;
-    height: 13px;
-    fill: currentColor;
-    flex-shrink: 0;
+.sp-trans-nav-btn {
+    text-decoration: none;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(218, 177, 91, 0.4);
+    background: rgba(16, 31, 56, 0.72);
+    color: #f4e8cd;
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s ease;
 }
+.sp-trans-nav-btn:hover {
+    background: linear-gradient(135deg, rgba(240, 209, 140, 0.25), rgba(29, 52, 87, 0.85));
+    border-color: #f2d28d;
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
 *, *::before, *::after {box-sizing: border-box;}
 html, body {
     width: 100%;
@@ -303,10 +367,10 @@ body {
 }
 .header-line {
     position: absolute;
-    bottom: 34px; /* ഈ ഭാഗത്തെ വാല്യൂ കൂട്ടിയാൽ വര മുകളിലേക്ക് (ടെക്സ്റ്റിനോട് അടുത്ത്) വരും */
+    bottom: 34px;
     left: 50%;
     transform: translateX(-50%);
-    width: 70%; /* സബ്‌ടൈറ്റിലിന്റെ നീളത്തിനനുസരിച്ച് വര നീളാൻ */
+    width: 70%;
     max-width: 320px;
     height: 2px;
     background: linear-gradient(90deg,transparent,#d9b66b,transparent);
@@ -481,12 +545,10 @@ body {
 .content-wrapper.discussions-mode {
     padding-top: 300px;
 }
-
 .library{width:100%;margin:auto}
 .library-heading{margin:0 auto 17px;text-align:center}
 .library-heading h2{margin:0;color:#f0d18c;font-size:21px;font-weight:700}
 .library-heading p{margin:7px 0 0;color:#9eacc1;font-size:13px}
-
 .search-status {
     text-align: center;
     color: #f0d18c;
@@ -616,7 +678,6 @@ body {
 .full-pdf-text p:last-child {
     margin-bottom: 0;
 }
-
 .copy-summary-btn {
     display: inline-flex;
     align-items: center;
@@ -632,6 +693,7 @@ body {
     cursor: pointer;
     transition: all 0.2s ease;
 }
+
 /* PDF Download Button Style */
 .download-pdf-btn {
     display: inline-flex;
@@ -702,7 +764,6 @@ body {
     color: #ffd54f;
     text-shadow: 0 0 10px rgba(255, 213, 79, 0.65);
 }
-
 .video-player{display:none;width:100%;padding:0 0 15px 27px}
 .video-player.show{display:block}
 .video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;border:1px solid rgba(218,177,91,.35);border-radius:8px}
@@ -744,7 +805,6 @@ body {
     overflow: hidden;
     transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
 }
-
 .whatsapp-share-btn::before {
     content: "";
     position: absolute;
@@ -756,12 +816,10 @@ body {
     transform: skewX(-20deg);
     animation: waShimmer 3.5s infinite;
 }
-
 @keyframes waShimmer {
     0% { left: -120%; }
     35%, 100% { left: 160%; }
 }
-
 .whatsapp-share-btn:hover {
     transform: translateY(-2px) scale(1.02);
     box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
@@ -792,7 +850,6 @@ body {
     color: #fff;
     transform: translateY(-1px);
 }
-
 .whatsapp-share-btn svg, .youtube-link svg {
     width: 15px;
     height: 15px;
@@ -879,7 +936,6 @@ body {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-2.5px); }
 }
-
 .library-footer{max-width:1000px;margin:25px auto 5px;padding:17px 10px;text-align:center;border-top:1px solid rgba(218,177,91,.25);color:#899bb3;font-size:12px}
 .library-footer span{color:#d8b66f;font-family:Georgia,serif;letter-spacing:1px}
 @media(max-width:600px){
@@ -911,11 +967,178 @@ body{padding:7px}
 .whatsapp-share-btn, .youtube-link{padding: 6px 12px; font-size: 11.5px;}
 .back-to-top{bottom: calc(50px + env(safe-area-inset-bottom)); right: 16px; width: 46px; height: 46px;}
 }
+
+/* Desktop: Hide 3-line hamburger menu button, show all 3 tabs directly */
+@media (min-width: 651px) {
+    .video-tab-menu-btn {
+        display: none !important;
+    }
+    .mode-tabs-bar {
+        max-width: 720px;
+    }
+}
+
+/* Mobile: Show 3-line hamburger menu button, hide 3rd tab from top bar (accessible via menu) */
+@media (max-width: 650px) {
+    #tabQaBtn {
+        display: none !important;
+    }
+}
+
+/* =========================================================
+   QUESTION & ANSWERS (ചോദ്യോത്തരങ്ങൾ) PAGE DESIGN
+   ========================================================= */
+.qa-controls-box {
+    max-width: 700px;
+    margin: 0 auto 18px;
+}
+.qa-search-wrap {
+    position: relative;
+    margin-bottom: 10px;
+}
+.qa-search-input {
+    width: 100%;
+    padding: 11px 40px 11px 38px;
+    background: rgba(13, 24, 42, 0.96);
+    border: 1px solid rgba(218, 177, 91, 0.5);
+    border-radius: 10px;
+    color: #fff;
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 14px;
+    outline: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.qa-search-input::placeholder {
+    color: #899bb3;
+}
+.qa-search-input:focus {
+    border-color: #f0d18c;
+    box-shadow: 0 0 16px rgba(218, 177, 91, 0.28);
+}
+.qa-cats-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+.qa-card {
+    margin-bottom: 12px;
+    background: linear-gradient(115deg, #14233a, #0e192b);
+    border: 1px solid rgba(119, 157, 202, 0.28);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.28);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.qa-card:hover, .qa-card[open] {
+    border-color: rgba(224, 185, 103, 0.65);
+    box-shadow: 0 7px 22px rgba(0, 0, 0, 0.38);
+}
+.qa-card summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 17px;
+    color: #f4e8cd;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+.qa-card summary::-webkit-details-marker {
+    display: none;
+}
+.qa-q-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+.qa-q-num {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 6px;
+    background: rgba(240, 209, 140, 0.16);
+    border: 1px solid rgba(240, 209, 140, 0.45);
+    color: #f2d28d;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 2px;
+}
+.qa-q-text-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+.qa-cat-badge {
+    align-self: flex-start;
+    padding: 2px 9px;
+    border-radius: 50px;
+    background: rgba(29, 78, 216, 0.22);
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    color: #93c5fd;
+    font-size: 11px;
+    font-weight: 600;
+}
+.qa-answer-body {
+    padding: 15px 18px 16px;
+    border-top: 1px solid rgba(143, 168, 201, 0.18);
+    background: rgba(5, 12, 24, 0.48);
+}
+.qa-answer-box {
+    background: rgba(14, 27, 48, 0.85);
+    border-left: 4px solid #f0d18c;
+    border-radius: 8px;
+    padding: 13px 15px;
+    color: #e6eef8;
+    font-size: 14.2px;
+    line-height: 1.85;
+    margin-bottom: 12px;
+}
+.qa-answer-label {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 2px 10px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #f0d18c, #c5953e);
+    color: #09111e;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+.qa-empty-msg {
+    text-align: center;
+    color: #aebdd1;
+    padding: 28px 12px;
+    font-size: 14px;
+}
+@media (max-width: 600px) {
+    .qa-card summary {
+        padding: 13px 12px;
+        font-size: 14px;
+    }
+    .qa-answer-body {
+        padding: 12px;
+    }
+    .qa-answer-box {
+        font-size: 13.5px;
+        padding: 11px 12px;
+    }
+}
+
 </style>
 </head>
-
 <body>
-
 <div class="header-fixed-shell" id="headerShell">
     <div class="channel-header" id="channelHeader">
         <img class="channel-logo" id="channelLogo"
@@ -927,13 +1150,17 @@ body{padding:7px}
         </div>
         <div class="header-line" id="headerLine"></div>
     </div>
-
-    <!-- Mode Switcher Tabs -->
+    <!-- Mode Switcher Tabs + Menu Button -->
     <div class="mode-tabs-bar">
+        <button type="button" class="video-tab-menu-btn" id="videoTabMenuBtn" title="Menu" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
         <button type="button" class="mode-tab active" id="tabVideosBtn">🎥 വീഡിയോ ലൈബ്രറി</button>
         <button type="button" class="mode-tab" id="tabDiscussionsBtn">📖 ചർച്ച സംഗ്രഹം</button>
+        <button type="button" class="mode-tab" id="tabQaBtn">❓ ചോദ്യോത്തരങ്ങൾ</button>
     </div>
-
     <!-- Fixed Instant Search Bar & Quick Topic Tags (Only visible on Videos tab) -->
     <div class="search-bar-dock" id="searchBarDock">
         <div class="search-container">
@@ -941,14 +1168,13 @@ body{padding:7px}
             <input type="text" id="searchInput" class="search-input" placeholder="വീഡിയോകൾ തിരയുക (ഉദാ: മോക്ഷം, കർമ്മം, കുണ്ഡലിനി )..." aria-label="വീഡിയോകൾ തിരയുക">
             <button type="button" id="searchClear" class="search-clear" title="തിരയൽ മായ്ക്കുക">&times;</button>
         </div>
-
         <!-- Video Quick Topic Tags + Saved Favorites Filter -->
         <div class="quick-tags-bar" id="quickTagsBar">
             <button type="button" class="topic-chip fav-chip" id="favFilterBtn">★ Saved (<span id="favCountBadge">0</span>)</button>
             <button type="button" class="topic-chip" data-tag="മോക്ഷം">മോക്ഷം</button>
             <button type="button" class="topic-chip" data-tag="കുണ്ഡലിനി">കുണ്ഡലിനി</button>
             <button type="button" class="topic-chip" data-tag="കർമ്മം">കർമ്മം</button>
-            <button type="button" class="topic-chip" data-tag="പ്രാർത്ഥന ">പ്രാർത്ഥന </button>
+            <button type="button" class="topic-chip" data-tag="പ്രാർത്ഥന">പ്രാർത്ഥന</button>
             <button type="button" class="topic-chip" data-tag="നെഗറ്റീവ്">നെഗറ്റീവ്</button>
             <button type="button" class="topic-chip" data-tag="വിധി">വിധി </button>
         </div>
@@ -956,28 +1182,45 @@ body{padding:7px}
 </div>
 
 <div class="content-wrapper" id="contentWrapper">
-    
     <!-- SECTION 1: VIDEO LIBRARY -->
     <div id="videosSection">
         <div class="library-heading" id="libraryHeading">
             <h2>വീഡിയോ ലൈബ്രറി</h2>
             <p>ആത്മീയ വിഷയങ്ങളിലുള്ള വീഡിയോകൾ </p>
         </div>
-
         <div id="searchStatus" class="search-status"></div>
         <div class="library" id="library"></div>
     </div>
-
     <!-- SECTION 2: DAILY DISCUSSION SUMMARY (സത്യപ്രകാശം) -->
     <div id="discussionsSection" style="display: none;">
         <div class="library-heading">
             <h2>ചർച്ചാ സംഗ്രഹങ്ങൾ</h2>
             <p>വിഷയത്തിൽ ക്ലിക്ക് ചെയ്ത് സംഗ്രഹവും പൂർണ്ണ പഠനവും വായിക്കുക</p>
         </div>
-
         <div class="library" id="discussionsList"></div>
     </div>
-
+    <!-- SECTION 3: QUESTION ANSWERS (ചോദ്യോത്തരങ്ങൾ) -->
+    <div id="qaSection" style="display: none;">
+        <div class="library-heading">
+            <h2>ചോദ്യോത്തരങ്ങൾ</h2>
+            <p>ആത്മീയ സംശയങ്ങളും അവയ്ക്കുള്ള വ്യക്തമായ ഉത്തരങ്ങളും</p>
+        </div>
+        <div class="qa-controls-box">
+            <div class="qa-search-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="qaSearchInput" class="qa-search-input" placeholder="ചോദ്യങ്ങൾ തിരയുക (ഉദാ: പ്രാർത്ഥന, വചനം, മതം, ജോലി)..." aria-label="ചോദ്യങ്ങൾ തിരയുക">
+                <button type="button" id="qaSearchClear" class="search-clear" title="തിരയൽ മായ്ക്കുക">&times;</button>
+            </div>
+            <div class="qa-cats-bar" id="qaCatsBar">
+                <button type="button" class="topic-chip active" data-qacat="ALL">എല്ലാം</button>
+                <button type="button" class="topic-chip" data-qacat="ആത്മീയത">ആത്മീയത</button>
+                <button type="button" class="topic-chip" data-qacat="മതഗ്രന്ഥങ്ങൾ">മതഗ്രന്ഥങ്ങൾ</button>
+                <button type="button" class="topic-chip" data-qacat="ജീവിതം & തൊഴിൽ">ജീവിതം &amp; തൊഴിൽ</button>
+            </div>
+        </div>
+        <div id="qaStatus" class="search-status"></div>
+        <div class="library" id="qaListContainer"></div>
+    </div>
     <div class="library-footer">
         <span>SUJO RAJAN</span>
         <p>Spiritual Video Library &amp; സത്യപ്രകാശം</p>
@@ -996,17 +1239,105 @@ body{padding:7px}
     </span>
 </button>
 
+<!-- Slide-out Menu Drawer -->
+<div class="sp-trans-backdrop" id="transWindowBackdrop"></div>
+<aside class="sp-trans-window" id="transWindow" aria-label="മെനു വിൻഡോ">
+    <div class="sp-trans-header">
+        <span class="sp-trans-title">Menu</span>
+        <button type="button" class="sp-trans-close" id="closeTransWindowBtn" title="അടയ്ക്കുക">&times;</button>
+    </div>
+    <button type="button" class="sp-trans-nav-btn" id="winBtnVideoLibrary">
+        <span>Video Library</span>
+        <span>🎥</span>
+    </button>
+    <button type="button" class="sp-trans-nav-btn" id="winBtnSamgraham">
+        <span>Samgraham</span>
+        <span>📖</span>
+    </button>
+    <button type="button" class="sp-trans-nav-btn" id="winBtnQuestionAnswers">
+        <span>Question Answers</span>
+        <span>❓</span>
+    </button>
+</aside>
+
 <script>
 /* =====================================================================
-   1. സത്യപ്രകാശം - പഠന സംഗ്രഹങ്ങൾ (MAIN POINTS + CONCLUSION + FULL PDF TEXT)
+0. GOOGLE SHEETS LIVE CONNECTION (ഇവിടെ നിങ്ങളുടെ Google Sheet CSV ലിങ്കുകൾ ചേർക്കുക)
+   - Google Sheets -> File -> Share -> Publish to web -> CSV തിരഞ്ഞെടുത്ത് കിട്ടുന്ന ലിങ്ക് താഴെ ചേർക്കുക.
+   - ലിങ്ക് ഒന്നും ചേർത്തില്ലെങ്കിൽ നിലവിലുള്ള വീഡിയോകളും ചോദ്യോത്തരങ്ങളും തന്നെ കാണിക്കും.
+   ===================================================================== */
+const VIDEOS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTNaS7DwyeSaE5J5I8BZcCFJLwwKsWYlz5VCc1Eyhy1vlAT96gPpXTxUsN31JJ5_1dmIT3LSccw4tnN/pub?gid=0&single=true&output=csv";
+const QA_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTNaS7DwyeSaE5J5I8BZcCFJLwwKsWYlz5VCc1Eyhy1vlAT96gPpXTxUsN31JJ5_1dmIT3LSccw4tnN/pub?gid=1081515408&single=true&output=csv";
+
+function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let field = "";
+    let inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+            if (c === '"' && next === '"') {
+                field += '"';
+                i++;
+            } else if (c === '"') {
+                inQuotes = false;
+            } else {
+                field += c;
+            }
+        } else {
+            if (c === '"') {
+                inQuotes = true;
+            } else if (c === ',') {
+                row.push(field);
+                field = "";
+            } else if (c === '\r' && next === '\n') {
+                row.push(field);
+                rows.push(row);
+                row = [];
+                field = "";
+                i++;
+            } else if (c === '\n' || c === '\r') {
+                row.push(field);
+                rows.push(row);
+                row = [];
+                field = "";
+            } else {
+                field += c;
+            }
+        }
+    }
+    if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+    }
+    return rows;
+}
+
+function extractYouTubeId(input) {
+    if (!input) return "";
+    const str = input.trim();
+    if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
+    const patterns = [
+        /(?:youtu\.be\/|youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/|live\/))([a-zA-Z0-9_-]{11})/
+    ];
+    for (const p of patterns) {
+        const m = str.match(p);
+        if (m) return m[1];
+    }
+    return "";
+}
+
+/* =====================================================================
+1. സത്യപ്രകാശം - പഠന സംഗ്രഹങ്ങൾ (MAIN POINTS + CONCLUSION + FULL PDF TEXT)
    ===================================================================== */
 const dailyDiscussions = [
-
 {
         date: "29 Nov 2026",
         fullDate: "2026 നവംബർ 29, ഞായറാഴ്ച (CLASS - 17)",
         topic: "മതം പറയാതെ എങ്ങനെ ആത്മീയം പറയും?",
-        pdfUrl: "https://github.com/sathyaprakasham/Home/raw/main/%E0%B4%AE%E0%B4%A4%E0%B4%82%20%E0%B4%AA%E0%B4%B1%E0%B4%AF%E0%B4%BE%E0%B4%A4%E0%B5%86%20%E0%B4%8E%E0%B4%99%E0%B5%8D%E0%B4%99%E0%B4%A8%E0%B5%86%20%E0%B4%86%E0%B4%A4%E0%B5%8D%E0%B4%AE%E0%B5%80%E0%B4%AF%E0%B4%82%20%E0%B4%AA%E0%B4%B1%E0%B4%AF%E0%B5%81%E0%B4%82%20%20%E0%B4%AA%E0%B4%A0%E0%B4%A8%E0%B4%97%E0%B5%8D%E0%B4%B0%E0%B4%A8%E0%B5%8D%E0%B4%A5%E0%B4%82%20-%20%E0%B4%95%E0%B5%8D%E0%B4%B2%E0%B4%BE%E0%B4%B8%E0%B5%8D%2017-1.pdf", // ഇവിടെ PDF ലിങ്ക് ചേർക്കാം
+        pdfUrl: "https://github.com/sathyaprakasham/Home/raw/main/%E0%B4%AE%E0%B4%A4%E0%B4%82%20%E0%B4%AA%E0%B4%B1%E0%B4%AF%E0%B4%BE%E0%B4%A4%E0%B5%86%20%E0%B4%8E%E0%B4%99%E0%B5%8D%E0%B4%99%E0%B4%A8%E0%B5%86%20%E0%B4%86%E0%B4%A4%E0%B5%8D%E0%B4%AE%E0%B5%80%E0%B4%AF%E0%B4%82%20%E0%B4%AA%E0%B4%B1%E0%B4%AF%E0%B5%81%E0%B4%82%20%20%E0%B4%AA%E0%B4%A0%E0%B4%A8%E0%B4%97%E0%B5%8D%E0%B4%B0%E0%B4%A8%E0%B5%8D%E0%B4%A5%E0%B4%82%20-%20%E0%B4%95%E0%B5%8D%E0%B4%B2%E0%B4%BE%E0%B4%B8%E0%B5%8D%2017-1.pdf",
         mainPoints: [
             "മതഗ്രന്ഥങ്ങളിലെ ഏകദൈവവും ആശയ ഐക്യവും: ഖുർആൻ, ബൈബിൾ, ഗീത എന്നിവയിലെല്ലാം സ്രഷ്ടാവായ ഏകദൈവത്തെയും അതേ ആശയങ്ങളെയുമാണ് കാണാനാകുന്നത്; വ്യാഖ്യാനങ്ങളിലെ വളച്ചൊടിക്കലുകളാണ് ആശയക്കുഴപ്പങ്ങൾക്ക് കാരണം.",
             "സ്വന്തം മതത്തിലൂടെയുള്ള സമീപനം: കഷ്ടപ്പാടുകളുമായി വരുന്നവരോട് ആദ്യം അവരുടെ സ്വന്തം മതത്തിലൂടെ തന്നെ ശരിയായ ദൈവത്തെ പരിചയപ്പെടുത്തുക; ഏകദൈവബോധം വന്ന ശേഷമേ മറ്റു മതങ്ങളെക്കുറിച്ച് പറയാവൂ.",
@@ -1016,19 +1347,16 @@ const dailyDiscussions = [
         ],
         conclusion: "സ്വന്തം മതത്തിലൂടെയും ദൈവവുമായുള്ള ആഴമായ ബന്ധത്തിലൂടെയും സത്യമായ അറിവും ആത്മീയ ഉണർവും നേടി, തർക്കിക്കാതെ സന്ദേശം കൈമാറി മുന്നോട്ടു പോകുക.",
         fullContentHtml: `<p><strong>സമ്പൂർണ പഠനഗ്രന്ഥം • CLASS - 17</strong><br>തീയതി: 2026 നവംബർ 29, ഞായറാഴ്ച<br><strong>വിഷയം:</strong> മതം പറയാതെ എങ്ങനെ ആത്മീയം പറയും?</p>
-
             <h3 class="sp-part-1-heading"><span class="sp-part-badge">അധ്യായം 1</span> മതഗ്രന്ഥങ്ങൾ വായിക്കുമ്പോൾ</h3>
             <p><strong>മതങ്ങളും ഏകദൈവവും:</strong> മുസ്‌ലീമുകൾ ഖുർആനെയും ക്രിസ്ത്യാനികൾ ബൈബിളിനെയും ഹിന്ദുക്കൾ ഗീതയെയും അടിസ്ഥാനമായി കൊണ്ടുനടക്കുന്നു. ഓരോ മതത്തിൽ പെട്ടവരെയാണ് ക്രിസ്‌ത്യൻ, ഹിന്ദു, മുസ്‌ലീമുകൾ എന്നൊക്കെ പറയുന്നത്. എന്നാൽ ആ ഗ്രന്ഥങ്ങളിലെല്ലാം എഴുതിയിരിക്കുന്നത് സ്രഷ്ടാവായ ഏകദൈവത്തെക്കുറിച്ചാണ്.</p>
             <p><strong>വ്യാഖ്യാനത്തിലെ വ്യതിയാനങ്ങൾ:</strong> ഗ്രന്ഥങ്ങളിൽ ഉള്ളതുപോലെ ജനങ്ങൾക്ക് പറഞ്ഞു കൊടുക്കാൻ ആളുകൾ ഇല്ലാത്തതിനാൽ, ഉള്ളവർ തന്നെ അതിനെ വളച്ചൊടിച്ച് വേറെ രീതിയിൽ ആക്കി ജനങ്ങളെ വഴിതെറ്റിച്ചു. "ഉള്ളതുപോലെ പറഞ്ഞാൽ അവർ വഴിതെറ്റി പോയാലോ? പള്ളിയിൽ വന്നില്ലെങ്കിലോ? വരുമാനം നിന്നു പോയാലോ?" എന്ന ചിന്തയാണ് ജനങ്ങളെ ദൈവത്തെ പുറമെ അന്വേഷിക്കാൻ ഇടയാക്കിയത്.</p>
             <p><strong>ആശയത്തിന്റെ ഐക്യം:</strong> അറിവും ജ്ഞാനവുമെല്ലാം ആ ഗ്രന്ഥങ്ങളിൽ എഴുതി വച്ചിട്ടുണ്ട്. ഏത് ഗ്രന്ഥം വായിച്ചാലും സുജോ സാർ പറയുന്ന കാര്യങ്ങൾ തന്നെയാണ് അതിൽ എഴുതിയിരിക്കുന്നത്- ഖുർആനായാലും ഗീതയായാലും ആശയത്തിൽ വ്യത്യാസമില്ല. അൽപം മനനം ചെയ്തു നോക്കിയാൽ ആശയം അതേപോലെ കാണാനാകും.</p>
             <p><strong>സമീപനം:</strong> ഹിന്ദുവോ ക്രിസ്ത്യാനിയോ ആത്മീയം അന്വേഷിച്ചു വരുമ്പോൾ സ്രഷ്ട‌ാവായ ദൈവത്തെക്കുറിച്ച് വേറെ രീതിയിൽ പറയേണ്ടതില്ല; അവരുടെ കയ്യിലുള്ള ഗ്രന്ഥം വായിച്ച് ശരിയായ രീതിയിൽ വിശദീകരിച്ചു കൊടുത്താൽ മതി.</p>
-
             <h3 class="sp-part-1-heading"><span class="sp-part-badge">അധ്യായം 2</span> മതത്തിലൂടെ പറയണം</h3>
             <p><strong>ആദ്യപടി സ്വന്തം മതത്തിലൂടെ:</strong> ഏതെങ്കിലും മതത്തിൽ പെട്ട ഒരാൾക്ക് കഷ്ടമോ പ്രശ്നമോ അനുഭവപ്പെടുമ്പോൾ, ആ മതത്തിലൂടെ തന്നെ അവരോട് സംസാരിക്കണം. എല്ലാ മതത്തിലും സ്രഷ്‌ടാവായ ദൈവം ഉണ്ട്; ആ മതത്തിലൂടെ ആദ്യം ശരിക്കുള്ള ദൈവത്തെ പരിചയപ്പെടുത്തി കൊടുക്കണം.</p>
             <p><strong>ദൈവത്തിന്റെ വ്യവസ്ഥകൾ:</strong> ദൈവത്തിൽ വിശ്വസിക്കുന്ന ഭക്തർക്ക്, ദൈവം ഭൂമിയിൽ വച്ചിരിക്കുന്ന വ്യവസ്ഥകൾ അവരവരുടെ മതത്തിൽ തന്നെയുണ്ട്:</p>
             <p>• <strong>ഹൈന്ദവ പശ്ചാത്തലം:</strong> ഉപനിഷത്തുകളിലും കഥകളിലും മനുഷ്യൻ്റെ സ്വഭാവങ്ങൾ, മനസ്സ്, സ്നേഹം, ആത്മാർത്ഥത, സത്യസന്ധത എന്നിവയിലൂടെ ദൈവത്തിൻ്റെ മനസ്സും വ്യവസ്ഥകളും കാണാം.<br>• <strong>ബൈബിൾ പശ്ചാത്തലം:</strong> ഇവ മനസ്സിലാകാതിരുന്നതുകൊണ്ടാണ് യേശു ലളിതമായി പറഞ്ഞു കൊടുത്തത്; അതിലും വ്യവസ്ഥകളുണ്ട്.<br>• <strong>ഖുർആൻ പശ്ചാത്തലം:</strong> ഖുർആനിലും വ്യവസ്ഥകളുണ്ട്.</p>
             <p><strong>മറ്റ് മതങ്ങളെക്കുറിച്ച് എപ്പോൾ പറയാം:</strong> ഏത് മതക്കാരനായാലും അവന്റെ മതത്തിലൂടെ തന്നെ കാര്യങ്ങൾ പരിചയപ്പെടുത്തണം. തുടക്കത്തിലേ വേറൊരു മതത്തിന്റെ കാര്യം മുഖവരയിൽ പറയരുത്. സ്വന്തം മതത്തിലൂടെ കാര്യങ്ങൾ മനസ്സിലാക്കി, "എല്ലാ മതത്തിലതും ഒറ്റ ദൈവമല്ലേ" എന്ന ചിന്ത അവനിൽ വരുമ്പോൾ മാത്രമേ മറ്റു മതങ്ങളെക്കുറിച്ച് പറയാവൂ.</p>
-
             <h3 class="sp-part-1-heading"><span class="sp-part-badge">അധ്യായം 3</span> വചനം ഭക്ഷിക്കുക</h3>
             <p><strong>കാണാപ്പാഠമല്ല വേണ്ടത്:</strong> ബൈബിളായാലും ഏത് ഗ്രന്ഥമായാലും കാണാപ്പാഠം പഠിച്ച്, മറ്റുള്ളവർ ചോദിക്കുമ്പോൾ ഉദ്ധരിച്ച് പറയുന്നത് ദൈവത്തിന് ഇഷ്‌ടമില്ലാത്ത കാര്യമാണ്.</p>
             <div class="sp-part-2-box">
@@ -1042,37 +1370,30 @@ const dailyDiscussions = [
             </div>
             <p><strong>ആത്മാവിന്റെ ഉണർവ്:</strong> ഇങ്ങനെ സ്വയം പരിശോധിക്കാൻ തുടങ്ങുമ്പോൾ ആത്മാവ് പതിയെ ഉണർന്നുവരും. ദൈവത്തെ അന്വേഷിച്ച് ഗ്രന്ഥം വായിക്കുമ്പോൾ ദൈവിക കാര്യങ്ങൾ സംസാരിക്കുന്നിടത്ത് ഒരു പ്രത്യേക അനുഭവം ഉണ്ടാകും.</p>
             <p><strong>ഭക്ഷിക്കുക എന്നതിൻറെ അർത്ഥം:</strong> "നീ വചനം ഭക്ഷിക്കുക" എന്നതിനർത്ഥം വചനം മനസ്സിൽ സൂക്ഷിക്കാനോ അറിവ് കാണിക്കാനോ അല്ല; അത് നമ്മുടെ രക്തത്തോട് രക്തമായി മാറണം. ദൈവവുമായി അനുസരിച്ച് മാറാനുള്ള ശ്രമമാണ് അവിടെ നടക്കുന്നത്.</p>
-
             <h3 class="sp-part-1-heading"><span class="sp-part-badge">അധ്യായം 4</span> ആത്മാവ് ഉണരണം</h3>
             <p><strong>ബാഹ്യ ആരാധനയും അറിവില്ലായ്‌മയും:</strong> ക്രിസ്‌ത്യാനികൾ പ്രതിമയുടെയും കുരിശിന്റെയും മുമ്പിൽ പ്രാർത്ഥിക്കുകയും ആരാധന നടത്തുകയും ചെയ്യുന്നത് കൃപയുടെ കാലത്ത് ദൈവം അനുവദിച്ചിരുന്ന കാര്യമാണ്. എന്നാൽ അറിവില്ലായ്‌മ കൊണ്ടും ശരിയായി നടത്താൻ ആളില്ലാത്തതു കൊണ്ടുമാണ് അത് തുടരുന്നത്. പ്രതിമകളിലൊന്നും ഒന്നുമില്ലെന്നും സ്രഷ്‌ടാവായ ദൈവമാണ് ഏകദൈവമെന്നും മനസ്സിലാക്കാൻ ആത്മാവിനെ ഉണർത്തുന്ന ഒരു അനുഭവം/വ്യക്തി ഉണ്ടാകണം.</p>
             <p><strong>സഭയിലെ അവസ്ഥയും വ്യത്യസ്‌ത നിലപാടുകളും:</strong> കത്തോലിക്കാ സഭയിലടക്കം ആത്മാവ് ഉണരാതെ, കൃപയുടെ കാലത്തെപ്പോലെ പറയുന്നതെല്ലാം കേട്ട് മുന്നോട്ടു പോകുന്ന അവസ്ഥയാണ്. ആത്മാവിനെ തിരിച്ചറിയുകയും ദൈവത്തെ അറിയുകയും ചെയ്താൽ ആ രീതിയിൽ തുടരില്ല. ചിലർ അറിവില്ലായ്‌മ കൊണ്ടും, മറ്റു ചിലർ "ഇതിൽ നിന്ന് പോയാൽ എങ്ങനെ ജീവിക്കും, ഇങ്ങനെ തന്നെ പോകാം" എന്ന് കരുതിയുമാണ് അവിടെ നിൽക്കുന്നത്.</p>
-
             <h3 class="sp-part-1-heading"><span class="sp-part-badge">അധ്യായം 5</span> മതമില്ലാതെ എപ്പോൾ സംസാരിക്കാം</h3>
             <p><strong>അടിസ്ഥാന യോഗ്യത:</strong> ഒരാളോട് ഗ്രന്ഥമില്ലാതെയും മതമില്ലാതെയും ആത്മീയം സംസാരിക്കണമെങ്കിൽ സംസാരിക്കുന്ന വ്യക്തിക്ക് ദൈവവുമായി ബന്ധം ഉണ്ടായിരിക്കണം, ദൈവത്തെ അറിഞ്ഞിരിക്കണം, തിരിച്ചറിഞ്ഞിരിക്കണം, ദൈവിക അറിവ് ഉള്ളവനായിരിക്കണം, ദൈവത്താൽ പരിശീലനം ചെയ്യപ്പെട്ടവനായിരിക്കണം.</p>
             <p><strong>ദൈവത്തിന്റെ പ്രകാശം:</strong> സാർ പറയുന്ന കാര്യങ്ങൾ പുസ്‌തകങ്ങൾ പഠിച്ചിട്ടല്ല പറയുന്നത്; ദൈവവുമായുള്ള ബന്ധത്തിൽ നിന്നാണ്. അത്തരം ആഴമായ ബന്ധമുള്ള വ്യക്തി സംസാരിക്കുമ്പോൾ ദൈവത്തിൻറെ പ്രകാശം ഉള്ളിലേക്ക് കടന്നുവന്ന് ആത്മാവിനെ തൊടും.</p>
             <p><strong>ഏറ്റവും വലിയ പഠനം:</strong> വലിയ പാണ്ഡിത്യമോ പഠിപ്പോ ഡോക്ടറേറ്റോ ആവശ്യമില്ല. ദൈവവുമായി സ്നേഹബന്ധത്തിൽ അടുക്കുകയും ദൈവത്തെ തിരിച്ചറിയാനുള്ള കാര്യങ്ങൾ മറ്റുള്ളവർക്ക് പറഞ്ഞു കൊടുക്കുകയുമാണ് ഏറ്റവും വലിയ പഠനം.</p>
-
             <h3 class="sp-part-1-heading"><span class="sp-part-badge">അധ്യായം 6</span> എങ്ങനെ പറഞ്ഞു കൊടുക്കാം</h3>
             <p><strong>സന്ദേശം എത്തിക്കുക എന്ന ദൗത്യം:</strong> പറഞ്ഞു കൊടുക്കാതെ മറ്റുള്ളവർക്ക് അറിയില്ല. "ഞാൻ അത്ര വളർന്നിട്ടില്ലല്ലോ, പറഞ്ഞാൽ തെറ്റിപ്പോയാലോ" എന്ന് കരുതിയാലും, സന്ദേശം അവർക്ക് എങ്ങനെയെങ്കിലും എത്തിച്ചു കൊടുക്കാനുള്ള വഴി നോക്കണം; അത് നമ്മുടെ ഓരോരുത്തരുടെയും ദൗത്യമാണ്.</p>
             <p><strong>തള്ളിക്കളഞ്ഞാൽ എന്തു ചെയ്യണം:</strong> സന്ദേശം എത്തിച്ചു കൊടുക്കുകയോ അയച്ചു കൊടുക്കുകയോ കേൾക്കാൻ പറയുകയോ ചെയ്‌ത ശേഷം അവർ അത് തള്ളിക്കളഞ്ഞാൽ, പിന്നെ നമ്മൾ ഒന്നും ചെയ്യേണ്ടതില്ല; അവരുടെ കാര്യം ദൈവവും ദൂതന്മാരും നോക്കിക്കൊള്ളും.</p>
             <p><strong>അനാവശ്യ പിന്തുടർച്ച വേണ്ട:</strong> അവർ അംഗീകരിച്ചില്ലല്ലോ, ഇനി എന്ത് ചെയ്യണം, വേറെ രീതിയിൽ പറയണോ എന്നൊന്നും ചിന്തിക്കേണ്ട. സന്ദേശം കൈമാറുക, അവർ തള്ളിക്കളഞ്ഞാൽ അതോടെ വിട്ടിട്ട് നമ്മുടെ വഴിക്ക് പോവുക.</p>
-
             <h3 class="sp-part-1-heading"><span class="sp-part-badge">അധ്യായം 7</span> എന്ത് പറഞ്ഞു തുടങ്ങണം</h3>
             <p><strong>കാലഘട്ടത്തിൻ്റെ മാറ്റം (2012-ന് ശേഷമുള്ള മാറ്റം):</strong> ഇത് അന്ത്യകാലമാണ്. 2012 വരെ ശിശുക്കളായി തുടർന്നവരെ പഠിച്ചു വരണമെങ്കിൽ വരട്ടെ എന്നുകരുതി സൗജന്യമായി സംരക്ഷിച്ചിരുന്ന കാലഘട്ടമായിരുന്നു. ഇനി അങ്ങോട്ട് കർക്കശമാണ്; ശിശുത്വത്തിൽ കിടക്കുന്നവർക്കുള്ള സൗജന്യ സംരക്ഷണം പ്രകൃതി കുറച്ചുകൊണ്ടിരിക്കുകയാണ്. അതിനാൽ പ്രകൃതിയുടെ വ്യവസ്ഥ പാലിക്കാതെ തെറ്റി കിടക്കുന്നവർക്ക് കർമ്മഫലങ്ങൾ അനുഭവിക്കേണ്ടി വരും.</p>
             <p><strong>മിണ്ടാതിരിക്കുന്നത് തെറ്റ്:</strong> ചുറ്റുപാടും എല്ലാവർക്കും വിഷയങ്ങളും പ്രശ്നങ്ങളും നിറയുമ്പോൾ, അറിവ് കിട്ടിയ നമ്മൾ മിണ്ടാതിരിക്കുന്നത് ദൈവത്തിന്റെ കണ്ണിൽ തെറ്റാണ്. നമുക്ക് പ്രശ്നം വന്നപ്പോൾ ദൈവം മിണ്ടാതിരുന്നില്ലല്ലോ. "എൻ്റെ കുടുംബവും ഞാനും നന്നായാൽ മതി" എന്ന് വിചാരിക്കുന്നത് ദൈവത്തിന് തെറ്റാണ്; കഷ്ടപ്പെടുന്ന ഏത് മതക്കാരനും അറിവ് കൊടുക്കേണ്ടത് നമ്മുടെ കടമയാണ്. ആരെയും നന്നാക്കാൻ നമുക്ക് അധികാരമില്ലെങ്കിലും അറിവ് കൊടുക്കാം.</p>
             <p><strong>സംഭാഷണം തുടങ്ങേണ്ട വിധം:</strong> പ്രശ്‌നങ്ങളുമായി വരുന്നവരോട് ആദ്യം ചോദിക്കേണ്ടത്: "നിങ്ങൾ എന്തിനാണ് പള്ളിയിലോ അമ്പലത്തിലോ പോകുന്നത്? എന്തിനാണ് പ്രാർത്ഥിക്കാൻ പോകുന്നത്? പ്രാർത്ഥിച്ചിട്ടും എന്തുകൊണ്ട് പ്രശ്‌നം മാറുന്നില്ല? ചിന്തിക്ക്."</p>
             <p><strong>പ്രകൃതിവ്യവസ്ഥയും കർമ്മഫലവും:</strong> നമ്മുടെ വിഷയം ദൈവത്തെ വിളിക്കുകയോ പ്രാർത്ഥിക്കുകയോ അല്ല. നിരീശ്വരവാദിയാണെങ്കിൽ പോലും പ്രകൃതിയുടെ വ്യവസ്ഥ പാലിച്ച് ജീവിച്ചാൽ പ്രശ്‌നങ്ങൾ മാറും, ജീവിതം സന്തോഷമാകും. പ്രവർത്തി നന്നാവാതെ പ്രാർത്ഥനയിൽ ഫലം വരില്ല. ചടങ്ങുപോലെയുള്ള പ്രാർത്ഥനകളിൽ കാര്യമില്ല. ഈ ഭൂമിയിൽ നിറഞ്ഞു നിൽക്കുന്ന ശക്തിയാണ് സ്രഷ്‌ടാവായ ദൈവം-അത് എല്ലായിടത്തും, നിന്നിലും എന്നിലും ജീവജാലങ്ങളിലും ഉണ്ട്. പ്രകൃതിയിൽ മനുഷ്യന് വച്ചിരിക്കുന്ന വ്യവസ്ഥ പാലിച്ചാൽ പ്രശ്നം മാറും.</p>
             <p><strong>ശിക്ഷയല്ല, കർമ്മഫലം:</strong> തെറ്റോ പാപമോ ചെയ്‌താൽ അതിൻ്റെ ഫലം അനുഭവിക്കേണ്ടി വരുമെന്ന് ഖുർആനിലും ബൈബിളിലും പറയുന്നുണ്ട്. ശരിയായ പ്രകൃതിവ്യവസ്ഥ അറിയാത്തതുകൊണ്ടും, ശരിയെന്ന് കരുതി ചെയ്യുന്ന കാര്യങ്ങളിൽ എവിടെയൊക്കെയോ തെറ്റുകൾ ഉള്ളതുകൊണ്ടുമാണ് ഈ കർമ്മഫലം അനുഭവിക്കുന്നത്. ആദ്യം നമ്മുടെ കർമ്മം എവിടെ ശരി, എവിടെ തെറ്റ് എന്ന് കണ്ടെത്തി തിരുത്തണം; അപ്പോൾ പ്രശ്നം പരിഹരിക്കപ്പെടും. നന്മ-തിന്മ ശക്തികളെക്കുറിച്ച് പിന്നീട് പറയാം.</p>
-
             <h3 class="sp-part-1-heading"><span class="sp-part-badge">അധ്യായം 8</span> അറിവ് പകരുമ്പോൾ സൂക്ഷിക്കേണ്ടത്</h3>
             <p><strong>ചോദിക്കുമ്പോൾ മാത്രം കൂടുതൽ പറയുക:</strong> എല്ലാം ഒന്നിച്ചു വളവളാ പറയരുത്. ആദ്യം പറയുമ്പോൾ എതിർ കാഴ്‌ചപ്പാടുകൾ ഉള്ളവർ തിരിച്ചിങ്ങോട്ട് ചോദിക്കും; അവർ ചോദിക്കുമ്പോൾ മാത്രമേ ബാക്കി കാര്യങ്ങൾ പറയാവൂ.</p>
             <p><strong>കളിയാക്കലും പുച്ഛവും നേരിട്ടാൽ:</strong> കഷ്ട്‌ടപ്പെടുന്നവരോട് അനുകമ്പ തോന്നി രക്ഷപ്പെടാനുള്ള വഴി പറഞ്ഞു കൊടുക്കുമ്പോൾ, ദാരിദ്ര്യത്തിലോ വയ്യായ്കയിലോ കിടന്നുകൊണ്ട് തന്നെ നമ്മളെ കളിയാക്കുകയും പുച്ഛിക്കുകയും ചെയ്യുന്നവരുണ്ട്. ആദ്യം കാര്യമായി കേട്ടിട്ട് പിന്നീട് കളിയാക്കിത്തുടങ്ങിയാൽ, അവരെ പഠിപ്പിക്കാനോ തർക്കിക്കാനോ പോകരുത്.</p>
             <p><strong>സമാധാനത്തോടെ വിട്ടേക്കുക:</strong> കളിയാക്കിത്തുടങ്ങിയാൽ ഉടൻ തന്നെ ഇപ്രകാരം പറഞ്ഞ് അവരെ അവരുടെ വഴിക്ക് വിട്ടേക്കണം:<br>"ക്ഷമിക്കണം, നിങ്ങൾ രക്ഷപ്പെടട്ടെ എന്ന് കരുതി പറഞ്ഞതാണ്. നിങ്ങളുടെ വിശ്വാസത്തിൽ തന്നെ തുടർന്നു പോയിക്കോളൂ. അതാണ് നിങ്ങൾക്ക് നല്ലത്, നിങ്ങൾ പറഞ്ഞതാണ് ശരി."</p>
-
             <h3 class="sp-part-1-heading"><span class="sp-part-badge">അധ്യായം 9</span> ഇത് അവസാനത്തെ അവസരം</h3>
             <p><strong>ആളെ പിടിക്കുന്ന രീതി ഇനിയില്ല:</strong> അത്ഭുതങ്ങളും വീരപ്രവർത്തികളും കാണിച്ച് ആളെ പിടിച്ച് കൊണ്ടുവന്ന് മാർഗ്ഗം പറഞ്ഞു കൊടുക്കുന്ന (ക്രിസ്ത്യൻ പെന്തക്കോസ്തുകാർ ചെയ്യുന്നത് പോലെയുള്ള) രീതി ഈ കാലഘട്ടത്തിൽ ഇല്ല.</p>
             <p><strong>അവസാന അവസരം:</strong> ഇതൊരു അവസാനത്തെ അവസരമാണ്. കഷ്‌ടങ്ങളും പ്രശ്നങ്ങളും അനുഭവിക്കുമ്പോൾ, "വേണമെങ്കിൽ രക്ഷപ്പെട്ടോ" എന്ന് പറഞ്ഞ് വഴി കാണിച്ചു കൊടുക്കുകയാണ് ഇപ്പോൾ ചെയ്യുന്നത്. ആരെയും പിടിക്കേണ്ട യാതൊരു ആവശ്യവുമില്ല.</p>
-
             <h3 class="sp-part-3-heading"><span class="sp-part-badge">സംഗ്രഹ പട്ടിക</span> പ്രധാന ആശയങ്ങളും പ്രായോഗിക നിർദ്ദേശങ്ങളും</h3>
             <div class="sp-gb-table-wrap">
                 <table class="sp-gb-table">
@@ -1117,7 +1438,6 @@ const dailyDiscussions = [
                     </tbody>
                 </table>
             </div>
-
             <h3 class="sp-part-3-heading"><span class="sp-part-badge">ചോദ്യോത്തരങ്ങൾ</span> ക്ലാസ് സംഗ്രഹത്തെ അടിസ്ഥാനമാക്കി</h3>
             <p><strong>ചോദ്യം 1: മതഗ്രന്ഥങ്ങളിൽ എഴുതിയിരിക്കുന്ന കാര്യങ്ങളിൽ എന്തുകൊണ്ടാണ് ആശയക്കുഴപ്പങ്ങൾ ഉണ്ടായത്?</strong><br><span class="sp-part-badge">ഉത്തരം:</span> ഗ്രന്ഥങ്ങളിൽ ഉള്ളതുപോലെ ജനങ്ങൾക്ക് പറഞ്ഞു കൊടുക്കാൻ ആളുകൾ ഇല്ലാത്തതിനാൽ, ഉള്ളവർ തന്നെ അതിനെ വളച്ചൊടിച്ച് വേറെ രീതിയിൽ ആക്കി ജനങ്ങളെ വഴിതെറ്റിച്ചതാണ് കാരണം. ഉള്ളതുപോലെ പറഞ്ഞാൽ ജനങ്ങൾ വഴിതെറ്റി പോയാലോ, പള്ളിയിൽ വന്നില്ലെങ്കിലോ, വരുമാനം നിന്നു പോയാലോ എന്ന ചിന്തയാണ് ഇതിന് പിന്നിൽ പ്രവർത്തിച്ചത്.</p>
             <p><strong>ചോദ്യം 2: മറ്റൊരു മതത്തിൽ പെട്ട ഒരാളോട് ആദ്യം തന്നെ മറ്റു മതങ്ങളെക്കുറിച്ച് സംസാരിക്കാമോ?</strong><br><span class="sp-part-badge">ഉത്തരം:</span> പാടില്ല. ഏത് മതക്കാരനായാലും അവന്റെ മതത്തിലൂടെ തന്നെ കാര്യങ്ങൾ പരിചയപ്പെടുത്തി കൊടുക്കണം. അവൻ ആ മതത്തിലൂടെ കാര്യങ്ങൾ മനസ്സിലാക്കി, എല്ലാ മതത്തിലതും ഒറ്റ ദൈവമല്ലേ എന്ന ചിന്ത വരുമ്പോൾ മാത്രമേ അടുത്ത മതങ്ങളെക്കുറിച്ച് പറയാവൂ.</p>
@@ -1129,7 +1449,7 @@ const dailyDiscussions = [
         date: "26 Nov 2026",
         fullDate: "2026 നവംബർ 26, വ്യാഴാഴ്ച (CLASS - 16)",
         topic: "ഈ യുഗത്തിലെ ദൈവസഭ",
-        pdfUrl: "https://github.com/sathyaprakasham/Home/raw/main/%E0%B4%88%20%E0%B4%AF%E0%B5%81%E0%B4%97%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%BF%E0%B4%B2%E0%B5%86%20%E0%B4%A6%E0%B5%88%E0%B4%B5%E0%B4%B8%E0%B4%AD%20-%20%E0%B4%AA%E0%B4%A0%E0%B4%A8%E0%B4%97%E0%B5%8D%E0%B4%B0%E0%B4%A8%E0%B5%8D%E0%B4%A5%E0%B4%82%20(Class%2016)%20(1).pdf", // ഇവിടെ PDF ലിങ്ക് ചേർക്കാം
+        pdfUrl: "https://github.com/sathyaprakasham/Home/raw/main/%E0%B4%88%20%E0%B4%AF%E0%B5%81%E0%B4%97%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%BF%E0%B4%B2%E0%B5%86%20%E0%B4%A6%E0%B5%88%E0%B4%B5%E0%B4%B8%E0%B4%AD%20-%20%E0%B4%AA%E0%B4%A0%E0%B4%A8%E0%B4%97%E0%B5%8D%E0%B4%B0%E0%B4%A8%E0%B5%8D%E0%B4%A5%E0%B4%82%20(Class%2016)%20(1).pdf",
         mainPoints: [
             "തിരഞ്ഞെടുപ്പിന്റെ സ്വാതന്ത്ര്യം: ആരെയും നിർബന്ധിച്ച് നന്നാക്കാനാവില്ല; ശരിയും തെറ്റും പകർന്നു കൊടുക്കാം, സ്വീകരിക്കണോ വേണ്ടയോ എന്നത് ഓരോ വ്യക്തിയുടെയും സ്വന്തം തിരഞ്ഞെടുപ്പാണ്.",
             "ദൈവവുമായുള്ള സമ്പർക്കം (ആത്മീയ സമ്പർക്കം): നന്മയിലേക്ക് വളരാനുള്ള പ്രാരംഭ ഘട്ടമാണ് ദൈവവുമായുള്ള ബന്ധം. ഉള്ളിലെ അനുഭൂതിയും തിന്മയോടുള്ള വിമുഖതയും ഇതിലൂടെ തിരിച്ചറിയാം; തുടക്കക്കാർക്ക് സ്വപ്നകഥകളിലൂടെയും (ഉപനിഷത്ത് രീതി) വളർച്ചയ്ക്ക് ശേഷം നേരിട്ടുള്ള ഉൾശബ്ദത്തിലൂടെയും മറുപടി ലഭിക്കും.",
@@ -1139,12 +1459,10 @@ const dailyDiscussions = [
         ],
         conclusion: "ഈ എല്ലാ ആത്മീയ നിയോഗങ്ങളും കൃത്യമായി നിറവേറ്റി മുന്നോട്ടു പോകുന്നതിനുള്ള അടിസ്ഥാന യോഗ്യത ദൈവവുമായുള്ള നിരന്തര സമ്പർക്കം ഉണ്ടാക്കിയെടുക്കുക എന്നതാണ്. സമ്പർക്കത്തിലൂടെ ലഭിക്കുന്ന ഉൾക്കാഴ്ചയും വ്യക്തതയും വഴിയാണ് ഓരോ വ്യക്തിയും തന്റെ ആത്മാവിന്റെ ദൗത്യം പൂർത്തിയാക്കുന്നത്.",
         fullContentHtml: `<p><strong>പഠന സംഗ്രഹം • CLASS - 16</strong><br>2026 നവംബർ 26, വ്യാഴാഴ്ച<br><strong>വിഷയം:</strong> ഈ യുഗത്തിലെ ദൈവസഭ<br>ആത്മീയ സമ്പർക്കം, വ്യക്തിഗത ദൗത്യങ്ങൾ, സഭയുടെ ലക്ഷ്യങ്ങൾ, ദൈവിക നിയോഗങ്ങൾ എന്നിവയെക്കുറിച്ചുള്ള സമഗ്ര പഠനഗ്രന്ഥം</p>
-
             <div class="sp-part-2-box">
                 <h3 class="sp-part-2-heading"><span class="sp-part-badge">ആമുഖ തത്ത്വം</span> തിരഞ്ഞെടുപ്പിൻ്റെ സ്വാതന്ത്ര്യം</h3>
                 <p>ഒരു വ്യക്തിയെ നിർബന്ധിച്ച് നന്നാക്കിയെടുക്കുക എന്നത് എളുപ്പമുള്ള കാര്യമല്ല, അത് സാധ്യവുമല്ല. എന്നാൽ, ഒരാൾ നന്നായി വരാനായി നമുക്ക് കഴിയുന്നത്ര അറിവുകൾ പകർന്നു നൽകാനും, ഏതാണ് ശരി ഏതാണ് തെറ്റ് എന്ന് പറഞ്ഞു കൊടുക്കാനും സാധിക്കും. അത് സ്വീകരിച്ച് നന്നാവണോ അതോ വിട്ടുകളയണോ എന്നത് പൂർണ്ണമായും ആ വ്യക്തിയുടെ സ്വന്തം തിരഞ്ഞെടുപ്പാണ്.</p>
             </div>
-
             <h3 class="sp-part-1-heading"><span class="sp-part-badge">ഭാഗം 1</span> ദൈവവുമായുള്ള സംഭാഷണം (ആത്മീയ സമ്പർക്കം)</h3>
             <p>ദൈവവുമായി ഒരു സമ്പർക്കം ലഭിക്കുക എന്നത് ആത്മീയ ജീവിതത്തിൻ്റെ പ്രാരംഭ ഘട്ടവും ഒരു പ്രത്യേക അവസ്ഥയുമാണ്. വെറുതെ ലഭിക്കുന്ന ഒന്നല്ല ഇത്; മറിച്ച്, നമ്മൾ കൂടുതൽ നന്മയുള്ളവരായി മാറാൻ വേണ്ടിയാണ് ദൈവം ഈ സമ്പർക്കം നൽകുന്നത്. ഈ ബന്ധം ലഭിച്ചു കഴിഞ്ഞാൽ മാത്രമേ നമ്മുടെ ജീവിതത്തിലെ ബാക്കിയുള്ള പ്രശ്‌നങ്ങളും തടസ്സങ്ങളും തിരിച്ചറിഞ്ഞ് കൂടുതൽ നന്മയിലേക്ക് വളരാൻ സാധിക്കുകയുള്ളൂ.</p>
             <h4>സമ്പർക്കം തിരിച്ചറിയുന്ന രീതി</h4>
@@ -1153,14 +1471,12 @@ const dailyDiscussions = [
             <h4>സ്വപ്നകഥകളും ഉപനിഷത്ത് രീതിയും</h4>
             <p>നമ്മൾ ദൈവത്തോട് ഒരു വിഷയത്തെക്കുറിച്ച് സംശയം ചോദിക്കുമ്പോൾ, അന്ന് രാത്രി ഒരു സ്വപ്നത്തിലൂടെ ദൈവം നമുക്കൊരു കഥ കാണിച്ചുതരും. നമ്മൾ ചോദിച്ച ചോദ്യവുമായി ബന്ധപ്പെട്ട ഉത്തരമായിരിക്കും ആ കഥയിലുണ്ടാവുക. ദൈവം എപ്പോഴും നമ്മളോട് ഇടപെടുന്നത് കഥാരൂപേണയാണ്; ഇതിനെയാണ് 'ഉപനിഷത്ത്' എന്ന് പറയുന്നത്. അതായത്, സാങ്കൽപ്പികമായി നിർമ്മിച്ച കഥകളിലൂടെയാണ് തുടക്കത്തിൽ മറുപടി ലഭിക്കുന്നത്.</p>
             <p>കൊച്ചുകുട്ടികൾക്ക് കഥകൾ പറഞ്ഞു മനസ്സിലാക്കിക്കൊടുക്കുന്നത് പോലെയാണ് തുടക്കക്കാർക്ക് സ്വപ്‌നകഥകളിലൂടെ സന്ദേശം ലഭിക്കുന്നത്. ആത്മീയമായി നല്ല വളർച്ച പ്രാപിച്ചു കഴിയുമ്പോൾ മാത്രമേ ഉള്ളിലെ ആത്മാവിലൂടെ നേരിട്ട് ശബ്‌ദരൂപേണ ഉത്തരങ്ങൾ ലഭിച്ചു തുടങ്ങുകയുള്ളൂ. ഈ കഥകളുടെ അർത്ഥവും തത്ത്വവും മനസ്സിലാക്കി ജീവിതത്തിൽ പ്രാവർത്തികമാക്കി മുന്നോട്ടു പോകാനാണ് ദൈവവുമായുള്ള സമ്പർക്കം അനിവാര്യമാകുന്നത്.</p>
-
             <h3 class="sp-part-1-heading"><span class="sp-part-badge">ഭാഗം 2</span> ഈ യുഗത്തിലെ ദൈവസഭയുടെ പ്രത്യേകതകൾ</h3>
             <p>ബൈബിളിൽ 'പുതിയ സഭ'യെക്കുറിച്ചും 'പുതിയ ആകാശം പുതിയ ഭൂമി' എന്ന പുതിയ കാലഘട്ടത്തെക്കുറിച്ചും പ്രതിപാദിക്കുന്നുണ്ട്. ഈ പുതിയ കാലഘട്ടം തന്നെയാണ് 'സത്യയുഗം' എന്നറിയപ്പെടുന്നത്. യോഹന്നാനും, യേശുവിനും നൂറ്റാണ്ടുകൾക്ക് മുൻപുള്ള പ്രവാചകന്മാർക്കും ദൈവം ഈ സത്യം വെളിപ്പെടുത്തിക്കൊടുത്തിട്ടുണ്ട്.</p>
             <p><strong>മതപരമായ കെട്ടുപാടുകളില്ല:</strong> ഈ പുതിയ സഭയിൽ പരമ്പരാഗത മതപരമായ ചടങ്ങുകളോ, പ്രത്യേക അമ്പലങ്ങളോ പള്ളികളോ ഇല്ല. ദൈവം സകലരുടെയും ഉള്ളിൽ പ്രകാശമായും ചൈതന്യമായും വസിക്കുന്നു എന്നതാണ് ഇതിന്റെ അടിസ്ഥാനം.</p>
             <p><strong>എല്ലാവർക്കും ദൈവവുമായി സമ്പർക്കം:</strong> ഈ സഭയിലെ എല്ലാ അംഗങ്ങൾക്കും ദൈവവുമായി നേരിട്ട് സമ്പർക്കം ഉണ്ടായിരിക്കും. സമ്പർക്കം ലഭിക്കാത്തവർ ആ ആത്മീയ തലത്തിലേക്ക് എത്തിയിട്ടില്ല എന്നാണ് അർത്ഥം.</p>
             <p><strong>മാർഗ്ഗനിർദ്ദേശവും വ്യക്തതയും:</strong> ഓരോരുത്തരും ഭാവിയിൽ എന്ത് ചെയ്യണം, എങ്ങനെ ചെയ്യണം എന്നുള്ള വ്യക്തിപരമായ കാര്യങ്ങളെല്ലാം ദൈവം അവർക്ക് തന്നെ നേരിട്ട് പറഞ്ഞു കൊടുക്കും. എന്നാൽ തുടക്കക്കാർക്ക് ലഭിക്കുന്ന സന്ദേശങ്ങളിൽ വ്യക്തതക്കുറവുണ്ടെങ്കിൽ, സുജോ സാർ ഈ ഗ്രൂപ്പിനെ നയിക്കുന്നത് പോലെയുള്ള ഗുരുക്കന്മാരുമായോ, ആത്മീയമായി ഉയർച്ച പ്രാപിച്ച സഹപ്രവർത്തകരുമായോ അവ പങ്കുവെച്ച് വ്യക്തത നേടാവുന്നതാണ്.</p>
             <p><strong>സഭയിലെ തുല്യത (ശരീരവും അവയവങ്ങളും):</strong> പൗലോസ് അപ്പോസ്ത‌ലൻ ഉപമിച്ചതുപോലെ, ക്രിസ്‌തു തലയും നമ്മൾ ആ ശരീരത്തിലെ അവയവങ്ങളുമാണ്. കാലിനോ കണ്ണിനോ ഒരു വേദന വന്നാൽ ശരീരം മുഴുവൻ അത് അറിയുകയും കൈകൾ സഹായത്തിനെത്തുകയും ചെയ്യുന്നത് പോലെ, സഭയിൽ ആരും വലിയവരോ ചെറിയവരോ അല്ല. എല്ലാവർക്കും തുല്യ അവകാശവും സ്ഥാനവുമാണുള്ളത്.</p>
-
             <h3 class="sp-part-3-heading"><span class="sp-part-badge">ഭാഗം 3</span> വ്യക്തിഗത ദൗത്യം തിരിച്ചറിയുക</h3>
             <p>ദൈവം ഓരോ വ്യക്തിക്കും ഓരോ പ്രത്യേക ദൗത്യവും ജോലിയും നൽകിയാണ് ഈ ഭൂമിയിലേക്ക് അയച്ചിരിക്കുന്നത്. ഓരോരുത്തരുടെയും സ്വഭാവവും പ്രവർത്തന രീതിയും അവരുടെ ദൗത്യത്തിനനുസരിച്ചായിരിക്കും.</p>
             <div class="sp-gb-table-wrap">
@@ -1187,14 +1503,12 @@ const dailyDiscussions = [
                 </table>
             </div>
             <p>മറ്റുള്ളവരുടെ പ്രകൃതത്തെ മാറ്റാൻ ശ്രമിക്കാതെ, ദൈവം നമുക്ക് ഏൽപ്പിച്ചു തന്നിരിക്കുന്ന മേഖല ഏതാണെന്ന് തിരിച്ചറിഞ്ഞ് നമ്മുടെ ഡ്യൂട്ടി കുറ്റമറ്റതായി ചെയ്‌തു കാണിക്കുക എന്നതാണ് പ്രധാനം.</p>
-
             <h3 class="sp-part-3-heading"><span class="sp-part-badge">ഭാഗം 4</span> ദൈവസഭയുടെ പ്രധാന ലക്ഷ്യങ്ങൾ</h3>
             <p>ഈ കൂട്ടായ്മയിലുള്ളവർ ഘട്ടം ഘട്ടമായി പൂർത്തീകരിക്കേണ്ട പ്രധാന ലക്ഷ്യങ്ങൾ താഴെ പറയുന്നവയാണ്:</p>
             <p><strong>1. അടുത്ത തലമുറയെ വാർത്തെടുക്കുക:</strong> മറ്റുള്ളവരുടെ മക്കളെ നന്നാക്കുന്നതിനേക്കാൾ ഉപരിയായി, സഭയിലുള്ള ഓരോരുത്തരും സ്വന്തം മക്കളെയും തലമുറയെയും നല്ല മാർഗ്ഗത്തിൽ വളർത്തിയെടുക്കുക എന്നതാണ് മുഖ്യ ലക്ഷ്യം. ഗ്രൂപ്പിലുള്ള 50 പേരുടെ 100 മക്കൾ നന്നായി വളരുമ്പോൾ, സഭയ്ക്കകത്ത് തന്നെ അടുത്ത തലമുറ സ്വാഭാവികമായി വികസിക്കും.</p>
             <p><strong>2. അന്വേഷിക്കുന്നവർക്ക് ജ്ഞാനം പകരുക:</strong> പുറമേ അറിവ് അന്വേഷിച്ചു നടക്കുന്നവർക്ക് ഈ സത്യങ്ങൾ പറഞ്ഞു കൊടുക്കുക. ആകാംക്ഷയോടെ സ്വീകരിക്കുന്നവർക്ക് കൂടുതൽ അറിവ് നൽകുക. എന്നാൽ തർക്കിക്കുകയും മറുതലിക്കുകയും ചെയ്യുന്നവരെ അപ്പോൾ തന്നെ വിട്ടുകളയുക. ജീവിതത്തിൽ കഷ്ടപ്പാടുകളും തടസ്സങ്ങളും വർദ്ധിക്കുമ്പോൾ അവർ സത്യം അന്വേഷിച്ച് തിരികെ വരും; അതുവരെ കാത്തിരിക്കുക.</p>
             <p><strong>3. ഭൗതികവും കുടുംബപരവുമായ ക്രമീകരണം:</strong> സ്വന്തം വ്യാപാരം, സാമ്പത്തിക കാര്യങ്ങൾ എന്നിവ ശരിയാക്കുക. വീട്ടിൽ വഴക്കുകളും അസ്വസ്ഥതകളും ഉണ്ടെങ്കിൽ അവ പരിഹരിച്ച് സ്നേഹത്തിലും സമാധാനത്തിലും ജീവിക്കുക.</p>
             <p><strong>4. ആത്മീയ വളർച്ചയും തുടർ ദൗത്യങ്ങളും:</strong> സ്വപ്‌നങ്ങളിലൂടെയും ദർശനങ്ങളിലൂടെയും ലഭിക്കുന്ന അറിവുകൾ ഉൾക്കൊണ്ട് സ്വയം നന്നാവുക. വ്യക്തിപരമായ ജീവിതം ഒരു നിലയിൽ എത്തുമ്പോൾ മാത്രമേ, ദൈവത്തിനു വേണ്ടി ചെയ്യേണ്ട അടുത്ത വലിയ കാര്യങ്ങൾ ദൈവം വെളിപ്പെടുത്തി നൽകുകയുള്ളൂ.</p>
-
             <h3 class="sp-part-3-heading"><span class="sp-part-badge">ഭാഗം 5</span> ദൈവസഭയിലെ പ്രത്യേക നിയോഗങ്ങൾ (വരങ്ങൾ)</h3>
             <p>ദൈവവുമായി സമ്പർക്കം സ്ഥാപിച്ച് ആത്മീയ വളർച്ച പ്രാപിച്ച വ്യക്തികൾക്ക് സഭയുടെ പ്രവർത്തനങ്ങൾക്കായി ദൈവം ആറ് പ്രധാന നിയോഗങ്ങൾ നൽകുന്നുണ്ട്:</p>
             <div class="sp-gb-table-wrap">
@@ -1240,10 +1554,8 @@ const dailyDiscussions = [
                     </tbody>
                 </table>
             </div>
-
             <p><strong>സംഗ്രഹം:</strong> ഈ എല്ലാ ആത്മീയ നിയോഗങ്ങളും കൃത്യമായി നിറവേറ്റി മുന്നോട്ടു പോകുന്നതിനുള്ള അടിസ്ഥാന യോഗ്യത ദൈവവുമായുള്ള നിരന്തര സമ്പർക്കം ഉണ്ടാക്കിയെടുക്കുക എന്നതാണ്. സമ്പർക്കത്തിലൂടെ ലഭിക്കുന്ന ഉൾക്കാഴ്‌ചയും വ്യക്തതയും വഴിയാണ് ഓരോ വ്യക്തിയും തന്റെ ആത്മാവിന്റെ ദൗത്യം പൂർത്തിയാക്കുന്നത്.</p>`
     },
-
 {
         date: "24 Nov 2026",
         fullDate: "2026 നവംബർ 24, ചൊവ്വാഴ്ച (CLASS - 15)",
@@ -1341,21 +1653,17 @@ const dailyDiscussions = [
                 </table>
             </div>
              <h3 class="sp-part-3-heading"><span class="sp-part-badge">ഭാഗം 4</span>  സാധാരണക്കാരുടെ സംശയങ്ങളും ഉത്തരങ്ങളും</h3>
-            
             <p><strong>1. ഞാൻ ധാരാളം പ്രാർത്ഥിക്കുകയും ആത്മീയ പുസ്‌തകങ്ങൾ വായിക്കുകയും ചെയ്യുന്ന ആളാണ്. എന്നിട്ടും എനിക്ക് മനസ്സമാധാനമോ ആത്മീയ വളർച്ചയോ തോന്നാത്തത് എന്തുകൊണ്ടാണ് ?</strong><br><span class="sp-part-badge"> ഉത്തരം:</span> നമ്മുടെ ദൈനംദിന ജീവിതത്തിലെ അടിസ്ഥാന ഉത്തരവാദിത്തങ്ങൾ (കുടുംബത്തോടുള്ള കടമ, തൊഴിലിലെ സത്യസന്ധത, മറ്റുള്ളവരോടുള്ള നീതി) കൃത്യമായി പാലിക്കാതെ എത്ര പ്രാർത്ഥിക്കുകയോ വായിക്കുകയോ ചെയ്‌തിട്ടും കാര്യമില്ല. കൂടാതെ, വായിച്ച അറിവുകൾ ജീവിതത്തിൽ പ്രാവർത്തികമാക്കാതെ തലച്ചോറിൽ മാത്രം ശേഖരിക്കുന്നത് മനസ്സിന് ഭാരമുണ്ടാക്കും. ചെറിയ കാര്യങ്ങളിൽ സത്യസന്ധത പാലിച്ചു തുടങ്ങുമ്പോൾ തന്നെ മാറ്റം അനുഭവപ്പെടും.</p>
             <p><strong>2. ആത്മീയതയിൽ വളരണമെങ്കിൽ വീട്ടുകാരെയും സ്വത്തുക്കളെയും ഉപേക്ഷിച്ച് ദരിദ്രനായി ജീവിക്കണോ?</strong><br><span class="sp-part-badge"> ഉത്തരം:</span> ഒരിക്കലും വേണ്ട. 'ആത്മാവിൽ ദരിദ്രർ' എന്നാൽ സ്വത്തുക്കൾ ഉപേക്ഷിക്കുക എന്നല്ല, മറിച്ച് 'ഉള്ളതൊന്നും എൻ്റേതല്ല, എല്ലാം ദൈവം തന്നതാണ്, ഞാൻ വെറുമൊരു സൂക്ഷിപ്പുകാരൻ മാത്രമാണ്' എന്ന മനോഭാവത്തോടെ ജീവിക്കുക എന്നതാണ്. സമ്പത്തുണ്ടായിരിക്കെ തന്നെ അഹങ്കാരമില്ലാതെ, എളിമയോടെ ജീവിക്കുന്നവർക്ക് കുടുംബത്തോടൊപ്പം നിന്ന് തന്നെ ആത്മീയ ഉന്നതിയിൽ എത്താം.</p>
             <p><strong>3. മറ്റൊരാളുടെ കീഴിൽ ജോലി ചെയ്യുന്നവർക്ക് ആത്മീയമായി വളരാൻ കഴിയില്ലേ?</strong><br><span class="sp-part-badge"> ഉത്തരം:</span> ജോലി ചെയ്യുന്നതിലല്ല പ്രശ്‌നം, ആ ജോലിയിൽ കള്ളത്തരങ്ങളും അനീതിയും ചെയ്യേണ്ടി വരുന്നതിലാണ്. മേലധികാരി പറയുന്ന കള്ളത്തരങ്ങൾക്ക് കൂട്ടുനിൽക്കേണ്ടി വരുമ്പോൾ നമ്മുടെ ആത്മാവ് മലിനമാകും. സത്യസന്ധമായി ജോലി ചെയ്യാൻ സാധിക്കുന്ന സാഹചര്യമാണെങ്കിൽ കുഴപ്പമില്ല; എന്നാൽ തെറ്റ് ചെയ്യാൻ നിർബന്ധിതമാകുന്ന സാഹചര്യമാണെങ്കിൽ, ആത്മീയ വളർച്ച ആഗ്രഹിക്കുന്നവർക്ക് അവിടെ തുടരാൻ സാധിക്കില്ല.</p>
             <p><strong>4. ദൈവത്തെക്കുറിച്ച് കൂടുതൽ അറിയാൻ ആഴത്തിലുള്ള ആത്മീയ ഗ്രന്ഥങ്ങളും രഹസ്യങ്ങളും അന്വേഷിക്കുന്നത് തെറ്റാണോ?</strong><br><span class="sp-part-badge"> ഉത്തരം:</span> അടിസ്ഥാനപരമായ നന്മകളും ജീവിതചിട്ടകളും ഉറപ്പിക്കാതെ നേരിട്ട് വലിയ രഹസ്യങ്ങൾ തേടിപ്പോകുന്നത് അപകടമാണ്. പ്രാഥമിക വിദ്യാഭ്യാസമില്ലാത്ത കുട്ടി ശസ്ത്രക്രിയ ചെയ്യാൻ ശ്രമിക്കുന്നത് പോലെ അത് മാനസിക തകർച്ചയ്ക്ക് കാരണമാകും. വലിയ ഗ്രന്ഥങ്ങളേക്കാൾ, സ്വന്തം ജീവിതത്തിൽ ദൈവം നൽകുന്ന ചെറിയ അനുഭവങ്ങളെ തിരിച്ചറിഞ്ഞ് നന്ദിയോടെ ജീവിക്കുന്നതാണ് യഥാർത്ഥ ആത്മീയത.</p>
             <p><strong>5. കഠിനമായ നിയമങ്ങൾ പാലിക്കാൻ കഴിയാത്ത ഒരു സാധാരണക്കാരന് എങ്ങനെയാണ് സ്വർഗ്ഗരാജ്യത്തിന് യോഗ്യനാകാൻ കഴിയുക?</strong><br><span class="sp-part-badge"> ഉത്തരം:</span> പിതാവായ ദൈവത്തെ പൂർണ്ണ ഹൃദയത്തോടെ സ്നേഹിക്കുക എന്നതാണ് ഏറ്റവും ലളിതമായ വഴി. ദൈവത്തെ ആത്മാർത്ഥമായി സ്നേഹിക്കുകയും തെറ്റ് ചെയ്യാൻ ഭയപ്പെടുകയും ചെയ്യുന്ന ഒരാളിൽ എല്ലാ നിയമങ്ങളും സ്വാഭാവികമായി പൂർത്തീകരിക്കപ്പെടും. അവർക്ക് ഭൂമിയിൽ തന്നെ സ്വർഗ്ഗതുല്യമായ സമാധാനം ലഭിക്കും.</p>`
     },
-
-
-
 {
         date: "22 Nov 2026",
         fullDate: "2026 നവംബർ 22, ഞായറാഴ്ച",
         topic: "ദൈവത്തിൻ്റെ അദ്‌ഭുതവും, പിശാചിൻ്റെ അദ്‌ഭുതവും",
-        pdfUrl: "https://github.com/sathyaprakasham/Home/raw/main/%E0%B4%B8%E0%B4%AE%E0%B4%97%E0%B5%8D%E0%B4%B0%20%E0%B4%AA%E0%B4%A0%E0%B4%A8%E0%B4%97%E0%B5%8D%E0%B4%B0%E0%B4%A8%E0%B5%8D%E0%B4%A5%E0%B4%82_%20%E0%B4%A6%E0%B5%88%E0%B4%B5%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%BF%E0%B4%A8%E0%B5%8D%E0%B4%B1%E0%B5%86%20%E0%B4%85%E0%B4%A6%E0%B5%8D_%E0%B4%AD%E0%B5%81%E0%B4%A4%E0%B4%B5%E0%B5%81%E0%B4%82%2C%20%E0%B4%AA%E0%B4%BF%E0%B4%B6%E0%B4%BE%E0%B4%9A%E0%B4%BF%E0%B4%A8%E0%B5%8D%E0%B4%B1%E0%B5%86%20%E0%B4%85%E0%B4%A6%E0%B5%8D_%E0%B4%AD%E0%B5%81%E0%B4%A4%E0%B4%B5%E0%B5%81%E0%B4%82%20.pdf", // ഇവിടെ PDF-ന്റെ ലിങ്ക് നൽകാം
+        pdfUrl: "https://github.com/sathyaprakasham/Home/raw/main/%E0%B4%B8%E0%B4%AE%E0%B4%97%E0%B5%8D%E0%B4%B0%20%E0%B4%AA%E0%B4%A0%E0%B4%A8%E0%B4%97%E0%B5%8D%E0%B4%B0%E0%B4%A8%E0%B5%8D%E0%B4%A5%E0%B4%82_%20%E0%B4%A6%E0%B5%88%E0%B4%B5%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%BF%E0%B4%A8%E0%B5%8D%E0%B4%B1%E0%B5%86%20%E0%B4%85%E0%B4%A6%E0%B5%8D_%E0%B4%AD%E0%B5%81%E0%B4%A4%E0%B4%B5%E0%B5%81%E0%B4%82%2C%20%E0%B4%AA%E0%B4%BF%E0%B4%B6%E0%B4%BE%E0%B4%9A%E0%B4%BF%E0%B4%A8%E0%B5%8D%E0%B4%B1%E0%B5%86%20%E0%B4%85%E0%B4%A6%E0%B5%8D_%E0%B4%AD%E0%B5%81%E0%B4%A4%E0%B4%B5%E0%B5%81%E0%B4%82%20.pdf",
         mainPoints: [
             "അദ്ഭുതമല്ല അറിവാണ്: തെറ്റായ ചിന്തകളും കർമ്മങ്ങളും മാറ്റി ശരിയായ തിരിച്ചറിവ് ഉണ്ടാകുമ്പോൾ തിന്മകൾ വിട്ടുമാറി പ്രശ്നങ്ങൾ പരിഹരിക്കപ്പെടുന്നു; അതാണ് പലപ്പോഴും അദ്ഭുതമായി അനുഭവപ്പെടുന്നത്.",
             "അദ്ഭുതങ്ങളുടെ ഉദ്ദേശവും ഇന്നത്തെ അവസ്ഥയും: ശിശുക്കളെ ദൈവത്തിലേക്ക് ആകർഷിക്കാൻ യേശുവിലൂടെ ആരംഭിച്ച രീതിക്ക് പകരമായി ഇന്ന് 95 ശതമാനത്തോളം ആളുകളും പൈശാചിക അദ്ഭുതങ്ങളിൽ കുടുങ്ങിക്കിടക്കുന്നു; ദൈവം ഇനി അദ്ഭുതം കാണിച്ച് ആളെപ്പിടിക്കുന്ന രീതി കുറച്ചുകൊണ്ടുവരുകയാണ്.",
@@ -1366,7 +1674,6 @@ const dailyDiscussions = [
         fullContentHtml: `💠<strong>CLASS – 14 <br>2026 നവംബർ 22, ഞായറാഴ്ച<br><strong>വിഷയം :</strong> ദൈവത്തിൻ്റെ അദ്‌ഭുതവും, പിശാചിൻ്റെ അദ്‌ഭുതവും</p>
             <h4>അദ്ഭുതമല്ല അറിവാണ്</h4>
             <img src="https://github.com/sathyaprakasham/Home/raw/main/93a98050-cda8-45c8-8b41-75780092b4a4.jpg" alt="വിവരണം" style="width:100%; max-width:650px; height:auto; display:block; margin:14px auto; border-radius:14px;">
-
             <p>നമ്മുടെ ജീവിതത്തിലെ ചില പ്രശ്നങ്ങളോ വിഷയങ്ങളോ ചിലപ്പോൾ രോഗങ്ങളോ, എന്തെങ്കിലും വളരെ നാളുകൾ കൊണ്ടേ അനുഭവിച്ചുകൊണ്ടിരിക്കുന്നത് ആയിരിക്കാം. ഇതിന്റെ പിന്നിൽ ഒരു കാരണം കാണും. ആ കാരണം കൊണ്ടായിരിക്കും പൈശാചിക ശക്തികൾ അല്ലെങ്കിൽ ദൈവത്തിന്റെ ശിക്ഷയുടെ ശക്തികൾ മുഖാന്തരം ഈ സംഗതി നമ്മളിലേക്ക് വന്നുകൊണ്ടിരിക്കുന്നത്. കർമ്മം സമനില ചെയ്തുകൊണ്ടിരിക്കുകയാണ്. നമ്മൾ എന്തിലോ തെറ്റി സഞ്ചരിക്കുന്നു. ഇപ്പോഴും തെറ്റായിട്ട് ചിന്തിച്ചുകൊണ്ടിരിക്കുന്നു. നമ്മുടെ ചിന്താഗതി മൊത്തം തെറ്റായിരിക്കാം. അതിന്റെ ഫലമായിട്ട് നിരന്തരം കഷ്ടം നമ്മൾ അനുഭവിച്ചുകൊണ്ടേ ഇരിക്കണം. കാരണം, കർമ്മം തെറ്റിക്കൊണ്ടിരിക്കുകയല്ലേ. നമ്മളുടെ കാഴ്ചപ്പാട് തെറ്റിയാൽ, ചെയ്ത കർമ്മം തെറ്റും. ഈ അറിവുകൾ കിട്ടി ഇങ്ങനെ കാര്യങ്ങളൊക്കെ നമ്മൾ മനസ്സിലാക്കി. ചിലപ്പോൾ ഒരു സുപ്രഭാതത്തിൽ ഒരു നിമിഷം കൊണ്ടായിരിക്കും നമുക്ക് പറ്റിക്കൊണ്ടിരുന്ന ഈ മണ്ടത്തരത്തിന് ഒരു ബോധം വരുന്നത്. "അയ്യോ ഇത് ഇങ്ങനെ ആയല്ലോ! അപ്പോൾ ഇതല്ലേ ശരി! അപ്പോൾ ഞാൻ ചെയ്തുകൊണ്ടിരുന്നത് തെറ്റല്ലേ! അല്ലെങ്കിൽ ഞാൻ ചിന്തിച്ചുകൊണ്ടിരുന്ന എന്റെ കാഴ്ചപ്പാട് തെറ്റല്ലേ!" എന്ന് ചിലപ്പോൾ ഒരു നിമിഷം കൊണ്ടായിരിക്കും നമുക്ക് ഒരു ചിന്ത കയറുന്നത്. നമ്മളിൽ ഈ ചിന്ത സംഭവിക്കുന്ന സമയത്ത് അതുവരെയുള്ള തിന്മകൾ നമ്മളെ അപ്പോൾ തന്നെ വിട്ടു പോകും. കാരണം നമ്മൾ ശരിയായി. പെട്ടെന്ന് നമ്മുടെ പ്രശ്നങ്ങളും കാര്യങ്ങളും എല്ലാം പരിഹരിക്കപ്പെടുന്നതായിട്ട് തോന്നും. അത് അദ്‌ഭുതമായിട്ട് നമുക്ക് തോന്നൽ ഉണ്ടാവുകയാണ് ചെയ്യുന്നത്.</p>
             <h4>അദ്ഭുതം എന്തിനായിരുന്നു?</h4>
             <img src="https://github.com/sathyaprakasham/Home/raw/main/5c10867b-165d-4150-a186-f9b13ea881d1.jpg" alt="വിവരണം" style="width:100%; max-width:650px; height:auto; display:block; margin:14px auto; border-radius:14px;">
@@ -1398,7 +1705,7 @@ const dailyDiscussions = [
         date: "19 Nov 2026",
         fullDate: "2026 നവംബർ 19, വ്യാഴാഴ്ച (CLASS – 13)",
         topic: "സാഹചര്യങ്ങൾ, നിയമങ്ങൾ പാലിക്കാൻ അനുവദിക്കുന്നില്ല ... എന്ത് ചെയ്യും?",
-        pdfUrl: "", // ഇവിടെ PDF-ന്റെ ലിങ്ക് നൽകാം (ഉദാഹരണത്തിന് archive.org അല്ലെങ്കിൽ github ലിങ്ക്)
+        pdfUrl: "",
         mainPoints: [
             "ഉള്ളിലെ നെഗറ്റീവുകളും കുടുംബബന്ധങ്ങളും: നിയമം പാലിക്കാൻ തടസ്സമാകുന്നത് പുറം സാഹചര്യങ്ങളല്ല, നമ്മുടെ ഉള്ളിലുള്ള അഹങ്കാരവും ദേഷ്യവും പോലുള്ളവയാണ്. ആത്മാർത്ഥവും മറയില്ലാത്തതുമായ സ്നേഹത്തിലൂടെ കുടുംബബന്ധങ്ങളെയും പങ്കാളിയെയും ശരിയായ വഴിയിലേക്ക് കൊണ്ടുവരാം.",
             "വളർത്തുമൃഗങ്ങളും വൃത്തിയും: വളർത്തുമൃഗങ്ങൾക്ക് വീടിന് പുറത്ത് പ്രത്യേക കൂട് വേണം, മക്കൾക്ക് കൊടുക്കുന്ന സ്ഥാനം നൽകരുത്. വീട് ദിവസവും തൂത്ത് വൃത്തിയാക്കുക, തുണികൾ കൂട്ടിയിടാതെ കഴുകുക, കിടക്ക മടക്കിയിടുക തുടങ്ങിയ ചെറിയ ചട്ടങ്ങൾ പാലിക്കുന്നത് നെഗറ്റീവ് ശക്തികളെ അകറ്റും.",
@@ -1413,7 +1720,6 @@ const dailyDiscussions = [
             <p>ഭർത്താക്കന്മാരെ നമ്മൾ ആത്മാർത്ഥതയായി സ്നേഹിക്കാനായിട്ട് പഠിക്കുക. ഇപ്പോ തന്നെ പലരും പറയുന്നത്, വഴക്ക്ക് ഉണ്ടാകാതിരിക്കാൻ ഒത്തുതീർപ്പ് ചെയ്തു പോകുന്നത് പോലെ, രണ്ടുപേരും രണ്ടു രീതിയിൽ നിൽക്കുന്നു. ഒരാൾ ശരിയായ വഴിയിൽ നിൽക്കുന്നു. വേറെ ആൾ തെറ്റി നിൽക്കുന്നു. അങ്ങനെ വരുമ്പോൾ, രണ്ടുപേർക്കും യോജിച്ചു പോകാനായിട്ട് ബുദ്ധിമുട്ടാണ്. എന്നാൽ പോലും, തിരിച്ചറിവ് നേടിയ നമ്മൾ ആ വ്യക്തിയെ നമ്മുടെ അടുത്തേക്ക് ചേർക്കണം., സ്നേഹിക്കുക. ആത്മാർത്ഥമായിട്ട് ആ വ്യക്തിയോട് സ്നേഹം കാണിക്കുക. അയാൾ വന്നിട്ട് ഇതാണ് ശരി ഇങ്ങനെയൊക്കെയാണ് എന്നൊക്കെ പറഞ്ഞാൽ പോലും, "ശരി നിങ്ങൾ പറയുന്നതിൽ എന്തോ ഒരു ന്യായമുണ്ട് ഒരു ശരിയുണ്ട്" എന്നും പറഞ്ഞുകൊണ്ട്, അവിടെ രണ്ടു രീതിയിൽ പോകാതെ ഒളിച്ചും മറച്ചും ഇല്ലാതെ, എല്ലാം തുറന്ന് കാട്ടുന്ന ഒരു സ്നേഹം ആ വ്യക്തിക്ക് മനസ്സിലാകണം. നമ്മുടെ അടുത്തു നിന്ന് ഒരു ഒരു മറയും ഇല്ലാത്ത സ്നേഹമാണ് എന്നുള്ളത് അവർക്ക് മനസ്സിലാകുന്ന രീതിയിൽ നമ്മൾ ഇടപെടണം. ഇങ്ങനെയൊക്കെ ചെയ്തു വരുമ്പോഴേക്കും, ഒരുപാട് കുടുംബ പ്രശ്നങ്ങൾ പരിഹരിക്കാനാകും. ശരിക്കും പറഞ്ഞാൽ തുടക്കത്തിൽ, ഇങ്ങനെ ഇരിക്കുന്ന ആൾ, അയാളെ എത്ര സ്നേഹിച്ചാലും മനസ്സിലാകുന്നില്ല, എന്ന് വരും. പക്ഷെ, സ്വാഭാവികമായിട്ട് എല്ലാ ദിവസവും നമ്മുടെ ജീവിത പങ്കാളി അല്ലേ? ആത്മീയമായിട്ടും ശാരീരികമായിട്ടും നമ്മളോട് അത്രയധികം അടുത്ത് ഇടപെടുന്ന ഒരു വ്യക്തിയല്ലേ? അപ്പോൾ, ആ വ്യക്തിയെ നമ്മൾ പൂർണ്ണമായിട്ട് സ്നേഹിക്കാൻ പഠിക്കുക. സ്നേഹിച്ചു വരുമ്പോൾ വേണമെങ്കിൽ നോക്കിക്കോളൂ; ഒരുപാട് പ്രശ്നങ്ങൾ അവിടെ ഇല്ലാതെയാകും. ഇത് മക്കൾ കാണും. മക്കളോട് സ്നേഹമാണ് എല്ലാത്തിലും വലുത് എന്ന് പറയും. മക്കൾക്കും അത് മനസ്സിലാക്കി. അവരും ആ രീതിയിൽ ഉയർന്നു വരും. പക്ഷേ നമ്മൾ ഇവിടെ ഒരു ചെറിയ പ്രശ്നം വന്നാലും, അതെങ്ങനെ ശരിയാവും? ഇതല്ലേ ശരി? എന്നും പറഞ്ഞ് നമ്മൾ ജയിക്കാൻ വേണ്ടി നിൽക്കും. "എന്റെ ഭാഗത്താണ് ശരിയുള്ളത്. നിന്റെ ഭാഗത്ത് തെറ്റ്. നീ ഇങ്ങോട്ട് വരിക." എന്നും പറഞ്ഞ് നമ്മൾ നിൽക്കരുത്. ശരിയാണ്.. എന്നാൽ പോലും, ഇങ്ങനെയുള്ള ആ വ്യക്തിയെ നമ്മളിലോട്ട് വരുത്താൻ വേണ്ടി നമ്മൾ ശരി - തെറ്റ് പറഞ്ഞു നിൽക്കുന്നത് കൊണ്ട് ഒന്നും ആവില്ല. സ്നേഹം കൊണ്ട് ഒരു വ്യക്തിയെ നമുക്ക് കീഴ്പ്പെടുത്താൻ പറ്റും. അത് വെറുതെയുള്ള സ്നേഹമല്ല. ആത്മാർത്ഥതമായിട്ടുള്ള സ്നേഹം കൊണ്ട് നമുക്ക് ആരെയും നമ്മുടെ വഴിക്ക് കൊണ്ടുവരാൻ പറ്റും.</p>
             <h4>മൃഗങ്ങളെ വളർത്തുമ്പോൾ</h4>
             <img src="https://github.com/sathyaprakasham/Home/raw/main/ffc0d7b9-8f87-471e-bbfc-ca0790be146e.jpg" alt="വിവരണം" style="width:100%; max-width:650px; height:auto; display:block; margin:14px auto; border-radius:8px;">
-
             <p>വളർത്തു മൃഗങ്ങളെ വളർത്തുന്നതിൽ കുഴപ്പമൊന്നുമില്ല. വീട്ടിലിട്ട് വളർത്തുക എന്ന് പറഞ്ഞാൽ, അതിന് അതിന്റെതായ പ്രത്യേക ഒരു കൂട് വീടിന് പുറത്ത് വേണം. നമ്മളുടെ കട്ടിലിലോ നമ്മുടെ കസേരയിലൊ ഇങ്ങനെയുള്ള കാര്യങ്ങളിൽ ഒന്നും അനുവാദം കൊടുക്കരുത്. വീട്ടിന് അകത്തോട്ട് വരുന്നു ഇരിക്കുന്നു പോകുന്നു എന്ന് പറഞ്ഞാൽ കുഴപ്പമൊന്നുമില്ല. നമ്മൾ കഴിക്കുന്ന മേശയിൽ നിന്നും വീഴുന്ന എച്ചിൽ പട്ടിക്ക് കഴിക്കുന്നണ്ടല്ലോ എന്നൊരു ചോദ്യം ചോദിക്കുന്നായിട്ട് ബൈബിളിൽ തന്നെ പറയുന്നുണ്ട്. പക്ഷെ ഒരിക്കലും മേശയിലോ നമ്മുടെ തോളിലോ നമ്മുടെ മടിയിലോ ഇരുന്ന് നമ്മളോടൊപ്പം ആഹാരം കഴിച്ചാൽ തലം മാറിപ്പോകും. ശരിയായ ഒരു തലത്തിലേക്ക് നമ്മൾ വളർത്തുമങ്ങളെ കൊണ്ടുപോയാൽ അത് തിന്മയല്ല. അത് നല്ലത് തന്നെയാണ്. പണ്ടേ പട്ടിയൊക്കെ പ്രവാചകരുടെ കൂടെ ഉള്ളതായിട്ട് പലയിടത്തും പറയുന്നുണ്ട്. പക്ഷേ അതിന് നൽകുന്ന സ്ഥാനമാണ് പ്രശ്നം. നമ്മൾ മക്കൾക്ക് കൊടുക്കുന്ന സ്ഥാനം ഒരിക്കലും മൃഗങ്ങൾക്ക് കൊടുക്കരുത്. അത്രയേ ഉള്ളൂ.</p>
             <p>ആത്മീയമായിട്ട് വളർന്നവർ ആ വീട്ടിൽ ഉണ്ടെങ്കിൽ, അവർ സ്നേഹത്തിൽ വളർത്തിയിട്ട് അതിനെ പെട്ടെന്ന് പുറത്താക്കിയാൽ അത് പുറത്തിരന്ന് കരയും. അവർക്ക് വിഷമം വരും. എന്തായാലും നമുക്ക് മനസ്സിലായി ഇതിനെ വീട്ടിൽ കേറ്റി വളർത്തികൂടാ എന്ന്. കുറച്ചു കുറച്ചായിട്ട് ഒരു ദിവസം ഒരു മണിക്കൂർ പുറത്ത്, രണ്ടു മണിക്കൂർ പിന്നെ പുറത്തിട്ട് കളിക്കുക. അങ്ങനെ പതിയെ പതിയെ ആയി അതിനെ പുറത്താക്കാനായിട്ട് ശ്രമിക്കണം. അല്ലെങ്കിൽ ഒറ്റയടിക്ക് അതിനെ പുറത്തിട്ട് കതക അടക്കുക... അങ്ങനെ ഒന്നും ചെയ്യാൻ പറ്റില്ല. എല്ലാം സാവധാനമായിട്ടേ ചെയ്തു പോകാൻ പറ്റുകയുള്ളൂ.</p>
             <h4>വൃത്തിയും വെടിപ്പും</h4>
@@ -1443,7 +1749,7 @@ const dailyDiscussions = [
         date: "17 Nov 2026",
         fullDate: "2026 നവംബർ 17, ചൊവ്വാഴ്ച",
         topic: "വിഗ്രഹാരാധനയും മരിച്ചവരോടുള്ള ആരാധനയും (Part-2)",
-        pdfUrl: "https://github.com/sathyaprakasham/Home/raw/main/%E0%B4%B5%E0%B4%BF%E0%B4%97%E0%B5%8D%E0%B4%B0%E0%B4%B9%E0%B4%BE%E0%B4%B0%E0%B4%BE%E0%B4%A7%E0%B4%A8%E0%B4%AF%E0%B5%81%E0%B4%82%20%E0%B4%AE%E0%B4%B0%E0%B4%BF%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%B5%E0%B4%B0%E0%B5%8B%E0%B4%9F%E0%B5%81%E0%B4%B3%E0%B5%8D%E0%B4%B3%20%E0%B4%86%E0%B4%B0%E0%B4%BE%E0%B4%A7%E0%B4%A8%E0%B4%AF%E0%B5%81%E0%B4%82%20-%20%E0%B4%B8%E0%B4%AE%E0%B4%97%E0%B5%8D%E0%B4%B0%20%E0%B4%AA%E0%B4%A0%E0%B4%A8%20%E0%B4%97%E0%B5%8D%E0%B4%B0%E0%B4%A8%E0%B5%8D%E0%B4%A5%E0%B4%82.pdf", // ഇവിടെ PDF-ന്റെ ലിങ്ക് നൽകാം (ഉദാഹരണത്തിന് archive.org അല്ലെങ്കിൽ github ലിങ്ക്)
+        pdfUrl: "https://github.com/sathyaprakasham/Home/raw/main/%E0%B4%B5%E0%B4%BF%E0%B4%97%E0%B5%8D%E0%B4%B0%E0%B4%B9%E0%B4%BE%E0%B4%B0%E0%B4%BE%E0%B4%A7%E0%B4%A8%E0%B4%AF%E0%B5%81%E0%B4%82%20%E0%B4%AE%E0%B4%B0%E0%B4%BF%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%B5%E0%B4%B0%E0%B5%8B%E0%B4%9F%E0%B5%81%E0%B4%B3%E0%B5%8D%E0%B4%B3%20%E0%B4%86%E0%B4%B0%E0%B4%BE%E0%B4%A7%E0%B4%A8%E0%B4%AF%E0%B5%81%E0%B4%82%20-%20%E0%B4%B8%E0%B4%AE%E0%B4%97%E0%B5%8D%E0%B4%B0%20%E0%B4%AA%E0%B4%A0%E0%B4%A8%20%E0%B4%97%E0%B5%8D%E0%B4%B0%E0%B4%A8%E0%B5%8D%E0%B4%A5%E0%B4%82.pdf",
         mainPoints: [
             "എന്താണ് വിഗ്രഹങ്ങൾ?: ഒഴിവാക്കാൻ പറ്റില്ല എന്നോ സ്ഥിരമായി വേണമെന്നോ മനസ്സിൽ കരുതി കടിച്ചുപിടിക്കുന്ന വ്യക്തികളോ, സാധനങ്ങളോ, ശീലങ്ങളോ, ആഗ്രഹങ്ങളോ വിഗ്രഹങ്ങളായി മാറും.",
             "എന്തിനാണ് വിഗ്രഹങ്ങൾ?: ആത്മീയതയുടെ പ്രാരംഭഘട്ടത്തിൽ ശിശുക്കൾക്ക് അടിസ്ഥാന കാര്യങ്ങൾ മനസ്സിലാക്കാൻ നിറപ്പകിട്ടുള്ള ചിത്രങ്ങളും വിഗ്രഹങ്ങളും അനുവദിച്ചിരുന്നുവെങ്കിലും, വളർച്ച നേടിയ ശേഷം അവിടെത്തന്നെ തങ്ങിനിൽക്കുന്നത് ശരിയല്ല.",
@@ -1483,7 +1789,7 @@ const dailyDiscussions = [
         date: "15 Nov 2026",
         fullDate: "2026 നവംബർ 15, ഞായറാഴ്ച",
         topic: "വിഗ്രഹാരാധനയും മരിച്ചവരോടുള്ള ആരാധനയും (Part-1)",
-        pdfUrl: "https://raw.githubusercontent.com/sathyaprakasham/Home/refs/heads/main/%E0%B4%86%E0%B4%A4%E0%B5%8D%E0%B4%AE%E0%B5%80%E0%B4%AF%20%E0%B4%AC%E0%B4%B2%E0%B4%B5%E0%B5%81%E0%B4%82%20%E0%B4%B8%E0%B4%A4%E0%B5%8D%E0%B4%AF%E0%B4%BE%E0%B4%B0%E0%B4%BE%E0%B4%A7%E0%B4%A8%E0%B4%AF%E0%B5%81%E0%B4%82%20-%20%E0%B4%8F%E0%B4%95%E0%B5%80%E0%B4%95%E0%B5%83%E0%B4%A4%20%E0%B4%B8%E0%B4%AE%E0%B4%97%E0%B5%8D%E0%B4%B0%20%E0%B4%AA%E0%B4%A0%E0%B4%A8%20%E0%B4%97%E0%B5%8D%E0%B4%B0%E0%B4%A8%E0%B5%8D%E0%B4%A5%E0%B4%82.pdf", // ഇവിടെ നിങ്ങളുടെ പുതിയ PDF-ന്റെ Raw ലിങ്ക് നൽകാം (ഉദാഹരണത്തിന് archive.org അല്ലെങ്കിൽ github ലിങ്ക്)
+        pdfUrl: "https://raw.githubusercontent.com/sathyaprakasham/Home/refs/heads/main/%E0%B4%86%E0%B4%A4%E0%B5%8D%E0%B4%AE%E0%B5%80%E0%B4%AF%20%E0%B4%AC%E0%B4%B2%E0%B4%B5%E0%B5%81%E0%B4%82%20%E0%B4%B8%E0%B4%A4%E0%B5%8D%E0%B4%AF%E0%B4%BE%E0%B4%B0%E0%B4%BE%E0%B4%A7%E0%B4%A8%E0%B4%AF%E0%B5%81%E0%B4%82%20-%20%E0%B4%8F%E0%B4%95%E0%B5%80%E0%B4%95%E0%B5%83%E0%B4%A4%20%E0%B4%B8%E0%B4%AE%E0%B4%97%E0%B5%8D%E0%B4%B0%20%E0%B4%AA%E0%B4%A0%E0%B4%A8%20%E0%B4%97%E0%B5%8D%E0%B4%B0%E0%B4%A8%E0%B5%8D%E0%B4%A5%E0%B4%82.pdf",
         mainPoints: [
             "വിഗ്രഹാരാധന: ദൈവവുമായുള്ള ഉടമ്പടി തെറ്റിച്ച് ദൈവത്തിൽ നിന്ന് അകലുമ്പോഴാണ് മനുഷ്യൻ വിഗ്രഹങ്ങളുടെ പുറകെ പോകുന്നത്; വിഗ്രഹങ്ങൾക്ക് മുമ്പിൽ പ്രാർത്ഥിക്കുന്നതും വിഗ്രഹമായി കരുതി ചെയ്യുന്ന കാര്യങ്ങളും വിഗ്രഹാരാധനയിൽ പെടുന്നു.",
             "മരിച്ചവരോടുള്ള ആരാധന: മരിച്ചുപോയവരെ എപ്പോഴും മനസ്സിൽ ഓർക്കുന്നതും, അവരുടെ സാധനങ്ങളും ഫോട്ടോയും സൂക്ഷുവെച്ച് ഇഷ്ടമുള്ളവ വാങ്ങിവെച്ച് ആരാധിക്കുന്നതും തെറ്റായ രീതിയാണ്.",
@@ -1507,12 +1813,11 @@ const dailyDiscussions = [
             <p>നമുക്ക് മാർഗ്ഗനിർദ്ദേശത്തിൽ മരിച്ചവരെ - മരിച്ച ആത്മാക്കളെ ദൈവം ഉപയോഗിക്കും. പക്ഷേ, ആത്മാക്കൾ ഭൂമിയിൽ വിശുദ്ധരായിട്ട് ദൈവത്തിന്റെ ദൗത്യം ഒക്കെ ചെയ്തു നടന്ന യോഗീശ്വരന്മാർ, ആ ഒരു തലത്തിൽ ഉള്ളവരായിരിക്കും. ശിർഡി സായിബാബ ഒക്കെ ശരിക്കും ജീവിച്ചിരുന്നപ്പോഴും ആത്മീയ വളർച്ചയും ശിഷ്യരെയും ആ ഒരു തലത്തിൽ ജീവിച്ച ആത്മാക്കളാണ്. മരണശേഷം ആ ആത്മാക്കൾ ഇങ്ങനെ സഹായിക്കും. അതിൽ തെറ്റൊന്നുമില്ല. അത് ശരിയാണ്.</p>
             <p>മദർ മേരി എന്തെങ്കിലും പ്രാർത്ഥിക്കുമ്പോൾ അത്ഭുതങ്ങളും കാര്യങ്ങളും ഒക്കെ ചെയ്യുന്നു എന്നൊക്കെ പറയുന്നതിന് പിന്നിൽ വാസ്തവം ഉണ്ടോ എന്ന് ആരോ ചോദിച്ചു. മദർ മേരി ജീവിച്ചിരുന്നപ്പോഴും ഒരു അത്ഭുതം ചെയ്തിട്ടില്ല. ആ ആത്മാവിന് മരണശേഷവും ഒരു അത്ഭുതവും ചെയ്യാനും പറ്റില്ല. കാരണം, അറിവില്ലാത്ത കാര്യം എങ്ങനെ ചെയ്യും? പിന്നെ മദർ മേരിക്ക് ഒരു ഗുണം ഉണ്ടെന്ന് വച്ചു കഴിഞ്ഞാൽ, യേശു ചെയ്തതുപോലെ, യേശുവിനു വേണ്ടി ദൈവത്തോട് പ്രാർത്ഥിച്ചതുപോലെ, നമുക്ക് വേണ്ടി ശുപാർശ്ശ ചെയ്യാൻ സാധ്യതയുണ്ട്. അതിപ്പോൾ, മദർ മേരി എന്നല്ല ഭൂമിയിൽ വിശുദ്ധരായിട്ട് മരിച്ച ആത്മാക്കളെല്ലാം ശരിക്കും ആ ദൈവത്തിന്റെ കൂടെയുണ്ട് എന്നൊരു കണക്കുണ്ട്. അപ്പോൾ, അവർക്ക് ശുപാർശ്ശ ചെയ്യാം. പക്ഷെ അവിടെയും ഒരു കുഴപ്പം. ആര് ദൈവത്തിന്റെ നിയമങ്ങൾ പാലിക്കുന്നു, അല്ലെങ്കിൽ ദൈവത്തോട് ആത്മാർത്ഥത, സത്യസന്ധത, നീതി, അങ്ങനെയൊക്കെ അവരുടെ ഇഷ്ടം അനുസരിച്ച് ജീവിക്കുന്നവർക്ക് വേണ്ടിയേ അവർ ശൂപാർശ്ശ ചെയ്യുകയുള്ളൂ. ഉദാഹരണത്തിന്, നിങ്ങളോട് നിങ്ങളുടെ ജോലിസ്ഥലത്ത് ഒരാളെ ശുപാർശ്ശ ചെയ്യാൻ ചോദിക്കുകയാണ്. അയാളാണെങ്കിൽ ലഹരിക്ക് അടിമ. അല്ലെങ്കിൽ ചില മോഷണങ്ങളൊക്കെ ഉള്ള ഒരാൾ. അല്ലെങ്കിൽ സ്വഭാവം അത്ര ശരിയല്ല. അങ്ങനെ ഒരാൾക്ക് വേണ്ടി നിങ്ങൾ നിങ്ങളുടെ സ്ഥാപനത്തിന്റെ മുതലാളിക്ക് ശുപാർശ്ശ ചെയ്യുമോ? നിങ്ങൾക്ക് ബോധിക്കണ്ടേ? എങ്കിലല്ലേ ശുപാർശ്ശ ചെയ്യുകയുള്ളൂ?</p>`
     },
-
 {
         date: "12 Nov 2026",
         fullDate: "2026 നവംബർ 12, വ്യാഴാഴ്ച",
         topic: "ദൈവത്തോടുള്ള ഭയം, ഭക്തി, ബഹുമാനം എങ്ങനെ?",
-        pdfUrl: "https://raw.githubusercontent.com/sathyaprakasham/Home/main/%E0%B4%AA%E0%B4%A0%E0%B4%A8%20%E0%B4%B8%E0%B4%82%E0%B4%97%E0%B5%8D%E0%B4%B0%E0%B4%B9%E0%B4%82%20-%20%E0%B4%A6%E0%B5%88%E0%B4%B5%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B5%8B%E0%B4%9F%E0%B5%81%E0%B4%B3%E0%B5%8D%E0%B4%B3%20%E0%B4%AD%E0%B4%AF%E0%B4%82%2C%20%E0%B4%AD%E0%B4%95%E0%B5%8D%E0%B4%A4%E0%B4%BF%2C%20%E0%B4%AC%E0%B4%B9%E0%B5%81%E0%B4%AE%E0%B4%BE%E0%B4%A8%E0%B4%82%20%E0%B4%8E%E0%B4%99%E0%B5%8D%E0%B4%99%E0%B4%A8%E0%B5%86_.pdf", // <-- പുതിയ ലിങ്ക് ഇവിടെ ചേർത്തിരിക്കുന്നു
+        pdfUrl: "https://raw.githubusercontent.com/sathyaprakasham/Home/main/%E0%B4%AA%E0%B4%A0%E0%B4%A8%20%E0%B4%B8%E0%B4%82%E0%B4%97%E0%B5%8D%E0%B4%B0%E0%B4%B9%E0%B4%82%20-%20%E0%B4%A6%E0%B5%88%E0%B4%B5%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B5%8B%E0%B4%9F%E0%B5%81%E0%B4%B3%E0%B5%8D%E0%B4%B3%20%E0%B4%AD%E0%B4%AF%E0%B4%82%2C%20%E0%B4%AD%E0%B4%95%E0%B5%8D%E0%B4%A4%E0%B4%BF%2C%20%E0%B4%AC%E0%B4%B9%E0%B5%81%E0%B4%AE%E0%B4%BE%E0%B4%A8%E0%B4%82%20%E0%B4%8E%E0%B4%99%E0%B5%8D%E0%B4%99%E0%B4%A8%E0%B5%86_.pdf",
         mainPoints: [
             "ആത്മീയതയിൽ ഭക്തി എല്ലാത്തിന്റെയും തുടക്കമാണ്; ഒരു അമാനുഷിക ശക്തിയെ പൂർണ്ണമായി ധ്യാനിച്ചും വാഴ്ത്തിയും പ്രീതിപ്പെടുത്തുന്നതാണ് ഭക്തി.",
             "ഭക്തി മൂത്ത് വരുന്ന കപടഭക്തിയും, കണ്ണപ്പനും ശബരിയും കാട്ടിയ ആത്മാർത്ഥമായ ഭക്തിയും തമ്മിൽ വ്യത്യാസമുണ്ട്; ഭക്തിയിൽ നിയമങ്ങളേക്കാൾ പ്രീതിപ്പെടുത്താനുള്ള ആഗ്രഹമാണ് ഉള്ളത്.",
@@ -1543,11 +1848,10 @@ const dailyDiscussions = [
             <p>നമ്മൾ ഭയ ഭക്തി ബഹുമാനം ദൈവത്തോട് എന്ന് പറഞ്ഞു. ഭക്തി എന്താണെന്ന് നമുക്ക് അറിയാം. ഭയം ബഹുമാനം ഇതിനെക്കുറിച്ചൊക്കെ സംസാരിച്ചു. ഈ ഭയത്തിന്റെ കൂടെ അറിവും ജ്ഞാനവും കൂട്ടി ചേർത്ത്; ഭക്തിയുടെ കൂടെയും ഒരു അറിവും ജ്ഞാനവും കൂട്ടി; പിന്നെ ബഹുമാനത്തിന്റെ കൂടെയും ഇതേപോലെ അറിവും ജ്ഞാനവും ഇട്ട്; ഒരു സംഭവം വരുമല്ലോ! അതാണ് ദൈവം നമ്മളിൽ നിന്ന് ആവശ്യപ്പെടുന്നത്. അങ്ങനെയാണ്, ദൈവം നമ്മളോട് ഇപ്പോൾ ഇടപെടാനായിട്ട് ആവശ്യപ്പെടുന്നത്. ജ്ഞാനം ലഭിച്ച ഒരു വ്യക്തി ഭയ ഭക്തി ബഹുമാനം സന്തുലിതമായി കൊണ്ടുപോകാൻ പഠിച്ചിരിക്കും.</p>
             <p>ഭയം ഭക്തി ബഹുമാനം ഇത് മൂന്നും കൂടി ഒരു പ്രത്യേക അളവിൽ വന്നിട്ട് വരുന്ന ഒരു വികാരം ഉണ്ട്. അത് എന്താണെന്ന് പറഞ്ഞാൽ, നമ്മൾക്ക് അത് അനുഭവത്തിലൂടെ ഉണ്ടായി വരുന്ന ഒരു സാധനമാണ്. ഇപ്പോൾ, ആമസോൺ കാട്ടിൽ ഇരിക്കുന്ന അവിടത്തെ ആദിവാസി അല്ലെങ്കിൽ നരഭോജിയായിട്ടുള്ള ആൾക്കാർ ഉണ്ടല്ലോ. അവരുടെ അടുത്ത് നമ്മൾ ഭാരതത്തിലെ ഒരു ആഹാരത്തിന്റെ കാര്യം പറയുകയാണ്. ഇപ്പോൾ - സദ്യ. സദ്യ നിങ്ങൾ കഴിക്കണം. സദ്യ വളരെ രുചിയാണ്, എന്നൊക്കെ പറഞ്ഞു. നമ്മൾ ഇങ്ങനെ ഈ വിഭവത്തെക്കുറിച്ച് വർണ്ണിച്ചു കൊടുക്കാൻ അല്ലാതെ, ആ സദ്യ - പായസം, ഇതൊക്കെ കഴിക്കുന്നതിന്റെ സ്വാദ് എന്താണെന്ന് ഒരിക്കലും അവർക്ക് പിടി കിട്ടില്ല. അത് പിടി കിട്ടണമെങ്കിൽ, അത് കഴിച്ചാലേ അവർക്കത് മനസ്സിലാവുകയുള്ളൂ. അതേപോലെയാണ് ഈ ഭയ ഭക്തി ബഹുമാനം ചേർന്ന ഒരു വികാരം. ഏതൊരു മനുഷ്യനും അവന്റെ വയസ്സായ കാലഘട്ടങ്ങളിൽ പല പല പരിശീലനങ്ങളിലൂടെയും കഷ്ടങ്ങളിലൂടെയും കടന്നു വന്ന് ഒരു പ്രത്യേക തലത്തിലോട്ട് ഇത് മൂന്നും സന്തുലിതം ആകും. അപ്പോഴാണ് ശരിക്കും പറഞ്ഞാൽ അവന് ആ മോക്ഷം എന്നത് കിട്ടുന്നത്. പക്ഷേ ഈ കാലഘട്ടത്തിൽ ദൈവം കർശ്ശനമായി നിന്നുകൊണ്ട് പലരെയും പെട്ടെന്ന് ആ ഒരു തലത്തിലേക്ക് എത്തിക്കും എന്നാണ് പറയുന്നത്.</p>`
     },
-
     {date: "10 Nov 2026",
         fullDate: "2026 നവംബർ 10, ചൊവ്വാഴ്ച",
         topic: "ദൈവം തരുന്ന ഭൗതികവും സന്തോഷവും എന്താണ്?",
-        pdfUrl: "https://raw.githubusercontent.com/sathyaprakasham/Home/refs/heads/main/%E0%B4%AA%E0%B4%A0%E0%B4%A8%20%E0%B4%97%E0%B5%8D%E0%B4%B0%E0%B4%A8%E0%B5%8D%E0%B4%A5%E0%B4%82%20-%20%E0%B4%A6%E0%B5%88%E0%B4%B5%E0%B4%82%20%E0%B4%A4%E0%B4%B0%E0%B5%81%E0%B4%A8%E0%B5%8D%E0%B4%A8%20%E0%B4%AD%E0%B5%97%E0%B4%A4%E0%B4%BF%E0%B4%95%E0%B4%B5%E0%B5%81%E0%B4%82%20%E0%B4%B8%E0%B4%A8%E0%B5%8D%E0%B4%A4%E0%B5%8B%E0%B4%B7%E0%B4%B5%E0%B5%81%E0%B4%82.pdf", // <-- പുതിയ ലിങ്ക് ഇവിടെ ചേർത്തിരിക്കുന്നു
+        pdfUrl: "https://raw.githubusercontent.com/sathyaprakasham/Home/refs/heads/main/%E0%B4%AA%E0%B4%A0%E0%B4%A8%20%E0%B4%97%E0%B5%8D%E0%B4%B0%E0%B4%A8%E0%B5%8D%E0%B4%A5%E0%B4%82%20-%20%E0%B4%A6%E0%B5%88%E0%B4%B5%E0%B4%82%20%E0%B4%A4%E0%B4%B0%E0%B5%81%E0%B4%A8%E0%B5%8D%E0%B4%A8%20%E0%B4%AD%E0%B5%97%E0%B4%A4%E0%B4%BF%E0%B4%95%E0%B4%B5%E0%B5%81%E0%B4%82%20%E0%B4%B8%E0%B4%A8%E0%B5%8D%E0%B4%A4%E0%B5%8B%E0%B4%B7%E0%B4%B5%E0%B5%81%E0%B4%82.pdf",
         mainPoints: [
             "ഭൗതിക ബുദ്ധിമുട്ടുകളും കഷ്ടങ്ങളും വരുമ്പോഴേ ആത്മാവ് ദൈവത്തെ അന്വേഷിച്ചുതുടങ്ങും; സുഖത്തിൽ മനുഷ്യൻ ദൈവത്തെ മറന്നുപോകും.",
             "നമ്മൾ ഭൂമിയിലേക്ക് വരുമ്പോൾ ചില ചെറിയ ജോലികളോടും നിയോഗങ്ങളോടും കൂടിയാണ് വരുന്നത്. തന്നിരിക്കുന്ന ചെറിയ ജോലി ഭംഗിയായി ചെയ്താൽ ദൈവം അടുത്ത വലിയ ജോലികൾ നൽകും.",
@@ -1580,7 +1884,6 @@ const dailyDiscussions = [
             <p>ഈ ഗ്രൂപ്പിലുള്ള ചിലരെ ദൈവം അതി സമ്പന്നതയിലേക്ക്, അല്ലെങ്കിൽ വളരെ ഉയരത്തിലേക്കുള്ള ഭൗതിക സാമ്പത്തിക ഉയർച്ചയിലേക്ക് കൊണ്ടുപോകും; എന്ന് പറഞ്ഞിട്ടുണ്ട്. ഈ അന്ത്യകാലത്ത് ഇതെല്ലാം നശിച്ചു പോകുന്ന ഒരു കാലഘട്ടത്ത് ഭാവിയിൽ 350 വർഷം ആകുമ്പോൾ മനുഷ്യന് കൃഷിയേ കാണുകയുള്ളൂ. ബാക്കിയുള്ളത് എല്ലാം നശിച്ചു പോകും എന്ന് പറയുന്നുണ്ട്. സമ്പത്തും ഭൗതിക ഉയർച്ചയും കാര്യങ്ങളൊക്കെ ദൈവം ഇപ്പോൾ കൊടുക്കുന്നു എന്ന് പറയുമ്പോൾ, അത് എങ്ങനെ ശരിയാകും? എന്ന് ചോദിച്ചപ്പോൾ സുജോ സാറിന് ദൈവം പറഞ്ഞു കൊടുത്തത്: ഇത്രയും നാളും ഈ ഭൂമിയിൽ ദൈവത്തിന് നല്ല രീതിയിൽ ദൈവത്തിന്റെ ഒരാളായിട്ട് ഉയർത്തി കാണിക്കത്തക്ക രീതിയിൽ ഒരാളും അത്ര പാകപ്പെട്ട് വന്നിട്ടില്ലായിരുന്നു. കൃപയുടെ കാലഘട്ടം ആയതുകൊണ്ട് അവന്റെ കയ്യിൽ നീതിയും ന്യായവും ഒന്നും ഇല്ലെങ്കിൽ പോലും, ഭക്തി കാരണവും, അല്ലെങ്കിൽ ദൈവത്തിന്റെ പരിശുദ്ധാത്മാവ് ഒക്കെ ഉള്ള ഒരു കൃപ കാരണവും, കുറച്ച് ഉയർച്ചയും വളർച്ചയും ഒക്കെ കൊടുത്തിട്ടുണ്ടായിരുന്നു. പക്ഷേ, ആരും ഈ നീതിയോടുകൂടി, നിയമം പാലിച്ച് ആ ഒരു തലത്തിൽ ഉയർന്നു വന്നിട്ടില്ല. പലരും ഉയർന്നു വന്നിട്ടുണ്ടെങ്കിൽ പോലും മനസ്സിലാക്കണം, കൃപയാൽ ഒരു കഴിവുമില്ലാതെ, ദൈവം കൊടുത്ത ദാനം പോലെയാണ് വന്നിട്ടുള്ളത്.</p>
             <p>ഇനിയുള്ള കാലഘട്ടത്തിൽ പണ്ട് പഴയ നിയമത്തിലൊക്കെ ദൈവം പലരെയും ഉയർത്തിയതുപോലെ ദൈവത്തിന്റെ കൂടെ നിന്നുകൊണ്ട്  ദൈവം ഏൽപ്പിച്ച ആത്മനിയോഗം തിരിച്ചറിഞ്ഞ് ആ നിലയിൽ നിന്നുകൊണ്ട് ദൈവം പലരെയും വലിയ തലത്തിലേക്ക് ഉയർത്തും. പൈശാചിക ശക്തികളാണ് ഇപ്പോൾ ഒരുപാട് പേരെ ഉയർത്തി വച്ചുകൊണ്ടിരിക്കുന്നത്. അവരെയൊക്കെ തോൽപ്പിച്ച് താഴെ ഇറക്കിയിട്ട്, ദൈവം പദ്ധതിയിട്ട ചിലരെ വളരെ വലിയ നിലയിലേക്ക് ഉയർത്തി കാണിക്കും, എന്ന് ദൈവം പറയുന്നുണ്ട്. കാരണം, ദൈവം ആരാണെന്ന് അന്ത്യകാലത്ത് കാണിച്ചു കൊടുക്കും എന്ന് ദൈവം ഒരു വാക്ക് ബൈബിളിൽ തന്നെ പറയുന്നുണ്ട്. ദൈവത്തിന്റെ കൂടെ നിൽക്കുന്ന ദൈവജനം അത്ര ഉയരത്തിലേക്ക് പോകുന്നത് ദൈവം ചെയ്യുന്ന ഒരു സംഗതിയാണ്. പക്ഷേ, അതിനു യോഗ്യമായ മനസ്സുള്ളവരെ മാത്രമേ ദൈവം അങ്ങനെ ഉയർത്തുകയുള്ളൂ. ഒരിക്കലും എനിക്ക് ഉയരണം എന്ന് ചിന്തിക്കുന്ന ആരെയും ദൈവം അതിനുവേണ്ടി തിരഞ്ഞെടുക്കില്ല. ശലമോനെ ഒക്കെ പോലെ ഇതൊന്നും എനിക്ക് വേണ്ട എന്ന് ഹൃദയം കൊണ്ട് മനസ്സുകൊണ്ട് ആഗ്രഹിച്ചിരിക്കുന്ന ചിലരെ ദൈവം ആ തലത്തിലേക്ക് ഉയർത്തും.</p>`
     },
-
     {
         date: "29 Oct 2026",
         fullDate: "2026 ഒക്ടോബർ 29, വ്യാഴാഴ്ച",
@@ -1593,13 +1896,13 @@ const dailyDiscussions = [
             "ഒന്നാം പുനരുദ്ധാനവും രണ്ടാം പുനരുദ്ധാനവും: ദൈവീക വ്യവസ്ഥകൾ പാലിക്കുന്നവർ ഭൂമിയിലെ സത്യയുഗത്തിലേക്ക് (ഒന്നാം പുനരുദ്ധാനം) പ്രവേശിക്കും. വ്യവസ്ഥകൾ തെറ്റിക്കുന്നവർ ഭൂമിയിൽ അതിന്റെ കർമ്മഫലങ്ങൾ അനുഭവിച്ച ശേഷം അവസാനം സ്വർഗ്ഗത്തിലേക്ക് (രണ്ടാം പുനരുദ്ധാനം) പോകും; എന്നാൽ അവർക്ക് സത്യയുഗം ആസ്വദിക്കാൻ കഴിയില്ല."
         ],
         conclusion: "അറിവ് നേടിയ ശേഷം ഏത് വഴി തിരഞ്ഞെടുക്കണമെന്നത് ഓരോരുത്തരുടെയും തീരുമാനമാണ്. ദൈവീക വ്യവസ്ഥകൾ പാലിച്ച് കുടുംബത്തെ നേർവഴിക്ക് നയിക്കുന്നവർ ഒന്നാം പുനരുദ്ധാനമായ സത്യയുഗത്തിന് യോഗ്യരാകും.",
-        fullContentHtml: `<p><strong>പഠന സംഗ്രഹം</strong><br>2026 ഒക്ടോബർ 29, വ്യാഴാഴ്ച<br><strong>വിഷയം:</strong> ഇന്നുവരെ ചർച്ച ചെയ്ത ചർച്ചകളിലെ സംശയനിവാരണം.</p><h4>സ്ത്രീകളുടെ ധർമ്മം</h4><p><strong>ചോദ്യം:</strong> സുഭാഷിതങ്ങൾ 31: 10 - 28 പ്രകാരമുള്ള ഉത്തമയായ ഭാര്യയെ കണ്ടുപിടിയ്ക്കാൻ ആർക്ക് കഴിയും?</p><p><strong>ഉത്തരം:</strong> സുഭാഷിതങ്ങളിൽ ഈ പറയുന്ന കാര്യങ്ങൾ എല്ലാം ഒത്തിണങ്ങി വന്നാൽ സ്ത്രീ ശരിയാണ്. പക്ഷേ ഈ കാലഘട്ടത്തിൽ അങ്ങനെയല്ല. ഈ കാലഘട്ടത്തിൽ ഭർത്താക്കന്മാർക്ക് വീട്ടുജോലി, ഭാര്യമാർ കുടുംബനേതൃത്വം ഏറ്റെടുത്ത് കുടുംബത്തിന്റെ തല സ്ത്രീയായിട്ടിരിക്കുകയല്ലേ? അവൾ വാ തുറന്നാൽ ജ്ഞാനം വരുമോ? അനാവശ്യ വാക്കും വിരട്ടും ഭീഷണിയും തെറിവാക്കും ഒക്കെ അല്ലേ വായിൽ വരുന്നത്? നിങ്ങൾ ഈ പറയുന്ന എല്ലാം ഒത്തിണങ്ങി വന്ന സ്ത്രീ എന്ന് പറയുന്നത് ശരിയാണ്. അല്ലാതെ വരുമാനത്തിനു വേണ്ടി മാത്രം സ്ത്രീ പോവുകയും ഭർത്താവിനെയും, കുടുംബ കാര്യങ്ങളും നേരാംവണ്ണം നോക്കാതെ, രാവിലെ ജോലിക്ക് പോയിട്ട് രാത്രി കയറി വന്നിട്ട്, മക്കളെ അമ്മയുടെ കയ്യിൽ ഏൽപ്പിക്കുക, ജോലിക്കാരിയെ വച്ച് മക്കളെ നോക്കുക, എന്നിട്ട് ഭാര്യ പണത്തിനു വേണ്ടി മാത്രമുള്ള പോക്ക്, ആ കാശ് എന്തു ചെയ്യുന്നു എന്ന് ഭർത്താവിനും അറിഞ്ഞുകൂടാ. ഭാര്യ പോയാൽ തന്നെ എവിടേയ്ക്ക് പോകുന്നു എന്തൊക്കെ കാണിയ്ക്കുന്നു എന്ന് ഭർത്താവിന് യാതൊരു ബോധവുമില്ല. ഭർത്താവ് വേറൊരു രീതിയിൽ പോകുന്നു. അതാണ് പ്രശ്നം. ദൈവം ഒരുകാലത്ത് നല്ല കാര്യങ്ങൾ പറഞ്ഞതെല്ലാം. അതിന്റെ ചില കാര്യങ്ങൾ മാത്രം എടുത്തു വച്ചുകൊണ്ട്, ബാക്കി എല്ലാം തള്ളിക്കളഞ്ഞിട്ട് വഴി തെറ്റി പോകുന്നതു കൊണ്ടാണ്; പിന്നീട് ദൈവം ഇതെല്ലാം മാറ്റി മാറ്റി കർശ്ശനമാക്കി കൊണ്ടുവരുന്നത്. ഇപ്പോൾ ദൈവം കർശ്ശനമായി.</p><p><strong>ചോദ്യം:</strong> സ്ത്രീകൾക്ക് മാത്രം ചെയ്യാൻ പറ്റുന്ന എന്ത് ദൗത്യമാണ് ജീവിതത്തിൽ ഉള്ളത്?</p><p>സ്ത്രീയുടെ മുഖ്യ പങ്ക് എന്ന് പറയുന്നത് അടുത്ത തലമുറയെ തെറ്റ് കൂടാതെ വളർത്തിയെടുക്കുക. മറ്റുള്ളവർക്ക് അറിവ് - ജ്ഞാനം പകർന്നു കൊടുക്കുക. സ്ത്രീയ്ക്ക് എത്രത്തോളം വേണമെങ്കിലും അറിവ് സമ്പാദിക്കാം. ഭർത്താവിന് കീഴ്പ്പെട്ടു നിന്ന്, ഭർത്താവിന് എന്തൊക്കെ വേണമൊ സഹായങ്ങൾ ചെയ്യേണ്ടത് അതെല്ലാം ചെയ്ത് ഭർത്താവിനെ സഹായിയ്ക്കുക. മക്കളെ പ്രസവിയ്ക്കുക. അത് ഒരിക്കലും ഒരു ആണിന് പറ്റില്ലല്ലോ, ഇതാണ് പ്രധാനം.</p><p>നമ്മൾ, പറയുന്നത് കേട്ടിട്ടുണ്ടല്ലോ: സ്ത്രീയാണ് വീട്ടിലെ വിളക്ക്. ഒരു സ്ത്രീ വിചാരിച്ചാൽ കുടുംബം നന്നാകും. ഒരു സ്ത്രീ ആ കുടുംബത്തെ നശിപ്പിയ്ക്കുകയും ചെയ്യും എന്നൊക്കെ പറയാറുണ്ടല്ലോ. അതൊക്കെ ശരി തന്നെ. കാരണം, ഒരു വീട്ടിലെ മക്കളെ വളർത്താനും അവരെ നല്ല രീതിയിൽ എത്തിയ്ക്കാനും; ദൈവത്തോട് സദാ പ്രാർത്ഥിക്കേണ്ട ഒരു വലിയ ദൗത്യം സ്ത്രീകൾക്കാണ് ഉള്ളത്. എങ്ങനെയുള്ള ഭർത്താവായാലും ആ ഭർത്താവിനെ നന്നാക്കിത്തരാൻ ദൈവത്തോട് പ്രാർത്ഥിയ്ക്കുകയും. ഏത് തരം ഭർത്താവിനെയും സ്ത്രീയുടെ പെരുമാറ്റം കൊണ്ട്, നല്ല പ്രവർത്തികൾ കൊണ്ട്, നന്നാക്കി മാറ്റിയെടുക്കുന്നതിന്റെ ഉദാഹരണം കാണിച്ചു കൊടുക്കേണ്ടത് സ്ത്രീ തന്നെയാണ്. ഒരു കുടുംബത്തിൽ ഏറ്റവും പ്രധാനമായി കണക്കാക്കപ്പെടുന്നത് സ്ത്രീയാണ്.</p><p><strong>ചോദ്യം:</strong> സ്ത്രീ അബലയാണോ? സൃഷ്ടിയിൽ ഏറ്റവും അവസാനത്തേതും, ഏറ്റവും ശക്തവും ഏറ്റവും പ്രധാനപ്പെട്ട ഒരു സൃഷ്ടിയുമാണ് സ്ത്രീ. ഭൗതിക തലങ്ങളിൽ ബന്ധപ്പെട്ട് നിൽക്കുന്ന പുരുഷ വർഗ്ഗത്തിന് ഉന്നതമായ ആത്മീയതലത്തിലേക്ക് ബന്ധിപ്പിക്കുന്ന ദൈവത്തിന്റെ ഒരു പ്രത്യേക ഉപകരണം അല്ലേ സ്ത്രീ?</p><p><strong>ഉത്തരം:</strong> ദൈവം ആദ്യം ഒരാളെ സൃഷ്ടിച്ചു. ആ ആണിൽ നിന്നുമാണ് കുറച്ച് ശക്തിയെടുത്ത് സ്ത്രീയെ സൃഷ്ടിച്ചത്. ആ സ്ത്രീയെ സൃഷ്ടിച്ചത് തന്നെ അയാൾക്ക് കൂട്ടായിട്ടാണ്. ഇത് എന്തിനാണ് ചിന്തിച്ചാൽ ബാക്കി കാര്യങ്ങൾ നമുക്ക് കിട്ടും. സ്ത്രീ അബല എന്നല്ല. പുരുഷനെ സഹായിയ്ക്കാൻ പുരുഷന്റെ കീഴിൽ നിൽക്കുന്ന സ്ത്രീ, ആ സ്ത്രീയെ അബല എന്ന് എങ്ങനെ പറയാൻ പറ്റും? പുരുഷൻ അമേരിക്കൻ പ്രസിഡെന്റ് ആണെങ്കിൽ അയാളുടെ ഭാര്യയുടെ ശക്തിയും നിലയും നമ്മുടെ ഈ ഗ്രൂപ്പിലുള്ള സാധാരണ ഒരു സ്ത്രീയ്ക്ക് കിട്ടുമോ? ബാക്കിയുള്ള സ്ത്രീകളെ വച്ച് നോക്കുമ്പോൾ വലിയ നിലയിൽ ആയിരിയ്ക്കും ആ സ്ത്രീ. പല കാര്യത്തിലും അധികാരങ്ങളും കാണും, എന്തെല്ലാം കിട്ടും. ഭർത്താവ് ഒരു പടി മുകളിൽ നിൽക്കണം എന്നേയുള്ളൂ, വേറൊന്നുമല്ല. ഇപ്പോൾ മാതാ അമൃതാനന്ദമയി. എത്രയോ ആൾക്കാരെ നിയന്ത്രിച്ച് എത്രയോ വലിയ നിലയിൽ നിൽപ്പുണ്ട്. നന്മയോ തിന്മയോ എന്തോ ആയിക്കോട്ടെ, സ്ത്രീ നിൽക്കുന്നത് കണ്ടോ? സ്ത്രീയ്ക്ക് സ്ഥാനമില്ലെന്നൊ, അബല അല്ലെന്നുള്ളതോ അല്ല വിഷയം. വിവാഹം കഴിഞ്ഞ് ഒരു തലയായ പുരുഷന്റെ കീഴിൽ ഭാര്യയായി വന്നു കഴിഞ്ഞാൽ, ഒരു പടി താഴെ. എന്തൊക്കെയുണ്ടെങ്കിലും, എത്ര കഴിവുണ്ടെങ്കിലും ആ പുരുഷന്റെ ഒരു പടി താഴെ നിന്നേ കാര്യങ്ങൾ ചെയ്യാൻ പറ്റുകയുള്ളൂ. പുരുഷൻ ഒരുപടി മുകളിൽ നിന്ന് ഇതെല്ലാം ചെയ്യും, ഒരുപടി താഴെ നിന്നുകൊണ്ട് സ്ത്രീയും ചെയ്യും.</p><p><strong>ചോദ്യം:</strong> ശരിയല്ലാത്ത ഒരു കാര്യം പുരുഷൻ ചെയ്യുമ്പോൾ അത് തെറ്റാണെന്ന് ഭാര്യ പറയുന്നത് തെറ്റാണോ? അത് ദൈവനിന്ദ ആയിട്ട് വരുമോ?</p><p><strong>ഉത്തരം:</strong> ഭർത്താവിന്റെ അടുത്ത് നമ്മൾ തെറ്റ് ചൂണ്ടിക്കാണിയ്ക്കുന്നതും അന്യനായ ഒരാളുടെ അടുത്ത് തെറ്റ് ചൂണ്ടിക്കാണിയ്ക്കുന്നതും തമ്മിൽ വ്യത്യാസമുണ്ട്. ഭർത്താവിന്റെ അടുത്ത് തെറ്റ് ചൂണ്ടി കാണിയ്ക്കുമ്പോൾ നമ്മൾ ഭർത്താവിന്റെ കീഴിൽ നിൽക്കുന്നതു കൊണ്ട് അത് ചൂണ്ടിക്കാണിക്കുന്ന രീതിയിൽ വ്യത്യാസമുണ്ട്. അവിടെ കാര്യം പറഞ്ഞ് മനസ്സിലാക്കുന്നത് പോലെ; സ്നേഹത്തിലും, ആ നിലയിലും തെറ്റിനെ പറഞ്ഞു മനസ്സിലാക്കി കൊടുക്കണം. അല്ലാതെ ഭർത്താവിന്റെ അടുത്ത്, "പണ്ടേ നിങ്ങളുടെ സ്വഭാവം ഇങ്ങനെയായിരുന്നു, ഇത് നേരത്തെ എനിയ്ക്ക് മനസ്സിലായിരുന്നു, നിങ്ങൾ കാണിയ്ക്കുന്നത് അത്രയും മണ്ടത്തരം" എന്നൊക്കെയുള്ള അധികാര രീതിയിൽ സംസാരിയ്ക്കുമ്പോഴാണ് അവിടെ പ്രശ്നം വരുന്നത്. അപ്പോൾ സ്ത്രീ ഭർത്താവിന്റെ തൊട്ട് മുകളിലെ നിലയിൽ കയറി സംസാരിയ്ക്കുകയാണ്. അങ്ങനെ സംസാരിയ്ക്കുമ്പോൾ ദൈവീക കണ്ണിൽ അവിടെ പ്രശ്നം വരും. അപ്പോൾ, സ്ത്രീ താഴത്തെ തട്ടിൽ നിന്ന് എങ്ങനെയാണ് ഉപദേശിയ്ക്കേണ്ടത്, അങ്ങനെ ഉപദേശിക്കണം. ഭർത്താവിന്റെ ഭാഗത്തു നിന്ന് ഏതെങ്കിലും ഒരു തെറ്റ് നമ്മൾ കാണുന്നുണ്ട് എങ്കിൽ, തീർച്ചയായും അവരെ ഉപദേശിയ്ക്കണം. അവരുടെ കീഴിൽ തന്നെ നിന്നുകൊണ്ട് അവരെ പഠിപ്പിയ്ക്കുന്ന രീതിയിൽ ആവാതെ, എനിയ്ക്ക് ആത്മീയ കാര്യങ്ങൾ ഇത്തിരി അറിയാം എന്നുള്ള രീതിയിലും പറയാതെ, ഒരു ഭാര്യ എന്നുള്ള രീതിയിൽ നിന്നുകൊണ്ട് ഭർത്താവിനെ ഉപദേശിയ്ക്കുന്നതിൽ യാതൊരു തെറ്റുമില്ല. അങ്ങനെ തന്നെ ചെയ്യണം.</p><p><strong>ചോദ്യം:</strong> പ്രവാചക പദവിയിൽ സ്ത്രീകൾ വരുമോ? ബൈബിളിൽ പ്രവാചകരായ സ്ത്രീകളെക്കുറിച്ച് പറയുന്നുണ്ടല്ലൊ!</p><p><strong>ഉത്തരം:</strong> പുരുഷന്റെ മേൽ അധികാരം വഹിയ്ക്കാനുള്ള അനുവാദം സ്ത്രീയ്ക്ക് ദൈവം കൊടുത്തിട്ടില്ല. സ്ത്രീയ്ക്ക് എപ്പോഴും സ്ത്രീകളെ മാത്രമേ ഉപദേശിയ്ക്കാനും പഠിപ്പിയ്ക്കാനും നേർവഴിയ്ക്ക് നയിയ്ക്കാനും ദൈവം വച്ചിരിയ്ക്കുന്ന ഒരു വഴിയുള്ളൂ. പുരുഷനാണെങ്കിൽ അങ്ങനെയല്ല; പുരുഷന്മാരെയും സ്ത്രീകളെയും ഒരേപോലെ ആത്മീയ മേഖല പഠിപ്പിയ്ക്കാനും അവരുടെ മേൽ അധികാരമെടുക്കാനും ഒരു പുരുഷനും പറ്റും. സ്ത്രീകൾക്ക് ഒരു പുരുഷന്റെ മേൽ അധികാരം എടുക്കാൻ പറ്റാത്തതു കൊണ്ടാണ്, പ്രവാചകന്മാരായിട്ട് ദൈവം സ്ത്രീകളെ തിരഞ്ഞെടുക്കാത്തത്. പ്രവാചകൻ എന്ന് പറയുമ്പോൾ അത്രയും ഉയർന്ന നിലയിൽ ഉള്ളവരായിരിയ്ക്കണം. സ്ത്രീകൾക്ക് എങ്ങനെയായാലും അത് പറ്റില്ലല്ലോ. പുരുഷന്റെ മേൽ അധികാരമില്ലല്ലോ.</p><p>ബൈബിളിൽ പറയുന്നതും, ഇന്ന് ചുറ്റുപാടും മാധ്യമങ്ങളിലും കാണുന്നതും, സ്ത്രീകൾക്ക് പ്രവചന വരം ഉണ്ട് എന്നാണ്. ഇവരാരും പ്രവാചകർ അല്ലല്ലോ. വരം തൽക്കാലമായി കിട്ടുന്നതാണ്. ഈ അന്ത്യകാലത്ത് ദൈവം അതെല്ലാം പിൻവലിച്ചിരിപ്പുണ്ട്. അതെല്ലാം അവരിൽ നിന്നും നഷ്ടപ്പെട്ടു പോകും. കൃപാ കാലത്ത് അങ്ങനെയൊക്കെ ചില കാര്യങ്ങൾ കിട്ടിക്കൊണ്ടിരുന്നതാണ്. യഥാർത്ഥ പ്രവാചക എന്നൊന്നില്ല; പ്രവാചകൻ എന്നേയുള്ളൂ. പൈശാചിക ശക്തികളുടെ കൂടെ നിൽക്കുന്ന ചില പ്രവാചകിമാർ ഉണ്ട്. ദൈവത്തിന്റെ നന്മയിൽ അങ്ങനെ ഇല്ല.</p><p><strong>ചോദ്യം:</strong> എല്ലാ ഉത്തരവാദിത്വങ്ങളും സ്ത്രീകൾ ഒറ്റയ്ക്ക് ചെയ്യുന്നതിൽ തെറ്റുണ്ടോ?</p><p><strong>ഉത്തരം:</strong> ദൈവം കർമ്മങ്ങൾ രണ്ടായിട്ട് കൊടുത്തിട്ടുണ്ട്. ഒന്ന് സ്ത്രീകൾക്ക് ഒരു വിഭാഗം കൊടുത്തു; മറ്റൊന്ന് പുരുഷന്മാർക്ക് ഒരു വിഭാഗം കൊടുത്തു. സ്ത്രീയ്ക്ക് കൊടുത്തതു തന്നെ കൂടുതലാണ്. സ്ത്രീയ്ക്ക് കൊടുത്ത ജോലി ചെയ്യാൻ ബാധ്യസ്ഥയാണ്. വീടും പരിസരവും വൃത്തിയായി സൂക്ഷിയ്ക്കുക, ആഹാരം പാകം ചെയ്യുക, മക്കളെ വളർത്തുക, പ്രസവിയ്ക്കുക, ഭർത്താവ് ഉണ്ടെങ്കിൽ ഭർത്താവിന് ഭൗതികത്തിൽ എന്തെങ്കിലും സഹായം ചെയ്തു കൊടുക്കുക. വലിയ വലിയ ദൗത്യങ്ങൾ സ്ത്രീകൾക്ക് നേരത്തേ കൊടുത്തിട്ടുണ്ട്.</p><p>ഭർത്താവിന്റെ ജോലി എന്ന് പറഞ്ഞു കഴിഞ്ഞാൽ വീട്ടിലേയ്ക്ക് ഭാര്യയ്ക്ക് മക്കൾക്ക് എന്തൊക്കെ ആവശ്യങ്ങളുണ്ട് അതിനുള്ള പണം എത്ര കഷ്ടപ്പെട്ട് ആണെങ്കിലും വിയർത്ത് അധ്വാനിച്ച് സമ്പാദിച്ചു കൊടുക്കുക. എങ്ങനെ വലിയൊരു ജോലിയാണ് ഭർത്താവിന് കൊടുത്തേക്കുന്നത്. നമ്മുടെ അഭിപ്രായത്തിൽ, ഭർത്താവിന്റെ ജോലി സുഖമാണ്. കുറച്ചു ബുദ്ധിയും ആരോഗ്യവും ജോലി ചെയ്യാനുള്ള കഴിവും ഉണ്ടെന്നുണ്ടെങ്കിൽ ദൈവം ഏൽപ്പിച്ച ജോലി എളുപ്പത്തിൽ ചെയ്യാൻ പറ്റും. സ്ത്രീയ്ക്ക് ഇപ്പോൾ ഉള്ള ജോലി കുറച്ച് പാടാണ്. കാരണം, മക്കളെയൊക്കെ വളർത്തി നേർവഴിക്ക് എത്തിയ്ക്കുക എന്ന് പറയുന്നത് വിചാരിയ്ക്കുന്ന പോലെ എളുപ്പമല്ല; നല്ല പാടാണ്. കാരണം, പിള്ളേര് കാണിയ്ക്കുന്ന ഓരോ മണ്ടത്തരങ്ങളും; ക്ഷമയോടും സ്നേഹത്തിലും, അറിവ് നേടിയും, പഠിപ്പിച്ച് എടുക്കാൻ തന്നെ 'വട്ടാവും'. അത് അമ്മമാർക്ക് അറിയാം. ഇതോടൊപ്പം തന്നെ, വീട് വൃത്തിയാക്കുക തുണികൾ കഴുകിക്കൊടുക്കുക, കുട്ടികളുടെ കാര്യങ്ങൾ നോക്കുക; മൊത്തം അധികപ്പണിയാണ്. ഭർത്താക്കന്മാർക്ക് ഒന്നും അറിയേണ്ട; രാവിലെ വീട്ടിൽ നിന്ന് പോയി വൈകുന്നേരം കയറി വന്നാൽ മതി. ശരിയ്ക്കും മനസ്സിലാവാത്ത കാര്യം എന്താണെന്ന് വച്ചു കഴിഞ്ഞാൽ ഇത്രയും ജോലികൾ കിടക്കവേ, ഭർത്താക്കന്മാരുടെ ജോലിയും കൂടെ സ്ത്രീകൾക്ക് ചെയ്തേ പറ്റൂ: "വരുമാനം കൂടി എനിയ്ക്ക് കണ്ടെത്തണം' എന്ന് സ്ത്രീ ചിന്തിയ്ക്കുന്നത് ശരിക്കും മാനസികമായിട്ട് ഇത്തിരി പ്രശ്നമുണ്ടെന്ന് നമുക്ക് തോന്നുകയുള്ളൂ. ഇല്ലെന്നുണ്ടെങ്കിൽ, സ്ത്രീയ്ക്ക് ഏൽപ്പിച്ച ജോലി ഒന്നും ചെയ്യാതെ; ഈ ആണുങ്ങളുടെ ജോലി മാത്രം ചെയ്യാനായിരിയ്ക്കും സ്ത്രീയുടെ പദ്ധതി. അങ്ങനെ വരുമ്പോഴേക്കും പ്രകൃതിയുടെ വ്യവസ്ഥ തെറ്റി. സ്ത്രീയ്ക്ക് ദൈവം ഏൽപ്പിച്ച കടുത്ത ജോലി സ്വതവേ ഉണ്ട്. ഇതിനും പുറമേ, ഭർത്താവ് ഉഴപ്പുന്ന ഇടത്ത് സാമ്പത്തികം കൂടെ കണ്ടെത്തി ഉണ്ടാക്കി വരിക എന്ന് പറയുമ്പോൾ; സ്ത്രീ ഇരട്ടി പണി ചെയ്യുകയാണ്. അങ്ങനെ വരുമ്പോൾ ആ സ്ത്രീ ഭൂമിയിൽ നരകം അനുഭവിയ്ക്കുകയാണ്. അല്ലാതെ, ഇരട്ടിപ്പണിയും മൂന്നിരട്ടിപ്പണിയും ചെയ്യുക എന്ന് പറയുന്ന ഒരു സ്ത്രീക്ക് മാനസികമായ രോഗമാണെന്നേ നമുക്ക് പറയാൻ പറ്റുകയുള്ളൂ.</p><p><strong>ചോദ്യം:</strong> സത്യയുഗത്തിൽ എത്താൻ സ്ത്രീ പുരുഷന്മാർ കുടുംബ ജീവിതത്തിൽ പാലിക്കേണ്ട പ്രധാന നിയമം എന്താണ്?</p><p><strong>ഉത്തരം:</strong> ഈ വ്യവസ്ഥകളും കാര്യങ്ങളും ഒക്കെ കേട്ടാൽ ആത്മീയമായി വളർച്ച വരും. ആത്മീയ വളർച്ച വന്ന ഒരു ആത്മാവ് സ്ത്രീയാണെങ്കിൽ, ആ വ്യക്തിക്ക് ഭർത്താവ് ജോലി ചെയ്യുന്നതു പോലെ സമ്പാദിക്കണം എന്നുള്ള ആഗ്രഹവും ആ മനസ്സും പൂർണ്ണമായിട്ട് അങ്ങോട്ട് മാറിപ്പോകും. പകരം, മക്കളുടെ കാര്യങ്ങൾ നല്ലപോലെ നോക്കണം, വീടും പരിസരവും വൃത്തിയായി സൂക്ഷിയ്ക്കണം, ഇങ്ങനെയൊക്കെയുള്ള അതിലോട്ടേ ആത്മാവിന് താത്പര്യം വരികയുള്ളൂ. ആത്മീയ വളർച്ചയില്ലാത്ത സ്ത്രീകളാണ് ഭൗതിക കാര്യങ്ങൾക്ക് വേണ്ടി തെറ്റി, തെറ്റായിക്കൊണ്ട് ഓടിക്കൊണ്ടിരിക്കുന്നത്. പുരുഷന്മാരും അങ്ങനെ തന്നെയാണ്. ആത്മീയ വളർച്ച വന്ന ഒരു പുരുഷൻ, യഥാർത്ഥ ആത്മീയ വളർച്ച വന്നാൽ പിന്നെ സ്വന്തം ഭാര്യയെ ഇരട്ടപ്പണി കൊടുത്തു ദ്രോഹിയ്ക്കാൻ ശ്രമിയ്ക്കുകയില്ല. മാത്രവുമല്ല, ഭാര്യ ചെയ്യേണ്ട ജോലി ഭർത്താവിന് ചെയ്യാൻ തോന്നുകയുമില്ല. ആത്മീയ വളർച്ച വന്ന ആൾക്കാരുടെ കാര്യമാണ് ഈ പറയുന്നത്. ഇത് താനേ വരുന്ന ഒരു മാനസികാവസ്ഥയാണ്. ഇപ്പോൾ അങ്ങനെ ഒരു അവസ്ഥ വരുന്നില്ല എന്ന് വെച്ചാൽ, ആത്മീയ വളർച്ച വന്നിട്ടില്ല എന്നർത്ഥം. ആത്മാവായിട്ട് ആ ഒരു നിലയിൽ ഒന്നും ആകുന്നില്ല. ആവാത്ത കാലത്തോളം ഈ വ്യവസ്ഥ തെറ്റിയേ ജീവിയ്ക്കുകയുള്ളൂ.</p><p>ഒരു കുടുംബത്തിൽ ഇപ്പോൾ പുരുഷന് ആത്മീയ വളർച്ച വന്നു എന്ന് വച്ചോളൂ. ആ സ്ത്രീയ്ക്ക് ആത്മീയ വളർച്ച വന്നില്ല എന്നുണ്ടെങ്കിൽ അവർ തമ്മിൽ ഒന്നിച്ചു പോകുന്നത് വളരെ പാടായിരിയ്ക്കും. കാരണം അങ്ങോട്ട് പൊരുത്തപ്പെടുകയില്ല. രണ്ടുപേരും ഒരേപോലെ ആ വളർച്ച വന്നാലേ ഒരു കുടുംബത്തിൽ നല്ല കൃത്യമായിട്ട് സുഖമായിട്ട് പോകാൻ പറ്റുകയുള്ളൂ. ആത്മീയ വളർച്ച വരുന്ന ഒരു വ്യക്തിയ്ക്ക് ആത്മീയ വളർച്ച ഇല്ലാത്തവരുടെ കൂടെ ജീവിയ്ക്കുന്നത് നരകതുല്യമായിരിയ്ക്കും. ഒന്നുകിൽ രണ്ടുപേരും ആത്മീയ വളർച്ച ഇല്ലാത്ത ശിശുക്കളെപ്പോലെ എല്ലാവരും ചെയ്യുന്നത് പോലെ ഭൗതികത്തിൽ തോന്നുന്നത് പോലെ അങ്ങ് ജീവിച്ചു പോവുക. അതിന്റേതായ കഷ്ടങ്ങളും കാര്യങ്ങളും അങ്ങ് നേരിടുക. അങ്ങനെയുള്ള കുടുംബങ്ങളിൽ എപ്പോഴും പ്രശ്നങ്ങളും വിഷയങ്ങളും രോഗങ്ങളും അങ്ങനെയുള്ള കാര്യങ്ങൾ വന്നു കൊണ്ടേയിരിയ്ക്കും. അവർ പലരും നിയമം പാലിയ്ക്കാൻ സന്നദ്ധരല്ല. കാരണം, എത്ര നാൾ കാത്തിരുന്ന് പരീക്ഷ എഴുതിയ ജോലിയാണ് കിട്ടിയിട്ടുള്ളത്. അത് കളയാനുള്ള മനസ്സ് ഒന്നും വരില്ല. അവർ പറയുന്നത് ഇങ്ങനെ ആഗ്രഹിച്ചു കിട്ടിയ ജോലി ഒന്നും കളയാൻ പറ്റുകയില്ല, മരണം വരെ ഇങ്ങനെയുള്ള ദുരിതം അനുഭവിച്ചു കൊള്ളാം.</p><p>അമ്മ ശരി ഇല്ലാതെ വരുമ്പോഴേയ്ക്കും കുറച്ചു കഴിഞ്ഞു മക്കളിൽ പൈശാചികത കയറി വരും എന്നതിൽ മാറ്റം ഒന്നുമില്ല. കാരണം, ദൈവം - പ്രകൃതി പറയുന്നതാണ്. കുട്ടികൾ വഴി തെറ്റി പോകുന്നതിന്റെ മുഖ്യ കാരണം അമ്മമാരുടെ സ്വാധീനം കുടുംബത്തിൽ വരാത്തതുകൊണ്ടാണ്. അമ്മമാർ രാവിലെ ഇറങ്ങിപ്പോകുമ്പോൾ മക്കളെ നയിക്കേണ്ട അവിടെ തെറ്റിപ്പോവുകയാണ്. കാരണം, വീട്ടിൽ മറ്റുള്ളവർ നോക്കുന്നത് ഒന്നും അമ്മ നോക്കുന്നത് പോലെ വരില്ല. അമ്മയ്ക്ക് അറിവും വിവരവും ഒന്നും കാണില്ല. അമ്മ തോന്നിയത് പോലുള്ള ജീവിതം, ഭർത്താവ് നേരെ തല തിരിച്ചുള്ള വേറൊരു ജീവിതം. ഇത് കണ്ട് വളരുന്ന മക്കളും തല തിരിഞ്ഞു പോവില്ലേ? വേറെ ഒരു മാറ്റവും ഒന്നുമില്ല. ഇതൊക്കെ അനുഭവിക്കേണ്ടതായി വരും. കാരണം, എല്ലാവർക്കും ഈ നിയമം പാലിയ്ക്കാൻ പറ്റില്ല. അത് പറ്റണമെന്നുണ്ടെങ്കിൽ ദൈവത്തോട് അത്രയും തീക്ഷ്ണതയും ദൈവത്തോട് അത്രയും ആത്മാർത്ഥതയും ഉണ്ടാവണം. ഒരു ആത്മീയ വളർച്ച വ്യക്തിക്ക് വരുമ്പോഴേ ആ മനസ്സ് മാറി വരികയുള്ളൂ. പറഞ്ഞു മാറ്റിച്ച് പഠിപ്പിച്ചു മാറ്റിക്കാവുന്ന സാധനമല്ല. സത്യയുഗത്തിലേയ്ക്ക് ദൈവം പദ്ധതിയിട്ട് വച്ചിരിക്കുന്ന ചില ആത്മാക്കൾക്ക് ഇത് കേട്ട് കഴിയുമ്പോൾ അവരുടെ ഉള്ളിൽ തന്നെ ആ മാറ്റം വന്നിരിയ്ക്കും, എന്നാണ് ദൈവം പറയുന്നത്. മാറ്റം വന്നില്ല എന്നാൽ വിചാരിച്ചു കൊള്ളണം, സത്യയുഗത്തിലേയ്ക്ക് ആ കുടുംബത്തിന് സാധ്യതയില്ല.</p><p><strong>ചോദ്യം:</strong> സ്ത്രീകൾക്ക് ദൈവത്തിൽ നിന്ന് ആത്മീയ ദർശ്ശനങ്ങൾ ലഭിയ്ക്കുമോ?</p><p><strong>ഉത്തരം:</strong> സ്ത്രീകൾക്ക് ദൈവത്തിൽ നിന്ന് ദർശ്ശനങ്ങൾ കിട്ടില്ലെന്ന് ആരു പറഞ്ഞു? ഒരു പുരുഷനെ സ്ത്രീ ശബ്ദത്തിൽ വന്ന് പഠിപ്പിയ്ക്കുന്നു എന്ന് പറയുമ്പോൾ അവിടെ കുറച്ച് സംശയിയ്ക്കാൻ ഉണ്ട്. കാരണം, പുരുഷനു മേൽ സ്ത്രീയ്ക്ക് അധികാരമില്ലല്ലോ. പക്ഷേ ഒരു സ്ത്രീയ്ക്ക്, പുരുഷ ശബ്ദത്തിലോ സ്ത്രീ ശബ്ദത്തിലോ കിട്ടിക്കഴിഞ്ഞാൽ അവിടെ വിശ്വസിയ്ക്കാം. ദൈവം ആ നിയമത്തിലൂടെ പ്രവർത്തിയ്ക്കുകയുള്ളൂ. ദൈവം ഒരു നിയമം എഴുതി വച്ചിട്ട് ഒരു വ്യക്തിക്ക് മാത്രമാണ് നിയമം തെറ്റി കാര്യം നടക്കും എന്ന് പറയുമ്പോൾ, അവിടെ സംശയിക്കേണ്ടിയിരിയ്ക്കുന്നു. നിങ്ങൾക്ക് കിട്ടിയ കാര്യങ്ങൾ നിങ്ങൾ മനസ്സിൽ വച്ചേക്കുക, എന്നിട്ട് മുന്നോട്ടു പോവുക. ബാക്കി നിങ്ങളുടെ ജീവിതവും കാര്യങ്ങളും ദൈവത്തിന്റെ വ്യവസ്ഥയിൽ തന്നെയാണ് പോകുന്നത് എന്നുണ്ടെങ്കിൽ കുഴപ്പം ഒന്നുമില്ല. അതല്ല ദർശ്ശനങ്ങളും കാര്യങ്ങളൊക്കെ കിട്ടിയതിനു ശേഷം വ്യവസ്ഥകളിൽ ശരിയെന്ന് തോന്നുന്നതെല്ലാം തെറ്റിപ്പോകുന്നു, അല്ലെങ്കിൽ തെറ്റായിട്ടുള്ള ദർശ്ശനങ്ങൾ കിട്ടുന്നു. ഇപ്പോൾ ഈ ആത്മീയ ഗുരുക്കന്മാർക്ക് തെറ്റായ ദർശനം കിട്ടി ഒരുപാട് വഴിതെറ്റി പോവുകയല്ലേ? അപ്പോൾ, അതേ പോലെ, സ്വയം ദൈവമാകണം, ഞാൻ തന്നെയാണ് സൃഷ്ടാവായ ദൈവം, അങ്ങനെയൊക്കെ കയറിവരുന്നുണ്ടെങ്കിൽ ഒന്ന് സൂക്ഷിക്കേണ്ടിയിരിക്കുന്നു.</p><h4>വഴിതെറ്റിപ്പോകുന്ന ആത്മീയർ</h4><p>നമ്മുടെ ഈ കാലഘട്ടത്തിൽ ഒരുപാട് ആത്മീയ ആൾക്കാർ വഴി തെറ്റി പോകുന്നുണ്ട്. പക്ഷേ പുറമെ നമ്മൾക്ക് നോക്കുമ്പോൾ അറിയാം, അവർ കാണിക്കുന്നത് അത്രയും മണ്ടത്തരങ്ങളും തെറ്റുകളും ആണെന്ന്. വ്യക്തമായി ശബ്ദം കേട്ടും, വ്യക്തമായി ചില ദർശ്ശനം കണ്ടുമാണ്, അവരിതെല്ലാം ചെയ്തുകൊണ്ടിരിയ്ക്കുന്നത്. അവരെ നമ്മൾക്ക് പറഞ്ഞു മനസ്സിലാക്കിയ്ക്കുവാൻ പറ്റില്ല. പുറമേ നിന്ന് നമ്മൾ നോക്കുമ്പോൾ അറിയാം ഇവർ കാണിയ്ക്കുന്നതെല്ലാം വചനവിരുദ്ധമാണ്. പക്ഷേ, അവർക്ക് അത് അറിയാൻ പറ്റില്ല, കാരണം അവർ കാണുന്ന കാര്യം അവർ ചെയ്യുന്നു. അവർക്ക് കിട്ടുന്ന ദർശ്ശനം അനുസരിച്ച് അവർ മുന്നോട്ടു പോകുന്നു. ഇതെങ്ങനെ നമുക്ക് മാറ്റാൻ പറ്റും? നമുക്കൊന്നും ചെയ്യാൻ പറ്റില്ല. അവരെ അവരുടെ വഴിയ്ക്ക് വിടുക. ദൈവത്തിന് ആവശ്യമുണ്ടെങ്കിൽ അവരെയൊക്കെ നന്നാക്കിച്ച് എടുത്തുകൊള്ളും. ഇത്രയേ ഉള്ളൂ.</p><h4>യേശുവിന്റെ അമ്മ മറിയം</h4><p>യേശുവിന്റെ അമ്മയെ കുറിച്ച് ഒരുപാട് കാര്യങ്ങൾ പറയാൻ പറ്റും. ആദ്യമായിട്ട്, ഇവർ പിതാവായ ദൈവത്തെ പൂർണ്ണ ആത്മാവോടും, പൂർണ്ണ മനസ്സോടും, പൂർണ്ണ ശക്തിയോടും കൂടെ സ്നേഹിച്ചിരുന്ന ഒരു സ്ത്രീയായിരുന്നു. അവരുടെ ജീവിതത്തിൽ എന്ത് സംഭവിച്ചാലും ഇത് യാദൃശ്ചികമാണ് എന്ന് പറയില്ല. അവർ എപ്പോഴും ഇത് ദൈവം നിശ്ചയിച്ചു, ദൈവത്തിന്റെ ഇഷ്ടം നിറവേറട്ടെ; എന്ന് മാത്രമേ പറഞ്ഞിട്ടുള്ളൂ. അങ്ങനെ പറഞ്ഞ് ശീലിച്ചു ശീലിച്ചു വളർന്നതാണ്. ഇവർ ഇങ്ങനെ വളരണമെങ്കിൽ ഇവരുടെ അച്ഛനമ്മമാർ ഏറ്റവും കൂടുതൽ ദൈവത്തിന്റെ നിയമം അനുസരിച്ച് ജീവിച്ചിരുന്ന ഒരു മാതാപിതാക്കളായിരുന്നു.</p><p>മറിയം എല്ലാ കാര്യത്തിലും ദൈവത്തെ മാത്രമാണ് മനസ്സിൽ പ്രധാനമായി കൊണ്ട് നടന്നിട്ടുള്ളത്. മറ്റുള്ളവർ എന്ത് സഹായം ചോദിച്ചാലും അവർക്ക് വേണ്ടി പ്രാർത്ഥിയ്ക്കുകയും, അവരുടെ കാര്യങ്ങൾ സാധിച്ചു കൊടുക്കുകയും, അവരെ സ്നേഹിയ്ക്കുകയും, അവർക്ക് എന്തെങ്കിലും ഭൗതിക ആവശ്യങ്ങൾ ഉണ്ടെങ്കിൽ അത് അപ്പോൾ തന്നെ കൊണ്ട് കൊടുക്കുകയും; അങ്ങനെ ഒരുപാട് നല്ല ശീലങ്ങൾ മറ്റുള്ളവർക്ക് കാണിച്ചു കൊടുക്കുകയും; സ്വന്തം ജീവിതത്തിൽ പ്രവർത്തിയ്ക്കുകയും അവർ ചെയ്തിട്ടുണ്ട്.</p><p>അവർ യൗസേഫ് എന്ന അവരുടെ ഭർത്താവ് ഒഴികെ വേറെ ഏതൊരു പുരുഷനെയും മനസ്സുകൊണ്ട് പോലും ചിന്തിച്ചിട്ടില്ലാത്ത ഒരു വിശുദ്ധ സ്ത്രീയായിരുന്നു. ഒരു ഭർത്താവിന്റെ അടുത്ത് എങ്ങനെ ഇടപഴകണം, എന്തൊക്കെ ചെയ്യണം, എങ്ങനെയൊക്കെ ആയിരിയ്ക്കണം എന്നതിനെക്കുറിച്ച് ഇവർ നൂറു ശതമാനം കൃത്യമായിട്ട് ചെയ്തു. അതേപോലെ ഒരു കുട്ടിയെ എങ്ങനെ വളർത്തണം എന്നുള്ളത് കാണാം. യേശുവിനെ എടുത്താൽ, എല്ലാ നിയമങ്ങളും ഇവർക്ക് അറിയാം അറിയാവുന്നതെല്ലാം കുഞ്ഞിലേ ഇരുന്നപ്പോൾ യേശുവിന് പറഞ്ഞു കൊടുക്കുകയും, സകലമായ കാര്യങ്ങളിൽ ഒരമ്മ എങ്ങനെയായിരിയ്ക്കണം എന്ന് മറ്റുള്ളവരെക്കൊണ്ട് പറയിപ്പിയ്ക്കുകയും ഇവരത് മാതൃകയായി ചെയ്യുകയും ചെയ്തിട്ടുണ്ട്. വളർന്നു വരുമ്പോഴേയ്ക്കും യേശു തന്നെ അമ്മയെ കുറിച്ച് ഒരുപാട് നല്ല കാര്യങ്ങൾ പറഞ്ഞിട്ടുണ്ട്. എന്റെ അമ്മയാണ്, എന്റെ അമ്മയുടെ പ്രാർത്ഥനയാണ് ആത്മീയതയുടെ കാരണം. ഇതുമാത്രമല്ല, ഒരുപാട് ഒരുപാട് കാരണങ്ങളുണ്ട്. അതുകൊണ്ടാണ് സോഫി ടീച്ചറുടെ പ്രാർത്ഥനയിൽ ദൈവം, മറിയം ഒരു ഉദാഹരണമാണെന്ന് പറഞ്ഞിട്ടുള്ളത്.</p><p>മറിയം ഒരിക്കലും "എന്നോട് നിങ്ങൾ പ്രാർത്ഥിയ്ക്കുക" എന്നോ, "എന്റെ അടുത്ത് ഒരു ഉടമ്പടി വയ്ക്കണം" എന്നോ "എന്റെ വിഗ്രഹം ഉണ്ടാക്കി വച്ച് ഇങ്ങനെയൊക്കെ ചെയ്യണം" എന്നോ ഒരിയ്ക്കലും എവിടെയും പറഞ്ഞിട്ടില്ല. അഥവാ എവിടെയെങ്കിലും അങ്ങനെ പറഞ്ഞിട്ടുണ്ടെങ്കിൽ, അത് യേശുവിന്റെ അമ്മയാകാൻ സാധ്യതയില്ല. ഭൂമിയിൽ പലരോടും ഇവർ സംസാരിച്ചിട്ടുണ്ട്, പ്രത്യക്ഷപ്പെട്ടിട്ടുണ്ട്. ഇവർ പറയുന്ന കാര്യങ്ങൾ എന്താണെന്ന് വച്ചാൽ: "നിങ്ങൾ പിതാവായ ദൈവം വച്ച നിയമങ്ങൾ അനുസരിച്ച് നടക്കുക. ദൈവത്തിന്റെ ഇഷ്ടം അനുസരിച്ച് നടക്കൂ. നിങ്ങൾ പാപം ചെയ്യല്ലേ! യേശു പറഞ്ഞിരിയ്ക്കുന്ന കാര്യങ്ങൾ മനസ്സിലാക്കാൻ നിങ്ങൾ ബൈബിൾ വായിച്ചിരിയ്ക്കണം. നിങ്ങൾ സദാ പ്രാർത്ഥിയ്ക്കണം." എന്നുള്ള നല്ല കാര്യങ്ങളൊക്കെ പറഞ്ഞു തന്നിട്ടുണ്ട്. "ന്യായവിധി ശിക്ഷയുടെ കാലങ്ങൾ തുടങ്ങാൻ പോകുന്നു. അതിൽ നിന്ന് രക്ഷപ്പെടാൻ നിങ്ങൾ ഇങ്ങനെ ചെയ്യൂ. പിതാവായ ദൈവത്തോട് കൂടുതൽ അടുക്കൂ." എന്നുള്ള ഒരുപാട് കാര്യങ്ങൾ പറഞ്ഞു തന്നിട്ടുണ്ട്. ഇപ്പോൾ ഇതൊക്കെയാണ് ഇവർ നമ്മളോട് പറഞ്ഞു തരുന്നത്. നമ്മളെ ഒരുക്കുന്നു. എങ്ങനെ ഒരുക്കുന്നു? ദൈവത്തിന്റെ നിയമങ്ങൾ അനുസരിച്ച് ജീവിയ്ക്കാൻ വേണ്ടിയുള്ള ഒരു ഒരുക്കത്തിന് സഹായിയ്ക്കുന്ന ഒരാളായിട്ടേയുള്ളൂ. അല്ലാതെ വേറെ ഈ ലോകത്ത് പറഞ്ഞു നടക്കുന്ന കത്തോലിക്ക സഭയിൽ പോലും പറഞ്ഞു നടക്കുന്ന കാര്യങ്ങളൊന്നും ശരിയല്ല.</p><h4>ബൈബിളിൽ സസ്യാഹാരം</h4><p>ബൈബിളിൽ പറഞ്ഞിരിയ്ക്കുന്ന യഹൂദ മതമാണെങ്കിലും, യേശുവിന് ശേഷമുള്ളവരൊക്കെ; ഭൗതിക കുടുംബത്തിൽ കടമകൾ ശരിയായിട്ട് ചെയ്തു മുന്നോട്ടു പോകുന്നരീതിയിലുള്ള കാര്യങ്ങളാണ് പറയുന്നത്, പഠിപ്പിയ്ക്കുന്നത്. അല്ലാതെ വീടും നാടും മക്കളെയും കുടുംബവും ഒക്കെ ഉപേക്ഷിച്ചിട്ട് ഒറ്റയ്ക്ക് ദൈവത്തെ മാത്രം ധ്യാനിച്ച്, ദൈവത്തെ മാത്രം ആശ്രയിച്ച്, ദൈവത്തിലേയ്ക്ക് പോകുന്നവരുടെ ഏറ്റവും ഉയർന്ന തലമല്ല ബൈബിളിൽ പഠിപ്പിയ്ക്കുന്നത്. ഖുർആനും അങ്ങനെയല്ല. കാരണം, ഏറ്റവും ഉയർന്ന തലത്തിലേയ്ക്ക് പോകേണ്ട സമയമാകുമ്പോഴാണ് നമ്മൾ പൂർണ്ണമായും സസ്യാഹാരവും അല്ല - പഴവർഗ്ഗങ്ങളും, വെള്ളവും മാത്രം കുടിച്ച് കഴിയുന്ന അവസ്ഥയിലേയ്ക്ക് എത്തേണ്ടത്. അതിനു മുമ്പ് ചെയ്തു തീർക്കേണ്ട ഒരുപാട് കർമ്മങ്ങൾ പൂർത്തീകരിയ്ക്കാൻ ഉണ്ട്. അതിന്, ആത്മീയത്തിലുള്ള ശിശുക്കൾക്ക് വേണ്ടിയുള്ള പഠിപ്പുകളും പഠനങ്ങളും ഒക്കെയാണ് ബൈബിളിലും ഖുർആനിലും ഉള്ളത്. അതുകൊണ്ട്, അതിൽ സസ്യാഹാരത്തിനെ കുറിച്ച് പറയുന്നില്ല. പൗലോസ്, ബൈബിളിൽ പറയുന്നുണ്ട് സസ്യാഹാരമായാലും മാംസാഹാരമായാലും അവനവന്റെ ഇഷ്ടം പോലെ ചെയ്യാം.</p><h4>സ്വപ്നം - ദർശ്ശനങ്ങൾ</h4><p>സ്വപ്നം എന്ന് പറയുന്നത് നമ്മുടെ ആത്മാവ് നമ്മളോട് ആശയവിനിമയം നടത്തുന്നതാണ്. ആത്മാവിന് നമ്മളോട് പല കാര്യങ്ങളും പറഞ്ഞുതരാൻ ഉണ്ട്. ഭാവിയിൽ സംഭവിയ്ക്കാനുള്ളത് ഉണ്ട്, ഇപ്പോൾ പറ്റിക്കൊണ്ടിരിക്കുന്ന തെറ്റുകൾ പറഞ്ഞു തരാൻ ഉണ്ട്, ചിലപ്പോൾ മുജ്ജന്മത്തിൽ എന്തെങ്കിലും കാണിച്ചിട്ടുണ്ടെങ്കിൽ അത് കാണിച്ചു തരും, നമുക്ക് എന്തെങ്കിലും പൈശാചികങ്ങൾ ഇപ്പോൾ നിൽപ്പുണ്ടെങ്കിൽ അത് കാണിച്ചു തരും, നമ്മൾ എങ്ങനെ നന്നാകണം എന്ന് പറഞ്ഞു തരും. നമ്മളുടെ സുഹൃത്ത് എന്ന നിലയിൽ അല്ലെങ്കിൽ നമ്മൾ തന്നെയാണ് നമ്മളെ സഹായിയ്ക്കുന്നത് എന്ന രീതിയിൽ സകല കാര്യങ്ങളും ആശയവിനിമയം നടത്താനുള്ള ഒരു മാധ്യമമാണ് സ്വപ്നം എന്നു പറയുന്നത്. ആത്മാവിന് എവിടെ നിന്ന് ഈ വിവരങ്ങൾ കിട്ടുന്നു എന്ന് വെച്ചാൽ; മറ്റ് അദൃശ്യ ശക്തികൾക്ക് ആത്മാവുമായിട്ട് ബന്ധമുണ്ട്. നമുക്ക് നേരിട്ട് ബന്ധം ഒന്നുമില്ല. ദൈവത്തിൽ നിന്നും കിട്ടിയ വിവരങ്ങൾ, മറ്റ് ദൂതന്മാരിലൂടെ - ദേവന്മാരിലൂടെ നമ്മുടെ ആത്മാവിന് കിട്ടിയിട്ട്, ഈ ആത്മാവ് നമുക്ക് പറഞ്ഞു തരുന്നതാണ് സ്വപ്നങ്ങളെല്ലാം.</p><p>ഇനി ആത്മാവിന് തന്നെ നമ്മളെ വിട്ട് വേറെ ഏതെങ്കിലും മണ്ഡലങ്ങളിൽ സഞ്ചരിയ്ക്കണമെങ്കിൽ, ആത്മാവ് സഞ്ചരിയ്ക്കും. പക്ഷേ നമ്മൾ ഇത് തിരിച്ചറിയുന്നതോ; - നമുക്ക് ഒരു സ്വപ്നം പോലെ തോന്നുകയുള്ളൂ. സ്വപ്നവും, നമ്മുടെ ആത്മാവ് നമ്മളിൽ നിന്നും ഒരു മേഖലയിലേയ്ക്ക് സഞ്ചരിയ്ക്കുന്നതും; അത് കണ്ടുകൊണ്ടിരിയ്ക്കുന്നവർക്കേ അത് തിരിച്ചറിയാൻ സാധിയ്ക്കൂ. അപ്പോൾ നമ്മൾ കാണുന്നതെല്ലാം എന്താണ് ഏതാണെന്ന് വ്യാഖ്യാനിച്ചു മനസ്സിലാക്കി എടുത്താൽ കാര്യങ്ങൾ ശരിയാകും. പക്ഷേ, ഇത് വ്യാഖ്യാനിച്ചു മനസ്സിലാക്കി എടുക്കാൻ പാടാണ്. ഒരാളുടെ സ്വപ്നം പല രീതിയിൽ വരും. അയാൾ കണ്ട കാര്യം വച്ചും, അനുഭവിച്ച കാര്യം വച്ചും, അയാൾ ചോദിച്ച ചോദ്യം വച്ചും, അയാളുടെ കൂടെയുള്ളവരെ വെച്ചും ഒക്കെയാണിത് കാണിച്ചു തരുന്നത്. ഒരാളുടെ സ്വപ്നം വ്യാഖ്യാനിയ്ക്കുക എന്ന് പറയുന്നത് തന്നെ വളരെ പാടാണ്. അയാളുടെ അടുത്ത് സകല വിധ വിശദാംശങ്ങളും ചോദിയ്ക്കണം - കണ്ട കാര്യങ്ങൾ ആദ്യം മുതൽ അവസാനം വരെ, അപ്പോൾ എന്തൊക്കെ തോന്നി, സ്വപ്നത്തിൽ കണ്ട ആളുടെ വസ്ത്രം, ഇതുപോലെ സ്വപ്നത്തിൽ കാണുന്ന സൂക്ഷ്മം ആയിട്ടുള്ള സകല കാര്യങ്ങളും ഓർത്തെടുത്ത് ഗ്രഹിച്ചെടുത്താൽ മാത്രമേ കൃത്യമായ ഉത്തരം കിട്ടുകയുള്ളൂ. സത്യം പറഞ്ഞാൽ അത് ഇത്തിരി പാടാണ്. പക്ഷേ നമ്മൾ അതിനു വേണ്ടി ശ്രമിച്ച് കണ്ട സ്വപ്നത്തെ അങ്ങനെ ആദ്യാവസാനം ആലോചിച്ച്, ഉണർന്ന ഉടൻ തന്നെ ഒരു പത്ത് പതിഞ്ച് മിനിറ്റ് കട്ടിലിൽ കിടന്നു കൊണ്ട് തന്നെ, അത് മുഴുവനും ഗ്രഹിച്ച് എടുത്തു വെച്ചാൽ നമുക്ക് ചിലപ്പോൾ അതിൽ നിന്ന് വ്യാഖ്യാനിച്ചു കിട്ടും. പക്ഷേ കുറേ കഴിഞ്ഞ ശേഷം ഒന്നുകൂടെ ആലോചിച്ചു കഴിഞ്ഞാൽ ഇതിന്റെ സൂക്ഷ്മമായ മർമ്മങ്ങൾ എല്ലാം മറന്നു പോകും. ഇതിന്റെ അകത്തു നിന്ന് മർമ്മ ഭാഗങ്ങളെല്ലാം ഓർത്തെടുത്ത് വെച്ചാലേ, അതിൽ നിന്ന് നമുക്ക് ഉത്തരമെടുത്ത് മുന്നോട്ട് പോകാൻ പറ്റുകയുള്ളൂ. പക്ഷേ പറ്റും എന്നുള്ളത് ഉറപ്പാണ്. ഇപ്പോൾ പിശാച് കാണിച്ചു തന്നാലും ശരി, ദൈവത്തിൽ നിന്ന് കാണിച്ചു തന്നാലും ശരി, നമ്മളിനി ഭാവനാ മണ്ഡലത്തിൽ പോയി എന്ത് കണ്ടാലും ശരി, സകല സ്വപ്നത്തിന്റെയും എല്ലാം പിന്നിൽ കാര്യങ്ങൾ ഉണ്ട്; അല്ലാതെ വെറുതെ കാണില്ല. എന്തു കണ്ടാലും അതിന്റെ പിന്നിൽ സംഗതികൾ ഉണ്ടെന്ന് മനസ്സിലാക്കണം.</p><p>വെളിപാട് കാണുക, അല്ലെങ്കിൽ സ്വപ്നം കാണുക എന്നതു കൊണ്ട്, നമ്മുടെ ഈ മൂന്നാം കണ്ണ് കൊണ്ട് ഒരു മണ്ഡലത്തിൽ നിന്നു കൊണ്ട് ചില കാര്യങ്ങൾ കാണുന്നതാണ്. ഇപ്പോൾ ഒരു ടീവി നമ്മൾ വാങ്ങിച്ചു. ആ ടീവി ഓൺ ചെയ്താൽ, റിമോട്ട് വച്ച് ചാനൽ മാറ്റിയാൽ പലതും കാണാമല്ലോ. അതേപോലെ, നമ്മുടെ ഈ സ്വപ്നദർശനം കാണുന്ന മേഖല ഭൗതിക മനസ്സുകൊണ്ട് ഒരാൾക്ക് തുറന്നു കിട്ടിക്കഴിഞ്ഞാൽ, ആ മേഖലയിൽ നടക്കുന്ന എന്തും കാണാം. ആ മേഖല ഒരു ടീവി പോലെയാണ്. ആ മേഖലയിൽ ആത്മാവ് വേണ്ടതെല്ലാം ആ ടീവിയിലൂടെ നമുക്ക് കാണിച്ചു തന്നുകൊണ്ടേയിരിയ്ക്കും. നമ്മുടെ ആത്മാവിന് അത്രയും ബലം ഇല്ലെങ്കിൽ അതിന്റെ ഇടയിൽ കൂടെ നമ്മുടെ ഉള്ളിലുള്ള പൈശാചിക ശക്തികളും, റിമോട്ട് വെച്ച് ചാനല് മാറ്റി വേറെ കാണിച്ച് തരുന്നതു പോലെ ആ ടീവിയിലൂടെ സ്വാധീനിച്ച് അതിലൂടെ കാണിച്ചു തന്നുകൊണ്ടിരിയ്ക്കും. ഇത് ആത്മാവിന് അറിയാം, പക്ഷേ ആത്മാവിന് ഒന്നും ചെയ്യാൻ പറ്റില്ല. അതിനെ മറികടന്നും കൊണ്ട് നമുക്ക് വിവരം തരാനുള്ള അത്രയും ശക്തി ആത്മാവിന് കാണില്ല. ബോധ മനസ്സുകൊണ്ട് നമ്മുടെ വിവരങ്ങളും കാര്യങ്ങളും തിരിച്ചറിഞ്ഞിട്ട് വേണം നമ്മൾ അത് കണ്ടുപിടിച്ച് നിയന്ത്രിയ്ക്കാൻ.</p><p>ഇതേപോലെ നന്മയുടെ ശക്തികൾ തരുന്ന ചില വിവരങ്ങൾ ആത്മാവിലൂടെ അല്ലാതെ തന്നെ ചിലപ്പോൾ ചില സംഗതികൾ സ്വപ്നത്തിലൂടെ കണ്ടെന്നിരിയ്ക്കും. കാര്യം, അത് അവിടെ തുറന്നു കിടക്കുമ്പോൾ, നമ്മുടെ ആത്മാവ് പോയി എന്തും കാണുന്നതാണ്. ചിലപ്പോൾ മറ്റു മണ്ഡലങ്ങളിൽ പോയി അത് കാണും. ഇത് ഒരു മേഖല തുറന്നു കിട്ടുന്നതാണ്. അതാണ് മൂന്നാം കണ്ണ് തുറക്കുന്നത് എന്ന് പറയുന്നത്. മറ്റു മണ്ഡലങ്ങളിൽ ഉള്ളതെല്ലാം ഒരു ടീവി കാണുന്നതു പോലെ നമ്മൾ കാണുകയാണ്. എന്തൊക്കെ ആ മേഖലയിൽ ഉണ്ടോ അതൊക്കെ നമുക്ക് കാണാൻ പറ്റും. ആ മേഖലയിലൂടെയാണ് നമ്മളുടെ ആത്മാവ് നമുക്ക് കാര്യങ്ങളൊക്കെ ഇങ്ങനെ പറഞ്ഞു തന്നുകൊണ്ടിരിയ്ക്കുന്നത്. നമുക്ക് സ്വപ്നം പോലെ അത് തോന്നുമെങ്കിലും, പൈശാചികവും ഉണ്ട്. ഇതൊന്നും നമ്മുടെ ആത്മാവ് കാണിച്ചുതരുന്നതല്ല, ആ തുറന്നു കിടക്കുന്നതിലൂടെ നമ്മുടെ ആത്മാവ് അത് കാണുന്നതാണ്. സ്ഥിരം കാണുന്നവർക്ക് അറിയാം ഇത് സ്വപ്നമാണോ അല്ലാതെ കാണുന്നതാണോ എന്ന്. സ്ഥിരമായിട്ട് ഇങ്ങനെ പല പല ദർശ്ശനങ്ങൾ കാണുന്നവർക്ക് അതിന്റെ വ്യത്യാസം അനുഭവിയ്ക്കാൻ പറ്റും.</p><h4>രണ്ടാം പുനരുദ്ധാനം</h4><p>സുജോ സാർ പറയുന്നത് സത്യയുഗത്തിലേയ്ക്കുള്ള കാര്യങ്ങളാണ്. സത്യയുഗം എന്നുള്ള ആ കാലഘട്ടം അല്ലെങ്കിൽ പുതിയ ആകാശം പുതിയ ഭൂമി എന്ന് പറയുന്ന ആ ഒരു അനുഭവം. അതിലേയ്ക്ക് പ്രവേശിയ്ക്കുന്നവർക്ക് വേണ്ടിയുള്ള നിയമങ്ങൾ വ്യവസ്ഥകൾ ദൈവം സുജോ സാറിന് പറഞ്ഞു തരുന്നത്, നമുക്ക് പറഞ്ഞു തരുന്നതാണ്. ആരെങ്കിലും ആ വ്യവസ്ഥയിൽ ശരിയായി വന്നിട്ടുണ്ടെങ്കിൽ അത് നിങ്ങളുടെ ഭാഗ്യം. നിങ്ങൾ അതിന് യോഗ്യനായി.</p><p>രണ്ടാം പുനരുദ്ധാനം അങ്ങനെയല്ല. ഭൂമിയുടെ അന്ത്യത്തോളം കർമ്മം തെറ്റി കിടക്കുന്നതിന്റെ ഫലമെല്ലാം അനുഭവിച്ചുകൊണ്ടിരിയ്ക്കണം. എന്നിട്ട് അവർക്ക് സ്വർഗ്ഗത്തിൽ തന്നെ പോകാൻ പറ്റും. പക്ഷേ ഭൂമിയിലുള്ള സത്യയുഗം എന്ന ഈ കാലഘട്ടത്തിലേയ്ക്ക് അവരുടെ തലമുറയോ അവരോ പ്രവേശിയ്ക്കില്ല. ആർക്കു വേണം എങ്ങനെ വേണം അത് അവരവരുടെ തിരഞ്ഞെടുപ്പാണ്. അല്ലാതെ ഇതെല്ലാം പറഞ്ഞു തരുമ്പോഴേക്കും, ഈ വ്യവസ്ഥ തെറ്റിക്കിടക്കുന്നവർ കിടന്ന് പിറുപിറുത്തിട്ടോ, ദൈവത്തോട് മറുത്തടിച്ചിട്ടോ, കാര്യമൊന്നുമില്ല. തെറ്റിക്കിടക്കുന്ന കർമ്മത്തിന്റെ ഫലം അവരവർ അനുഭവിച്ചു തീർക്കണം. അതെന്തായാലും അനുഭവിച്ചിരിയ്ക്കും. അവരുടെ മക്കളിലൂടെയോ എങ്ങനെയെങ്കിലും അത് അനുഭവിച്ചു തീരും. എന്നിട്ട് ആ ആത്മാക്കളെ ദൈവം സ്വർഗ്ഗത്തിലോട്ട് കൊണ്ടുപോകും. ഭൂമിയിൽ മൊത്തം കഷ്ടമായിരിയ്ക്കും. അവരുടെ കണ്ണുനീർ സ്വർഗ്ഗത്തിൽ ചെല്ലുമ്പോൾ ദൈവം തുടച്ചു മാറ്റും എന്ന് പറഞ്ഞാൽ, അങ്ങ് കയറുന്നത് വരെയും കരച്ചിൽ ആയിരിയ്ക്കും. ഒരു വിഭാഗം ജനങ്ങൾ അങ്ങനെയേ പോവുകയുള്ളൂ. നമുക്ക് ഇപ്പോൾ അവരെ ഉപദേശിച്ചു നന്നാക്കാൻ ഒന്നും പറ്റില്ല.</p><p>അറിവ് എടുക്കുക, ആ അറിവെടുത്തതിനു ശേഷം എന്ത് വേണമെന്ന് അവരവർ തീരുമാനിയ്ക്കുക. പറ്റാത്തവർ, ദൈവത്തോട് പ്രാർത്ഥിയ്ക്കുക. സാഹചര്യം മാറ്റിത്തന്ന് എനിക്ക് സത്യയുഗം ആസ്വദിയ്ക്കണം അല്ലെങ്കിൽ ഭൂമിയിലെ സുഖം എനിക്ക് വരണം; എനിക്ക് ഒന്നാം പുനരുദ്ധാനത്തിൽ പങ്കു വരണമെന്ന് അവനവൻ ആഗ്രഹിച്ചാൽ, സാഹചര്യത്തിലൂടെ അത് ചെയ്യും. അല്ലാതെ എന്റെ കുടുംബം പ്രശ്നങ്ങളൊന്നുമില്ലാതെ ഇങ്ങനെ പോയാൽ മതി എന്ന് ചിന്തിയ്ക്കുന്നവർക്ക് നാളെ ഇതിന്റെയൊക്കെ ഫലം നിയമത്തിൽ അനുഭവിച്ചറിയേണ്ടതായി വരും.<br>സത്യപ്രകാശം</p>`
+        fullContentHtml: `<p><strong>പഠന സംഗ്രഹം</strong><br>2026 ഒക്ടോബർ 29, വ്യാഴാഴ്ച<br><strong>വിഷയം:</strong> ഇന്നുവരെ ചർച്ച ചെയ്ത ചർച്ചകളിലെ സംശയനിവാരണം.</p><h4>സ്ത്രീകളുടെ ധർമ്മം</h4><p><strong>ചോദ്യം:</strong> സുഭാഷിതങ്ങൾ 31: 10 - 28 പ്രകാരമുള്ള ഉത്തമയായ ഭാര്യയെ കണ്ടുപിടിയ്ക്കാൻ ആർക്ക് കഴിയും?</p><p><strong>ഉത്തരം:</strong> സുഭാഷിതങ്ങളിൽ ഈ പറയുന്ന കാര്യങ്ങൾ എല്ലാം ഒത്തിണങ്ങി വന്നാൽ സ്ത്രീ ശരിയാണ്. പക്ഷേ ഈ കാലഘട്ടത്തിൽ അങ്ങനെയല്ല. ഈ കാലഘട്ടത്തിൽ ഭർത്താക്കന്മാർക്ക് വീട്ടുജോലി, ഭാര്യമാർ കുടുംബനേതൃത്വം ഏറ്റെടുത്ത് കുടുംബത്തിന്റെ തല സ്ത്രീയായിട്ടിരിക്കുകയല്ലേ? അവൾ വാ തുറന്നാൽ ജ്ഞാനം വരുമോ? അനാവശ്യ വാക്കും വിരട്ടും ഭീഷണിയും തെറിവാക്കും ഒക്കെ അല്ലേ വായിൽ വരുന്നത്? നിങ്ങൾ ഈ പറയുന്ന എല്ലാം ഒത്തിണങ്ങി വന്ന സ്ത്രീ എന്ന് പറയുന്നത് ശരിയാണ്. അല്ലാതെ വരുമാനത്തിനു വേണ്ടി മാത്രം സ്ത്രീ പോവുകയും ഭർത്താവിനെയും, കുടുംബ കാര്യങ്ങളും നേരാംവണ്ണം നോക്കാതെ, രാവിലെ ജോലിക്ക് പോയിട്ട് രാത്രി കയറി വന്നിട്ട്, മക്കളെ അമ്മയുടെ കയ്യിൽ ഏൽപ്പിക്കുക, ജോലിക്കാരിയെ വച്ച് മക്കളെ നോക്കുക, എന്നിട്ട് ഭാര്യ പണത്തിനു വേണ്ടി മാത്രമുള്ള പോക്ക്, ആ കാശ് എന്തു ചെയ്യുന്നു എന്ന് ഭർത്താവിനും അറിഞ്ഞുകൂടാ. ഭാര്യ പോയാൽ തന്നെ എവിടേയ്ക്ക് പോകുന്നു എന്തൊക്കെ കാണിയ്ക്കുന്നു എന്ന് ഭർത്താവിന് യാതൊരു ബോധവുമില്ല. ഭർത്താവ് വേറൊരു രീതിയിൽ പോകുന്നു. അതാണ് പ്രശ്നം. ദൈവം ഒരുകാലത്ത് നല്ല കാര്യങ്ങൾ പറഞ്ഞതെല്ലാം. അതിന്റെ ചില കാര്യങ്ങൾ മാത്രം എടുത്തു വച്ചുകൊണ്ട്, ബാക്കി എല്ലാം തള്ളിക്കളഞ്ഞിട്ട് വഴി തെറ്റി പോകുന്നതു കൊണ്ടാണ്; പിന്നീട് ദൈവം ഇതെല്ലാം മാറ്റി മാറ്റി കർശ്ശനമാക്കി കൊണ്ടുവരുന്നത്. ഇപ്പോൾ ദൈവം കർശ്ശനമായി.</p><p><strong>ചോദ്യം:</strong> സ്ത്രീകൾക്ക് മാത്രം ചെയ്യാൻ പറ്റുന്ന എന്ത് ദൗത്യമാണ് ജീവിതത്തിൽ ഉള്ളത്?</p><p>സ്ത്രീയുടെ മുഖ്യ പങ്ക് എന്ന് പറയുന്നത് അടുത്ത തലമുറയെ തെറ്റ് കൂടാതെ വളർത്തിയെടുക്കുക. മറ്റുള്ളവർക്ക് അറിവ് - ജ്ഞാനം പകർന്നു കൊടുക്കുക. സ്ത്രീയ്ക്ക് എത്രത്തോളം വേണമെങ്കിലും അറിവ് സമ്പാദിക്കാം. ഭർത്താവിന് കീഴ്പ്പെട്ടു നിന്ന്, ഭർത്താവിന് എന്തൊക്കെ വേണമൊ സഹായങ്ങൾ ചെയ്യേണ്ടത് അതെല്ലാം ചെയ്ത് ഭർത്താവിനെ സഹായിയ്ക്കുക. മക്കളെ പ്രസവിയ്ക്കുക. അത് ഒരിക്കലും ഒരു ആണിന് പറ്റില്ലല്ലോ, ഇതാണ് പ്രധാനം.</p><p>നമ്മൾ, പറയുന്നത് കേട്ടിട്ടുണ്ടല്ലോ: സ്ത്രീയാണ് വീട്ടിലെ വിളക്ക്. ഒരു സ്ത്രീ വിചാരിച്ചാൽ കുടുംബം നന്നാകും. ഒരു സ്ത്രീ ആ കുടുംബത്തെ നശിപ്പിയ്ക്കുകയും ചെയ്യും എന്നൊക്കെ പറയാറുണ്ടല്ലോ. അതൊക്കെ ശരി തന്നെ. കാരണം, ഒരു വീട്ടിലെ മക്കളെ വളർത്താനും അവരെ നല്ല രീതിയിൽ എത്തിയ്ക്കാനും; ദൈവത്തോട് സദാ പ്രാർത്ഥിക്കേണ്ട ഒരു വലിയ ദൗത്യം സ്ത്രീകൾക്കാണ് ഉള്ളത്. എങ്ങനെയുള്ള ഭർത്താവായാലും ആ ഭർത്താവിനെ നന്നാക്കിത്തരാൻ ദൈവത്തോട് പ്രാർത്ഥിയ്ക്കുകയും. ഏത് തരം ഭർത്താവിനെയും സ്ത്രീയുടെ പെരുമാറ്റം കൊണ്ട്, നല്ല പ്രവർത്തികൾ കൊണ്ട്, നന്നാക്കി മാറ്റിയെടുക്കുന്നതിന്റെ ഉദാഹരണം കാണിച്ചു കൊടുക്കേണ്ടത് സ്ത്രീ തന്നെയാണ്. ഒരു കുടുംബത്തിൽ ഏറ്റവും പ്രധാനമായി കണക്കാക്കപ്പെടുന്നത് സ്ത്രീയാണ്.</p><p><strong>ചോദ്യം:</strong> സ്ത്രീ അബലയാണോ? സൃഷ്ടിയിൽ ഏറ്റവും അവസാനത്തേതും, ഏറ്റവും ശക്തവും ഏറ്റവും പ്രധാനപ്പെട്ട ഒരു സൃഷ്ടിയുമാണ് സ്ത്രീ. ഭൗതിക തലങ്ങളിൽ ബന്ധപ്പെട്ട് നിൽക്കുന്ന പുരുഷ വർഗ്ഗത്തിന് ഉന്നതമായ ആത്മീയതലത്തിലേക്ക് ബന്ധിപ്പിക്കുന്ന ദൈവത്തിന്റെ ഒരു പ്രത്യേക ഉപകരണം അല്ലേ സ്ത്രീ?</p><p><strong>ഉത്തരം:</strong> ദൈവം ആദ്യം ഒരാളെ സൃഷ്ടിച്ചു. ആ ആണിൽ നിന്നുമാണ് കുറച്ച് ശക്തിയെടുത്ത് സ്ത്രീയെ സൃഷ്ടിച്ചത്. ആ സ്ത്രീയെ സൃഷ്ടിച്ചത് തന്നെ അയാൾക്ക് കൂട്ടായിട്ടാണ്. ഇത് എന്തിനാണ് ചിന്തിച്ചാൽ ബാക്കി കാര്യങ്ങൾ നമുക്ക് കിട്ടും. സ്ത്രീ അബല എന്നല്ല. പുരുഷനെ സഹായിയ്ക്കാൻ പുരുഷന്റെ കീഴിൽ നിൽക്കുന്ന സ്ത്രീ, ആ സ്ത്രീയെ അബല എന്ന് എങ്ങനെ പറയാൻ പറ്റും? പുരുഷൻ അമേരിക്കൻ പ്രസിഡെന്റ് ആണെങ്കിൽ അയാളുടെ ഭാര്യയുടെ ശക്തിയും നിലയും നമ്മുടെ ഈ ഗ്രൂപ്പിലുള്ള സാധാരണ ഒരു സ്ത്രീയ്ക്ക് കിട്ടുമോ? ബാക്കിയുള്ള സ്ത്രീകളെ വച്ച് നോക്കുമ്പോൾ വലിയ നിലയിൽ ആയിരിയ്ക്കും ആ സ്ത്രീ. പല കാര്യത്തിലും അധികാരങ്ങളും കാണും, എന്തെല്ലാം കിട്ടും. ഭർത്താവ് ഒരു പടി മുകളിൽ നിൽക്കണം എന്നേയുള്ളൂ, വേറൊന്നുമല്ല. ഇപ്പോൾ മാതാ അമൃതാനന്ദമയി. എത്രയോ ആൾക്കാരെ നിയന്ത്രിച്ച് എത്രയോ വലിയ നിലയിൽ നിൽപ്പുണ്ട്. നന്മയോ തിന്മയോ എന്തോ ആയിക്കോട്ടെ, സ്ത്രീ നിൽക്കുന്നത് കണ്ടോ? സ്ത്രീയ്ക്ക് സ്ഥാനമില്ലെന്നൊ, അബല അല്ലെന്നുള്ളതോ അല്ല വിഷയം. വിവാഹം കഴിഞ്ഞ് ഒരു തലയായ പുരുഷന്റെ കീഴിൽ ഭാര്യയായി വന്നു കഴിഞ്ഞാൽ, ഒരു പടി താഴെ. എന്തൊക്കെയുണ്ടെങ്കിലും, എത്ര കഴിവുണ്ടെങ്കിലും ആ പുരുഷന്റെ ഒരു പടി താഴെ നിന്നേ കാര്യങ്ങൾ ചെയ്യാൻ പറ്റുകയുള്ളൂ. പുരുഷൻ ഒരുപടി മുകളിൽ നിന്ന് ഇതെല്ലാം ചെയ്യും, ഒരുപടി താഴെ നിന്നുകൊണ്ട് സ്ത്രീയും ചെയ്യും.</p><p><strong>ചോദ്യം:</strong> ശരിയല്ലാത്ത ഒരു കാര്യം പുരുഷൻ ചെയ്യുമ്പോൾ അത് തെറ്റാണെന്ന് ഭാര്യ പറയുന്നത് തെറ്റാണോ? അത് ദൈവനിന്ദ ആയിട്ട് വരുമോ?</p><p><strong>ഉത്തരം:</strong> ഭർത്താവിന്റെ അടുത്ത് നമ്മൾ തെറ്റ് ചൂണ്ടിക്കാണിയ്ക്കുന്നതും അന്യനായ ഒരാളുടെ അടുത്ത് തെറ്റ് ചൂണ്ടിക്കാണിയ്ക്കുന്നതും തമ്മിൽ വ്യത്യാസമുണ്ട്. ഭർത്താവിന്റെ അടുത്ത് തെറ്റ് ചൂണ്ടി കാണിയ്ക്കുമ്പോൾ നമ്മൾ ഭർത്താവിന്റെ കീഴിൽ നിൽക്കുന്നതു കൊണ്ട് അത് ചൂണ്ടിക്കാണിക്കുന്ന രീതിയിൽ വ്യത്യാസമുണ്ട്. അവിടെ കാര്യം പറഞ്ഞ് മനസ്സിലാക്കുന്നത് പോലെ; സ്നേഹത്തിലും, ആ നിലയിലും തെറ്റിനെ പറഞ്ഞു മനസ്സിലാക്കി കൊടുക്കണം. അല്ലാതെ ഭർത്താവിന്റെ അടുത്ത്, "പണ്ടേ നിങ്ങളുടെ സ്വഭാവം ഇങ്ങനെയായിരുന്നു, ഇത് നേരത്തെ എനിയ്ക്ക് മനസ്സിലായിരുന്നു, നിങ്ങൾ കാണിയ്ക്കുന്നത് അത്രയും മണ്ടത്തരം" എന്നൊക്കെയുള്ള അധികാര രീതിയിൽ സംസാരിയ്ക്കുമ്പോഴാണ് അവിടെ പ്രശ്നം വരുന്നത്. അപ്പോൾ സ്ത്രീ ഭർത്താവിന്റെ തൊട്ട് മുകളിലെ നിലയിൽ കയറി സംസാരിയ്ക്കുകയാണ്. അങ്ങനെ സംസാരിയ്ക്കുമ്പോൾ ദൈവീക കണ്ണിൽ അവിടെ പ്രശ്നം വരും. അപ്പോൾ, സ്ത്രീ താഴത്തെ തട്ടിൽ നിന്ന് എങ്ങനെയാണ് ഉപദേശിയ്ക്കേണ്ടത്, അങ്ങനെ ഉപദേശിക്കണം. ഭർത്താവിന്റെ ഭാഗത്തു നിന്ന് ഏതെങ്കിലും ഒരു തെറ്റ് നമ്മൾ കാണുന്നുണ്ട് എങ്കിൽ, തീർച്ചയായും അവരെ ഉപദേശിയ്ക്കണം. അവരുടെ കീഴിൽ തന്നെ നിന്നുകൊണ്ട് അവരെ പഠിപ്പിയ്ക്കുന്ന രീതിയിൽ ആവാതെ, എനിയ്ക്ക് ആത്മീയ കാര്യങ്ങൾ ഇത്തിരി അറിയാം എന്നുള്ള രീതിയിലും പറയാതെ, ഒരു ഭാര്യ എന്നുള്ള രീതിയിൽ നിന്നുകൊണ്ട് ഭർത്താവിനെ ഉപദേശിയ്ക്കുന്നതിൽ യാതൊരു തെറ്റുമില്ല. അങ്ങനെ തന്നെ ചെയ്യണം.</p><p><strong>ചോദ്യം:</strong> പ്രവാചക പദവിയിൽ സ്ത്രീകൾ വരുമോ? ബൈബിളിൽ പ്രവാചകരായ സ്ത്രീകളെക്കുറിച്ച് പറയുന്നുണ്ടല്ലൊ!</p><p><strong>ഉത്തരം:</strong> പുരുഷന്റെ മേൽ അധികാരം വഹിയ്ക്കാനുള്ള അനുവാദം സ്ത്രീയ്ക്ക് ദൈവം കൊടുത്തിട്ടില്ല. സ്ത്രീയ്ക്ക് എപ്പോഴും സ്ത്രീകളെ മാത്രമേ ഉപദേശിയ്ക്കാനും പഠിപ്പിയ്ക്കാനും നേർവഴിയ്ക്ക് നയിയ്ക്കാനും ദൈവം വച്ചിരിയ്ക്കുന്ന ഒരു വഴിയുള്ളൂ. പുരുഷനാണെങ്കിൽ അങ്ങനെയല്ല; പുരുഷന്മാരെയും സ്ത്രീകളെയും ഒരേപോലെ ആത്മീയ മേഖല പഠിപ്പിയ്ക്കാനും അവരുടെ മേൽ അധികാരമെടുക്കാനും ഒരു പുരുഷനും പറ്റും. സ്ത്രീകൾക്ക് ഒരു പുരുഷന്റെ മേൽ അധികാരം എടുക്കാൻ പറ്റാത്തതു കൊണ്ടാണ്, പ്രവാചകന്മാരായിട്ട് ദൈവം സ്ത്രീകളെ തിരഞ്ഞെടുക്കാത്തത്. പ്രവാചകൻ എന്ന് പറയുമ്പോൾ അത്രയും ഉയർന്ന നിലയിൽ ഉള്ളവരായിരിയ്ക്കണം. സ്ത്രീകൾക്ക് എങ്ങനെയായാലും അത് പറ്റില്ലല്ലോ. പുരുഷന്റെ മേൽ അധികാരമില്ലല്ലോ.</p><p>ബൈബിളിൽ പറയുന്നതും, ഇന്ന് ചുറ്റുപാടും മാധ്യമങ്ങളിലും കാണുന്നതും, സ്ത്രീകൾക്ക് പ്രവചന വരം ഉണ്ട് എന്നാണ്. ഇവരാരും പ്രവാചകർ അല്ലല്ലോ. വരം തൽക്കാലമായി കിട്ടുന്നതാണ്. ഈ അന്ത്യകാലത്ത് ദൈവം അതെല്ലാം പിൻവലിച്ചിരിപ്പുണ്ട്. അതെല്ലാം അവരിൽ നിന്നും നഷ്ടപ്പെട്ടു പോകും. കൃപാ കാലത്ത് അങ്ങനെയൊക്കെ ചില കാര്യങ്ങൾ കിട്ടിക്കൊണ്ടിരുന്നതാണ്. യഥാർത്ഥ പ്രവാചക എന്നൊന്നില്ല; പ്രവാചകൻ എന്നേയുള്ളൂ. പൈശാചിക ശക്തികളുടെ കൂടെ നിൽക്കുന്ന ചില പ്രവാചകിമാർ ഉണ്ട്. ദൈവത്തിന്റെ നന്മയിൽ അങ്ങനെ ഇല്ല.</p><p><strong>ചോദ്യം:</strong> എല്ലാ ഉത്തരവാദിത്വങ്ങളും സ്ത്രീകൾ ഒറ്റയ്ക്ക് ചെയ്യുന്നതിൽ തെറ്റുണ്ടോ?</p><p><strong>ഉത്തരം:</strong> ദൈവം കർമ്മങ്ങൾ രണ്ടായിട്ട് കൊടുത്തിട്ടുണ്ട്. ഒന്ന് സ്ത്രീകൾക്ക് ഒരു വിഭാഗം കൊടുത്തു; മറ്റൊന്ന് പുരുഷന്മാർക്ക് ഒരു വിഭാഗം കൊടുത്തു. സ്ത്രീയ്ക്ക് കൊടുത്തതു തന്നെ കൂടുതലാണ്. സ്ത്രീയ്ക്ക് കൊടുത്ത ജോലി ചെയ്യാൻ ബാധ്യസ്ഥയാണ്. വീടും പരിസരവും വൃത്തിയായി സൂക്ഷിയ്ക്കുക, ആഹാരം പാകം ചെയ്യുക, മക്കളെ വളർത്തുക, പ്രസവിയ്ക്കുക, ഭർത്താവ് ഉണ്ടെങ്കിൽ ഭർത്താവിന് ഭൗതികത്തിൽ എന്തെങ്കിലും സഹായം ചെയ്തു കൊടുക്കുക. വലിയ വലിയ ദൗത്യങ്ങൾ സ്ത്രീകൾക്ക് നേരത്തേ കൊടുത്തിട്ടുണ്ട്.</p><p>ഭർത്താവിന്റെ ജോലി എന്ന് പറഞ്ഞു കഴിഞ്ഞാൽ വീട്ടിലേയ്ക്ക് ഭാര്യയ്ക്ക് മക്കൾക്ക് എന്തൊക്കെ ആവശ്യങ്ങളുണ്ട് അതിനുള്ള പണം എത്ര കഷ്ടപ്പെട്ട് ആണെങ്കിലും വിയർത്ത് അധ്വാനിച്ച് സമ്പാദിച്ചു കൊടുക്കുക. എങ്ങനെ വലിയൊരു ജോലിയാണ് ഭർത്താവിന് കൊടുത്തേക്കുന്നത്. നമ്മുടെ അഭിപ്രായത്തിൽ, ഭർത്താവിന്റെ ജോലി സുഖമാണ്. കുറച്ചു ബുദ്ധിയും ആരോഗ്യവും ജോലി ചെയ്യാനുള്ള കഴിവും ഉണ്ടെന്നുണ്ടെങ്കിൽ ദൈവം ഏൽപ്പിച്ച ജോലി എളുപ്പത്തിൽ ചെയ്യാൻ പറ്റും. സ്ത്രീയ്ക്ക് ഇപ്പോൾ ഉള്ള ജോലി കുറച്ച് പാടാണ്. കാരണം, മക്കളെയൊക്കെ വളർത്തി നേർവഴിക്ക് എത്തിയ്ക്കുക എന്ന് പറയുന്നത് വിചാരിയ്ക്കുന്ന പോലെ എളുപ്പമല്ല; നല്ല പാടാണ്. കാരണം, പിള്ളേര് കാണിയ്ക്കുന്ന ഓരോ മണ്ടത്തരങ്ങളും; ക്ഷമയോടും സ്നേഹത്തിലും, അറിവ് നേടിയും, പഠിപ്പിച്ച് എടുക്കാൻ തന്നെ 'വട്ടാവും'. അത് അമ്മമാർക്ക് അറിയാം. ഇതോടൊപ്പം തന്നെ, വീട് വൃത്തിയാക്കുക തുണികൾ കഴുകിക്കൊടുക്കുക, കുട്ടികളുടെ കാര്യങ്ങൾ നോക്കുക; മൊത്തം അധികപ്പണിയാണ്. ഭർത്താക്കന്മാർക്ക് ഒന്നും അറിയേണ്ട; രാവിലെ വീട്ടിൽ നിന്ന് പോയി വൈകുന്നേരം കയറി വന്നാൽ മതി. ശരിയ്ക്കും മനസ്സിലാവാത്ത കാര്യം എന്താണെന്ന് വച്ചു കഴിഞ്ഞാൽ ഇത്രയും ജോലികൾ കിടക്കവേ, ഭർത്താക്കന്മാരുടെ ജോലിയും കൂടെ സ്ത്രീകൾക്ക് ചെയ്തേ പറ്റൂ: "വരുമാനം കൂടി എനിയ്ക്ക് കണ്ടെത്തണം' എന്ന് സ്ത്രീ ചിന്തിയ്ക്കുന്നത് ശരിക്കും മാനസികമായിട്ട് ഇത്തിരി പ്രശ്നമുണ്ടെന്ന് നമുക്ക് തോന്നുകയുള്ളൂ. ഇല്ലെന്നുണ്ടെങ്കിൽ, സ്ത്രീയ്ക്ക് ഏൽപ്പിച്ച ജോലി ഒന്നും ചെയ്യാതെ; ഈ ആണുങ്ങളുടെ ജോലി മാത്രം ചെയ്യാനായിരിയ്ക്കും സ്ത്രീയുടെ പദ്ധതി. അങ്ങനെ വരുമ്പോഴേക്കും പ്രകൃതിയുടെ വ്യവസ്ഥ തെറ്റി. സ്ത്രീയ്ക്ക് ദൈവം ഏൽപ്പിച്ച കടുത്ത ജോലി സ്വതവേ ഉണ്ട്. ഇതിനും പുറമേ, ഭർത്താവ് ഉഴപ്പുന്ന ഇടത്ത് സാമ്പത്തികം കൂടെ കണ്ടെത്തി ഉണ്ടാക്കി വരിക എന്ന് പറയുമ്പോൾ; സ്ത്രീ ഇരട്ടി പണി ചെയ്യുകയാണ്. അങ്ങനെ വരുമ്പോൾ ആ സ്ത്രീ ഭൂമിയിൽ നരകം അനുഭവിയ്ക്കുകയാണ്. അല്ലാതെ, ഇരട്ടിപ്പണിയും മൂന്നിരട്ടിപ്പണിയും ചെയ്യുക എന്ന് പറയുന്ന ഒരു സ്ത്രീക്ക് മാനസികമായ രോഗമാണെന്നേ നമുക്ക് പറയാൻ പറ്റുകയുള്ളൂ.</p><p><strong>ചോദ്യം:</strong> സത്യയുഗത്തിൽ എത്താൻ സ്ത്രീ പുരുഷന്മാർ കുടുംബ ജീവിതത്തിൽ പാലിക്കേണ്ട പ്രധാന നിയമം എന്താണ്?</p><p><strong>ഉത്തരം:</strong> ഈ വ്യവസ്ഥകളും കാര്യങ്ങളും ഒക്കെ കേട്ടാൽ ആത്മീയമായി വളർച്ച വരും. ആത്മീയ വളർച്ച വന്ന ഒരു ആത്മാവ് സ്ത്രീയാണെങ്കിൽ, ആ വ്യക്തിക്ക് ഭർത്താവ് ജോലി ചെയ്യുന്നതു പോലെ സമ്പാദിക്കണം എന്നുള്ള ആഗ്രഹവും ആ മനസ്സും പൂർണ്ണമായിട്ട് അങ്ങോട്ട് മാറിപ്പോകും. പകരം, മക്കളുടെ കാര്യങ്ങൾ നല്ലപോലെ നോക്കണം, വീടും പരിസരവും വൃത്തിയായി സൂക്ഷിയ്ക്കണം, ഇങ്ങനെയൊക്കെയുള്ള അതിലോട്ടേ ആത്മാവിന് താത്പര്യം വരികയുള്ളൂ. ആത്മീയ വളർച്ചയില്ലാത്ത സ്ത്രീകളാണ് ഭൗതിക കാര്യങ്ങൾക്ക് വേണ്ടി തെറ്റി, തെറ്റായിക്കൊണ്ട് ഓടിക്കൊണ്ടിരിക്കുന്നത്. പുരുഷന്മാരും അങ്ങനെ തന്നെയാണ്. ആത്മീയ വളർച്ച വന്ന ഒരു പുരുഷൻ, യഥാർത്ഥ ആത്മീയ വളർച്ച വന്നാൽ പിന്നെ സ്വന്തം ഭാര്യയെ ഇരട്ടപ്പണി കൊടുത്തു ദ്രോഹിയ്ക്കാൻ ശ്രമിയ്ക്കുകയില്ല. മാത്രവുമല്ല, ഭാര്യ ചെയ്യേണ്ട ജോലി ഭർത്താവിന് ചെയ്യാൻ തോന്നുകയുമില്ല. ആത്മീയ വളർച്ച വന്ന ആൾക്കാരുടെ കാര്യമാണ് ഈ പറയുന്നത്. ഇത് താനേ വരുന്ന ഒരു മാനസികാവസ്ഥയാണ്. ഇപ്പോൾ അങ്ങനെ ഒരു അവസ്ഥ വരുന്നില്ല എന്ന് വെച്ചാൽ, ആത്മീയ വളർച്ച വന്നിട്ടില്ല എന്നർത്ഥം. ആത്മാവായിട്ട് ആ ഒരു നിലയിൽ ഒന്നും ആകുന്നില്ല. ആവാത്ത കാലത്തോളം ഈ വ്യവസ്ഥ തെറ്റിയേ ജീവിയ്ക്കുകയുള്ളൂ.</p><p>ഒരു കുടുംബത്തിൽ ഇപ്പോൾ പുരുഷന് ആത്മീയ വളർച്ച വന്നു എന്ന് വച്ചോളൂ. ആ സ്ത്രീയ്ക്ക് ആത്മീയ വളർച്ച വന്നില്ല എന്നുണ്ടെങ്കിൽ അവർ തമ്മിൽ ഒന്നിച്ചു പോകുന്നത് വളരെ പാടായിരിയ്ക്കും. കാരണം അങ്ങോട്ട് പൊരുത്തപ്പെടുകയില്ല. രണ്ടുപേരും ഒരേപോലെ ആ വളർച്ച വന്നാലേ ഒരു കുടുംബത്തിൽ നല്ല കൃത്യമായിട്ട് സുഖമായിട്ട് പോകാൻ പറ്റുകയുള്ളൂ. ആത്മീയ വളർച്ച വരുന്ന ഒരു വ്യക്തിയ്ക്ക് ആത്മീയ വളർച്ച ഇല്ലാത്തവരുടെ കൂടെ ജീവിയ്ക്കുന്നത് നരകതുല്യമായിരിയ്ക്കും. ഒന്നുകിൽ രണ്ടുപേരും ആത്മീയ വളർച്ച ഇല്ലാത്ത ശിശുക്കളെപ്പോലെ എല്ലാവരും ചെയ്യുന്നത് പോലെ ഭൗതികത്തിൽ തോന്നുന്നത് പോലെ അങ്ങ് ജീവിച്ചു പോവുക. അതിന്റേതായ കഷ്ടങ്ങളും കാര്യങ്ങളും അങ്ങ് നേരിടുക. അങ്ങനെയുള്ള കുടുംബങ്ങളിൽ എപ്പോഴും പ്രശ്നങ്ങളും വിഷയങ്ങളും രോഗങ്ങളും അങ്ങനെയുള്ള കാര്യങ്ങൾ വന്നു കൊണ്ടേയിരിയ്ക്കും. അവർ പലരും നിയമം പാലിയ്ക്കാൻ സന്നദ്ധരല്ല. കാരണം, എത്ര നാൾ കാത്തിരുന്ന് പരീക്ഷ എഴുതിയ ജോലിയാണ് കിട്ടിയിട്ടുള്ളത്. അത് കളയാനുള്ള മനസ്സ് ഒന്നും വരില്ല. അവർ പറയുന്നത് ഇങ്ങനെ ആഗ്രഹിച്ചു കിട്ടിയ ജോലി ഒന്നും കളയാൻ പറ്റുകയില്ല, മരണം വരെ ഇങ്ങനെയുള്ള ദുരിതം അനുഭവിച്ചു കൊള്ളാം.</p><p>അമ്മ ശരി ഇല്ലാതെ വരുമ്പോഴേയ്ക്കും കുറച്ചു കഴിഞ്ഞു മക്കളിൽ പൈശാചികത കയറി വരും എന്നതിൽ മാറ്റം ഒന്നുമില്ല. കാരണം, ദൈവം - പ്രകൃതി പറയുന്നതാണ്. കുട്ടികൾ വഴി തെറ്റി പോകുന്നതിന്റെ മുഖ്യ കാരണം അമ്മമാരുടെ സ്വാധീനം കുടുംബത്തിൽ വരാത്തതുകൊണ്ടാണ്. അമ്മമാർ രാവിലെ ഇറങ്ങിപ്പോകുമ്പോൾ മക്കളെ നയിക്കേണ്ട അവിടെ തെറ്റിപ്പോവുകയാണ്. കാരണം, വീട്ടിൽ മറ്റുള്ളവർ നോക്കുന്നത് ഒന്നും അമ്മ നോക്കുന്നത് പോലെ വരില്ല. അമ്മയ്ക്ക് അറിവും വിവരവും ഒന്നും കാണില്ല. അമ്മ തോന്നിയത് പോലുള്ള ജീവിതം, ഭർത്താവ് നേരെ തല തിരിച്ചുള്ള വേറൊരു ജീവിതം. ഇത് കണ്ട് വളരുന്ന മക്കളും തല തിരിഞ്ഞു പോവില്ലേ? വേറെ ഒരു മാറ്റവും ഒന്നുമില്ല. ഇതൊക്കെ അനുഭവിക്കേണ്ടതായി വരും. കാരണം, എല്ലാവർക്കും ഈ നിയമം പാലിയ്ക്കാൻ പറ്റില്ല. അത് പറ്റണമെന്നുണ്ടെങ്കിൽ ദൈവത്തോട് അത്രയും തീക്ഷ്ണതയും ദൈവത്തോട് അത്രയും ആത്മാർത്ഥതയും ഉണ്ടാവണം. ഒരു ആത്മീയ വളർച്ച വ്യക്തിക്ക് വരുമ്പോഴേ ആ മനസ്സ് മാറി വരികയുള്ളൂ. പറഞ്ഞു മാറ്റിച്ച് പഠിപ്പിച്ചു മാറ്റിക്കാവുന്ന സാധനമല്ല. സത്യയുഗത്തിലേയ്ക്ക് ദൈവം പദ്ധതിയിട്ട് വച്ചിരിക്കുന്ന ചില ആത്മാക്കൾക്ക് ഇത് കേട്ട് കഴിയുമ്പോൾ അവരുടെ ഉള്ളിൽ തന്നെ ആ മാറ്റം വന്നിരിയ്ക്കും, എന്നാണ് ദൈവം പറയുന്നത്. മാറ്റം വന്നില്ല എന്നാൽ വിചാരിച്ചു കൊള്ളണം, സത്യയുഗത്തിലേയ്ക്ക് ആ കുടുംബത്തിന് സാധ്യതയില്ല.</p><p><strong>ചോദ്യം:</strong> സ്ത്രീകൾക്ക് ദൈവത്തിൽ നിന്ന് ആത്മീയ ദർശ്ശനങ്ങൾ ലഭിയ്ക്കുമോ?</p><p><strong>ഉത്തരം:</strong> സ്ത്രീകൾക്ക് ദൈവത്തിൽ നിന്ന് ദർശ്ശനങ്ങൾ കിട്ടില്ലെന്ന് ആരു പറഞ്ഞു? ഒരു പുരുഷനെ സ്ത്രീ ശബ്ദത്തിൽ വന്ന് പഠിപ്പിയ്ക്കുന്നു എന്ന് പറയുമ്പോൾ അവിടെ കുറച്ച് സംശയിയ്ക്കാൻ ഉണ്ട്. കാരണം, പുരുഷനു മേൽ സ്ത്രീയ്ക്ക് അധികാരമില്ലല്ലോ. പക്ഷേ ഒരു സ്ത്രീയ്ക്ക്, പുരുഷ ശബ്ദത്തിലോ സ്ത്രീ ശബ്ദത്തിലോ കിട്ടിക്കഴിഞ്ഞാൽ അവിടെ വിശ്വസിയ്ക്കാം. ദൈവം ആ നിയമത്തിലൂടെ പ്രവർത്തിയ്ക്കുകയുള്ളൂ. ദൈവം ഒരു നിയമം എഴുതി വച്ചിട്ട് ഒരു വ്യക്തിക്ക് മാത്രമാണ് നിയമം തെറ്റി കാര്യം നടക്കും എന്ന് പറയുമ്പോൾ, അവിടെ സംശയിക്കേണ്ടിയിരിയ്ക്കുന്നു. നിങ്ങൾക്ക് കിട്ടിയ കാര്യങ്ങൾ നിങ്ങൾ മനസ്സിൽ വച്ചേക്കുക, എന്നിട്ട് മുന്നോട്ടു പോവുക. ബാക്കി നിങ്ങളുടെ ജീവിതവും കാര്യങ്ങളും ദൈവത്തിന്റെ വ്യവസ്ഥയിൽ തന്നെയാണ് പോകുന്നത് എന്നുണ്ടെങ്കിൽ കുഴപ്പം ഒന്നുമില്ല. അതല്ല ദർശ്ശനങ്ങളും കാര്യങ്ങളൊക്കെ കിട്ടിയതിനു ശേഷം വ്യവസ്ഥകളിൽ ശരിയെന്ന് തോന്നുന്നതെല്ലാം തെറ്റിപ്പോകുന്നു, അല്ലെങ്കിൽ തെറ്റായിട്ടുള്ള ദർശ്ശനങ്ങൾ കിട്ടുന്നു. ഇപ്പോൾ ഈ ആത്മീയ ഗുരുക്കന്മാർക്ക് തെറ്റായ ദർശനം കിട്ടി ഒരുപാട് വഴിതെറ്റി പോവുകയല്ലേ? അപ്പോൾ, അതേ പോലെ, സ്വയം ദൈവമാകണം, ഞാൻ തന്നെയാണ് സൃഷ്ടാവായ ദൈവം, അങ്ങനെയൊക്കെ കയറിവരുന്നുണ്ടെങ്കിൽ ഒന്ന് സൂക്ഷിക്കേണ്ടിയിരിക്കുന്നു.</p><h4>വഴിതെറ്റിപ്പോകുന്ന ആത്മീയർ</h4><p>നമ്മുടെ ഈ കാലഘട്ടത്തിൽ ഒരുപാട് ആത്മീയ ആൾക്കാർ വഴി തെറ്റി പോകുന്നുണ്ട്. പക്ഷേ പുറമെ നമ്മൾക്ക് നോക്കുമ്പോൾ അറിയാം, അവർ കാണിക്കുന്നത് അത്രയും മണ്ടത്തരങ്ങളും തെറ്റുകളും ആണെന്ന്. വ്യക്തമായി ശബ്ദം കേട്ടും, വ്യക്തമായി ചില ദർശ്ശനം കണ്ടുമാണ്, അവരിതെല്ലാം ചെയ്തുകൊണ്ടിരിയ്ക്കുന്നത്. അവരെ നമ്മൾക്ക് പറഞ്ഞു മനസ്സിലാക്കിയ്ക്കുവാൻ പറ്റില്ല. പുറമേ നിന്ന് നമ്മൾ നോക്കുമ്പോൾ അറിയാം ഇവർ കാണിയ്ക്കുന്നതെല്ലാം വചനവിരുദ്ധമാണ്. പക്ഷേ, അവർക്ക് അത് അറിയാൻ പറ്റില്ല, കാരണം അവർ കാണുന്ന കാര്യം അവർ ചെയ്യുന്നു. അവർക്ക് കിട്ടുന്ന ദർശ്ശനം അനുസരിച്ച് അവർ മുന്നോട്ടു പോകുന്നു. ഇതെങ്ങനെ നമുക്ക് മാറ്റാൻ പറ്റും? നമുക്കൊന്നും ചെയ്യാൻ പറ്റില്ല. അവരെ അവരുടെ വഴിയ്ക്ക് വിടുക. ദൈവത്തിന് ആവശ്യമുണ്ടെങ്കിൽ അവരെയൊക്കെ നന്നാക്കിച്ച് എടുത്തുകൊള്ളും. ഇത്രയേ ഉള്ളൂ.</p><h4>യേശുവിന്റെ അമ്മ മറിയം</h4><p>യേശുവിന്റെ അമ്മയെ കുറിച്ച് ഒരുപാട് കാര്യങ്ങൾ പറയാൻ പറ്റും. ആദ്യമായിട്ട്, ഇവർ പിതാവായ ദൈവത്തെ പൂർണ്ണ ആത്മാവോടും, പൂർണ്ണ മനസ്സോടും, പൂർണ്ണ ശക്തിയോടും കൂടെ സ്നേഹിച്ചിരുന്ന ഒരു സ്ത്രീയായിരുന്നു. അവരുടെ ജീവിതത്തിൽ എന്ത് സംഭവിച്ചാലും ഇത് യാദൃശ്ചികമാണ് എന്ന് പറയില്ല. അവർ എപ്പോഴും ഇത് ദൈവം നിശ്ചയിച്ചു, ദൈവത്തിന്റെ ഇഷ്ടം നിറവേറട്ടെ; എന്ന് മാത്രമേ പറഞ്ഞിട്ടുള്ളൂ. അങ്ങനെ പറഞ്ഞ് ശീലിച്ചു ശീലിച്ചു വളർന്നതാണ്. ഇവർ ഇങ്ങനെ വളരണമെങ്കിൽ ഇവരുടെ അച്ഛനമ്മമാർ ഏറ്റവും കൂടുതൽ ദൈവത്തിന്റെ നിയമം അനുസരിച്ച് ജീവിച്ചിരുന്ന ഒരു മാതാപിതാക്കളായിരുന്നു.</p><p>മറിയം എല്ലാ കാര്യത്തിലും ദൈവത്തെ മാത്രമാണ് മനസ്സിൽ പ്രധാനമായി കൊണ്ട് നടന്നിട്ടുള്ളത്. മറ്റുള്ളവർ എന്ത് സഹായം ചോദിച്ചാലും അവർക്ക് വേണ്ടി പ്രാർത്ഥിയ്ക്കുകയും, അവരുടെ കാര്യങ്ങൾ സാധിച്ചു കൊടുക്കുകയും, അവരെ സ്നേഹിയ്ക്കുകയും, അവർക്ക് എന്തെങ്കിലും ഭൗതിക ആവശ്യങ്ങൾ ഉണ്ടെങ്കിൽ അത് അപ്പോൾ തന്നെ കൊണ്ട് കൊടുക്കുകയും; അങ്ങനെ ഒരുപാട് നല്ല ശീലങ്ങൾ മറ്റുള്ളവർക്ക് കാണിച്ചു കൊടുക്കുകയും; സ്വന്തം ജീവിതത്തിൽ പ്രവർത്തിയ്ക്കുകയും അവർ ചെയ്തിട്ടുണ്ട്.</p><p>അവർ യൗസേഫ് എന്ന അവരുടെ ഭർത്താവ് ഒഴികെ വേറെ ഏതൊരു പുരുഷനെയും മനസ്സുകൊണ്ട് പോലും ചിന്തിച്ചിട്ടില്ലാത്ത ഒരു വിശുദ്ധ സ്ത്രീയായിരുന്നു. ഒരു ഭർത്താവിന്റെ അടുത്ത് എങ്ങനെ ഇടപഴകണം, എന്തൊക്കെ ചെയ്യണം, എങ്ങനെയൊക്കെ ആയിരിയ്ക്കണം എന്നതിനെക്കുറിച്ച് ഇവർ നൂറു ശതമാനം കൃത്യമായിട്ട് ചെയ്തു. അതേപോലെ ഒരു കുട്ടിയെ എങ്ങനെ വളർത്തണം എന്നുള്ളത് കാണാം. യേശുവിനെ എടുത്താൽ, എല്ലാ നിയമങ്ങളും ഇവർക്ക് അറിയാം അറിയാവുന്നതെല്ലാം കുഞ്ഞിലേ ഇരുന്നപ്പോൾ യേശുവിന് പറഞ്ഞു കൊടുക്കുകയും, സകലമായ കാര്യങ്ങളിൽ ഒരമ്മ എങ്ങനെയായിരിയ്ക്കണം എന്ന് മറ്റുള്ളവരെക്കൊണ്ട് പറയിപ്പിയ്ക്കുകയും ഇവരത് മാതൃകയായി ചെയ്യുകയും ചെയ്തിട്ടുണ്ട്. വളർന്നു വരുമ്പോഴേയ്ക്കും യേശു തന്നെ അമ്മയെ കുറിച്ച് ഒരുപാട് നല്ല കാര്യങ്ങൾ പറഞ്ഞിട്ടുണ്ട്. എന്റെ അമ്മയാണ്, എന്റെ അമ്മയുടെ പ്രാർത്ഥനയാണ് ആത്മീയതയുടെ കാരണം. ഇതുമാത്രമല്ല, ഒരുപാട് ഒരുപാട് കാരണങ്ങളുണ്ട്. അതുകൊണ്ടാണ് സോഫി ടീച്ചറുടെ പ്രാർത്ഥനയിൽ ദൈവം, മറിയം ഒരു ഉദാഹരണമാണെന്ന് പറഞ്ഞിട്ടുള്ളത്.</p><p>മറിയം ഒരിക്കലും "എന്നോട് നിങ്ങൾ പ്രാർത്ഥിയ്ക്കുക" എന്നോ, "എന്റെ അടുത്ത് ഒരു ഉടമ്പടി വയ്ക്കണം" എന്നോ "എന്റെ വിഗ്രഹം ഉണ്ടാക്കി വച്ച് ഇങ്ങനെയൊക്കെ ചെയ്യണം" എന്നോ ഒരിയ്ക്കലും എവിടെയും പറഞ്ഞിട്ടില്ല. അഥവാ എവിടെയെങ്കിലും അങ്ങനെ പറഞ്ഞിട്ടുണ്ടെങ്കിൽ, അത് യേശുവിന്റെ അമ്മയാകാൻ സാധ്യതയില്ല. ഭൂമിയിൽ പലരോടും ഇവർ സംസാരിച്ചിട്ടുണ്ട്, പ്രത്യക്ഷപ്പെട്ടിട്ടുണ്ട്. ഇവർ പറയുന്ന കാര്യങ്ങൾ എന്താണെന്ന് വച്ചാൽ: "നിങ്ങൾ പിതാവായ ദൈവം വച്ച നിയമങ്ങൾ അനുസരിച്ച് നടക്കുക. ദൈവത്തിന്റെ ഇഷ്ടം അനുസരിച്ച് നടക്കൂ. നിങ്ങൾ പാപം ചെയ്യല്ലേ! യേശു പറഞ്ഞിരിയ്ക്കുന്ന കാര്യങ്ങൾ മനസ്സിലാക്കാൻ നിങ്ങൾ ബൈബിൾ വായിച്ചിരിയ്ക്കണം. നിങ്ങൾ സദാ പ്രാർത്ഥിയ്ക്കണം." എന്നുള്ള നല്ല കാര്യങ്ങളൊക്കെ പറഞ്ഞു തന്നിട്ടുണ്ട്. "ന്യായവിധി ശിക്ഷയുടെ കാലങ്ങൾ തുടങ്ങാൻ പോകുന്നു. അതിൽ നിന്ന് രക്ഷപ്പെടാൻ നിങ്ങൾ ഇങ്ങനെ ചെയ്യൂ. പിതാവായ ദൈവത്തോട് കൂടുതൽ അടുക്കൂ." എന്നുള്ള ഒരുപാട് കാര്യങ്ങൾ പറഞ്ഞു തന്നിട്ടുണ്ട്. ഇപ്പോൾ ഇതൊക്കെയാണ് ഇവർ നമ്മളോട് പറഞ്ഞു തരുന്നത്. നമ്മളെ ഒരുക്കുന്നു. എങ്ങനെ ഒരുക്കുന്നു? ദൈവത്തിന്റെ നിയമങ്ങൾ അനുസരിച്ച് ജീവിയ്ക്കാൻ വേണ്ടിയുള്ള ഒരു ഒരുക്കത്തിന് സഹായിയ്ക്കുന്ന ഒരാളായിട്ടേയുള്ളൂ. അല്ലാതെ വേറെ ഈ ലോകത്ത് പറഞ്ഞു നടക്കുന്ന കത്തോലിക്ക സഭയിൽ പോലും പറഞ്ഞു നടക്കുന്ന കാര്യങ്ങളൊന്നും ശരിയല്ല.</p><h4>ബൈബിളിൽ സസ്യാഹാരം</h4><p>ബൈബിളിൽ പറഞ്ഞിരിയ്ക്കുന്ന യഹൂദ മതമാണെങ്കിലും, യേശുവിന് ശേഷമുള്ളവരൊക്കെ; ഭൗതിക കുടുംബത്തിൽ കടമകൾ ശരിയായിട്ട് ചെയ്തു മുന്നോട്ടു പോകുന്നരീതിയിലുള്ള കാര്യങ്ങളാണ് പറയുന്നത്, പഠിപ്പിയ്ക്കുന്നത്. അല്ലാതെ വീടും നാടും മക്കളെയും കുടുംബവും ഒക്കെ ഉപേക്ഷിച്ചിട്ട് ഒറ്റയ്ക്ക് ദൈവത്തെ മാത്രം ധ്യാനിച്ച്, ദൈവത്തെ മാത്രം ആശ്രയിച്ച്, ദൈവത്തിലേയ്ക്ക് പോകുന്നവരുടെ ഏറ്റവും ഉയർന്ന തലമല്ല ബൈബിളിൽ പഠിപ്പിയ്ക്കുന്നത്. ഖുർആനും അങ്ങനെയല്ല. കാരണം, ഏറ്റവും ഉയർന്ന തലത്തിലേയ്ക്ക് പോകേണ്ട സമയമാകുമ്പോഴാണ് നമ്മൾ പൂർണ്ണമായും സസ്യാഹാരവും അല്ല - പഴവർഗ്ഗങ്ങളും, വെള്ളവും മാത്രം കുടിച്ച് കഴിയുന്ന അവസ്ഥയിലേയ്ക്ക് എത്തേണ്ടത്. അതിനു മുമ്പ് ചെയ്തു തീർക്കേണ്ട ഒരുപാട് കർമ്മങ്ങൾ പൂർത്തീകരിയ്ക്കാൻ ഉണ്ട്. അതിന്, ആത്മീയത്തിലുള്ള ശിശുക്കൾക്ക് വേണ്ടിയുള്ള പഠിപ്പുകളും പഠനങ്ങളും ഒക്കെയാണ് ബൈബിളിലും ഖുർആനിലും ഉള്ളത്. അതുകൊണ്ട്, അതിൽ സസ്യാഹാരത്തിനെ കുറിച്ച് പറയുന്നില്ല. പൗലോസ്, ബൈബിളിൽ പറയുന്നുണ്ട് സസ്യാഹാരമായാലും മാംസാഹാരമായാലും അവനവന്റെ ഇഷ്ടം പോലെ ചെയ്യാം.</p><h4>സ്വപ്നം - ദർശ്ശനങ്ങൾ</h4><p>സ്വപ്നം എന്ന് പറയുന്നത് നമ്മുടെ ആത്മാവ് നമ്മളോട് ആശയവിനിമയം നടത്തുന്നതാണ്. ആത്മാവിന് നമ്മളോട് പല കാര്യങ്ങളും പറഞ്ഞുതരാൻ ഉണ്ട്. ഭാവിയിൽ സംഭവിയ്ക്കാനുള്ളത് ഉണ്ട്, ഇപ്പോൾ പറ്റിക്കൊണ്ടിരിക്കുന്ന തെറ്റുകൾ പറഞ്ഞു തരാൻ ഉണ്ട്, ചിലപ്പോൾ മുജ്ജന്മത്തിൽ എന്തെങ്കിലും കാണിച്ചിട്ടുണ്ടെങ്കിൽ അത് കാണിച്ചു തരും, നമുക്ക് എന്തെങ്കിലും പൈശാചികങ്ങൾ ഇപ്പോൾ നിൽപ്പുണ്ടെങ്കിൽ അത് കാണിച്ചു തരും, നമ്മൾ എങ്ങനെ നന്നാകണം എന്ന് പറഞ്ഞു തരും. നമ്മളുടെ സുഹൃത്ത് എന്ന നിലയിൽ അല്ലെങ്കിൽ നമ്മൾ തന്നെയാണ് നമ്മളെ സഹായിയ്ക്കുന്നത് എന്ന രീതിയിൽ സകല കാര്യങ്ങളും ആശയവിനിമയം നടത്താനുള്ള ഒരു മാധ്യമമാണ് സ്വപ്നം എന്നു പറയുന്നത്. ആത്മാവിന് എവിടെ നിന്ന് ഈ വിവരങ്ങൾ കിട്ടുന്നു എന്ന് വെച്ചാൽ; മറ്റ് അദൃശ്യ ശക്തികൾക്ക് ആത്മാവുമായിട്ട് ബന്ധമുണ്ട്. നമുക്ക് നേരിട്ട് ബന്ധം ഒന്നുമില്ല. ദൈവത്തിൽ നിന്നും കിട്ടിയ വിവരങ്ങൾ, മറ്റ് ദൂതന്മാരിലൂടെ - ദേവന്മാരിലൂടെ നമ്മുടെ ആത്മാവിന് കിട്ടിയിട്ട്, ഈ ആത്മാവ് നമുക്ക് പറഞ്ഞു തരുന്നതാണ് സ്വപ്നങ്ങളെല്ലാം.</p><p>ഇനി ആത്മാവിന് തന്നെ നമ്മളെ വിട്ട് വേറെ ഏതെങ്കിലും മണ്ഡലങ്ങളിൽ സഞ്ചരിയ്ക്കണമെങ്കിൽ, ആത്മാവ് സഞ്ചരിയ്ക്കും. പക്ഷേ നമ്മൾ ഇത് തിരിച്ചറിയുന്നതോ; - നമുക്ക് ഒരു സ്വപ്നം പോലെ തോന്നുകയുള്ളൂ. സ്വപ്നവും, നമ്മുടെ ആത്മാവ് നമ്മളിൽ നിന്നും ഒരു മേഖലയിലേയ്ക്ക് സഞ്ചരിയ്ക്കുന്നതും; അത് കണ്ടുകൊണ്ടിരിയ്ക്കുന്നവർക്കേ അത് തിരിച്ചറിയാൻ സാധിയ്ക്കൂ. അപ്പോൾ നമ്മൾ കാണുന്നതെല്ലാം എന്താണ് ഏതാണെന്ന് വ്യാഖ്യാനിച്ചു മനസ്സിലാക്കി എടുത്താൽ കാര്യങ്ങൾ ശരിയാകും. പക്ഷേ, ഇത് വ്യാഖ്യാനിച്ചു മനസ്സിലാക്കി എടുക്കാൻ പാടാണ്. ഒരാളുടെ സ്വപ്നം പല രീതിയിൽ വരും. അയാൾ കണ്ട കാര്യം വച്ചും, അനുഭവിച്ച കാര്യം വച്ചും, അയാൾ ചോദിച്ച ചോദ്യം വച്ചും, അയാളുടെ കൂടെയുള്ളവരെ വെച്ചും ഒക്കെയാണിത് കാണിച്ചു തരുന്നത്. ഒരാളുടെ സ്വപ്നം വ്യാഖ്യാനിയ്ക്കുക എന്ന് പറയുന്നത് തന്നെ വളരെ പാടാണ്. അയാളുടെ അടുത്ത് സകല വിധ വിശദാംശങ്ങളും ചോദിയ്ക്കണം - കണ്ട കാര്യങ്ങൾ ആദ്യം മുതൽ അവസാനം വരെ, അപ്പോൾ എന്തൊക്കെ തോന്നി, സ്വപ്നത്തിൽ കണ്ട ആളുടെ വസ്ത്രം, ഇതുപോലെ സ്വപ്നത്തിൽ കാണുന്ന സൂക്ഷ്മം ആയിട്ടുള്ള സകല കാര്യങ്ങളും ഓർത്തെടുത്ത് ഗ്രഹിച്ചെടുത്താൽ മാത്രമേ കൃത്യമായ ഉത്തരം കിട്ടുകയുള്ളൂ. സത്യം പറഞ്ഞാൽ അത് ഇത്തിരി പാടാണ്. പക്ഷേ നമ്മൾ അതിനു വേണ്ടി ശ്രമിച്ച് കണ്ട സ്വപ്നത്തെ അങ്ങനെ ആദ്യാവസാനം ആലോചിച്ച്, ഉണർന്ന ഉടൻ തന്നെ ഒരു പത്ത് പതിഞ്ച് മിനിറ്റ് കട്ടിലിൽ കിടന്നു കൊണ്ട് തന്നെ, അത് മുഴുവനും ഗ്രഹിച്ച് എടുത്തു വെച്ചാൽ നമുക്ക് ചിലപ്പോൾ അതിൽ നിന്ന് വ്യാഖ്യാനിച്ചു കിട്ടും. പക്ഷേ കുറേ കഴിഞ്ഞ ശേഷം ഒന്നുകൂടെ ആലോചിച്ചു കഴിഞ്ഞാൽ ഇതിന്റെ സൂക്ഷ്മമായ മർമ്മങ്ങൾ എല്ലാം മറന്നു പോകും. ഇതിന്റെ അകത്തു നിന്ന് മർമ്മ ഭാഗങ്ങളെല്ലാം ഓർത്തെടുത്ത് വെച്ചാലേ, അതിൽ നിന്ന് നമുക്ക് ഉത്തരമെടുത്ത് മുന്നോട്ട് പോകാൻ പറ്റുകയുള്ളൂ. പക്ഷേ പറ്റും എന്നുള്ളത് ഉറപ്പാണ്. ഇപ്പോൾ പിശാച് കാണിച്ചു തന്നാലും ശരി, ദൈവത്തിൽ നിന്ന് കാണിച്ചു തന്നാലും ശരി, നമ്മളിനി ഭാവനാ മണ്ഡലത്തിൽ പോയി എന്ത് കണ്ടാലും ശരി, സകല സ്വപ്നത്തിന്റെയും എല്ലാം പിന്നിൽ കാര്യങ്ങൾ ഉണ്ട്; അല്ലാതെ വെറുതെ കാണില്ല. എന്തു കണ്ടാലും അതിന്റെ പിന്നിൽ സംഗതികൾ ഉണ്ടെന്ന് മനസ്സിലാക്കണം.</p><p>വെളിപാട് കാണുക, അല്ലെങ്കിൽ സ്വപ്നം കാണുക എന്നതു കൊണ്ട്, നമ്മുടെ ഈ മൂന്നാം കണ്ണ് കൊണ്ട് ഒരു മണ്ഡലത്തിൽ നിന്നു കൊണ്ട് ചില കാര്യങ്ങൾ കാണുന്നതാണ്. ഇപ്പോൾ ഒരു ടീവി നമ്മൾ വാങ്ങിച്ചു. ആ ടീവി ഓൺ ചെയ്താൽ, റിമോട്ട് വച്ച് ചാനൽ മാറ്റിയാൽ പലതും കാണാമല്ലോ. അതേപോലെ, നമ്മുടെ ഈ സ്വപ്നദർശനം കാണുന്ന മേഖല ഭൗതിക മനസ്സുകൊണ്ട് ഒരാൾക്ക് തുറന്നു കിട്ടിക്കഴിഞ്ഞാൽ, ആ മേഖലയിൽ നടക്കുന്ന എന്തും കാണാം. ആ മേഖല ഒരു ടീവി പോലെയാണ്. ആ മേഖലയിൽ ആത്മാവ് വേണ്ടതെല്ലാം ആ ടീവിയിലൂടെ നമുക്ക് കാണിച്ചു തന്നുകൊണ്ടേയിരിയ്ക്കും. നമ്മുടെ ആത്മാവിന് അത്രയും ബലം ഇല്ലെങ്കിൽ അതിന്റെ ഇടയിൽ കൂടെ നമ്മുടെ ഉള്ളിലുള്ള പൈശാചിക ശക്തികളും, റിമോട്ട് വെച്ച് ചാനല് മാറ്റി വേറെ കാണിച്ച് തരുന്നതു പോലെ ആ ടീവിയിലൂടെ സ്വാധീനിച്ച് അതിലൂടെ കാണിച്ചു തന്നുകൊണ്ടിരിയ്ക്കും. ഇത് ആത്മാവിന് അറിയാം, പക്ഷേ ആത്മാവിന് ഒന്നും ചെയ്യാൻ പറ്റില്ല. അതിനെ മറികടന്നും കൊണ്ട് നമുക്ക് വിവരം തരാനുള്ള അത്രയും ശക്തി ആത്മാവിന് കാണില്ല. ബോധ മനസ്സുകൊണ്ട് നമ്മുടെ വിവരങ്ങളും കാര്യങ്ങളും തിരിച്ചറിഞ്ഞിട്ട് വേണം നമ്മൾ അത് കണ്ടുപിടിച്ച് നിയന്ത്രിയ്ക്കാൻ.</p><p>ഇതേപോലെ നന്മയുടെ ശക്തികൾ തരുന്ന ചില വിവരങ്ങൾ ആത്മാവിലൂടെ അല്ലാതെ തന്നെ ചിലപ്പോൾ ചില സംഗതികൾ സ്വപ്നത്തിലൂടെ കണ്ടെന്നിരിയ്ക്കും. കാര്യം, അത് അവിടെ തുറന്നു കിടക്കുമ്പോൾ, നമ്മുടെ ആത്മാവ് പോയി എന്തും കാണുന്നതാണ്. ചിലപ്പോൾ മറ്റു മണ്ഡലങ്ങളിൽ പോയി അത് കാണും. ഇത് ഒരു മേഖല തുറന്നു കിട്ടുന്നതാണ്. അതാണ് മൂന്നാം കണ്ണ് തുറക്കുന്നത് എന്ന് പറയുന്നത്. മറ്റു മണ്ഡലങ്ങളിൽ ഉള്ളതെല്ലാം ഒരു ടീവി കാണുന്നതു പോലെ നമ്മൾ കാണുകയാണ്. എന്തൊക്കെ ആ മേഖലയിൽ ഉണ്ടോ അതൊക്കെ നമുക്ക് കാണാൻ പറ്റും. ആ മേഖലയിലൂടെയാണ് നമ്മളുടെ ആത്മാവ് നമുക്ക് കാര്യങ്ങളൊക്കെ ഇങ്ങനെ പറഞ്ഞു തന്നുകൊണ്ടിരിയ്ക്കുന്നത്. നമുക്ക് സ്വപ്നം പോലെ അത് തോന്നുമെങ്കിലും, പൈശാചികവും ഉണ്ട്. ഇതൊന്നും നമ്മുടെ ആത്മാവ് കാണിച്ചുതരുന്നതല്ല, ആ തുറന്നു കിടക്കുന്നതിലൂടെ നമ്മുടെ ആത്മാവ് അത് കാണുന്നതാണ്. സ്ഥിരം കാണുന്നവർക്ക് അറിയാം ഇത് സ്വപ്നമാണോ അല്ലാതെ കാണുന്നതാണോ എന്ന്. സ്ഥിരമായിട്ട് ഇങ്ങനെ പല പല ദർശ്ശനങ്ങൾ കാണുന്നവർക്ക് അതിന്റെ വ്യത്യാസം അനുഭിയ്ക്കാൻ പറ്റും.</p><h4>രണ്ടാം പുനരുദ്ധാനം</h4><p>സുജോ സാർ പറയുന്നത് സത്യയുഗത്തിലേയ്ക്കുള്ള കാര്യങ്ങളാണ്. സത്യയുഗം എന്നുള്ള ആ കാലഘട്ടം അല്ലെങ്കിൽ പുതിയ ആകാശം പുതിയ ഭൂമി എന്ന് പറയുന്ന ആ ഒരു അനുഭവം. അതിലേയ്ക്ക് പ്രവേശിയ്ക്കുന്നവർക്ക് വേണ്ടിയുള്ള നിയമങ്ങൾ വ്യവസ്ഥകൾ ദൈവം സുജോ സാറിന് പറഞ്ഞു തരുന്നത്, നമുക്ക് പറഞ്ഞു തരുന്നതാണ്. ആരെങ്കിലും ആ വ്യവസ്ഥയിൽ ശരിയായി വന്നിട്ടുണ്ടെങ്കിൽ അത് നിങ്ങളുടെ ഭാഗ്യം. നിങ്ങൾ അതിന് യോഗ്യനായി.</p><p>രണ്ടാം പുനരുദ്ധാനം അങ്ങനെയല്ല. ഭൂമിയുടെ അന്ത്യത്തോളം കർമ്മം തെറ്റി കിടക്കുന്നതിന്റെ ഫലമെല്ലാം അനുഭവിച്ചുകൊണ്ടിരിയ്ക്കണം. എന്നിട്ട് അവർക്ക് സ്വർഗ്ഗത്തിൽ തന്നെ പോകാൻ പറ്റും. പക്ഷേ ഭൂമിയിലുള്ള സത്യയുഗം എന്ന ഈ കാലഘട്ടത്തിലേയ്ക്ക് അവരുടെ തലമുറയോ അവരോ പ്രവേശിയ്ക്കില്ല. ആർക്കു വേണം എങ്ങനെ വേണം അത് അവരവരുടെ തിരഞ്ഞെടുപ്പാണ്. അല്ലാതെ ഇതെല്ലാം പറഞ്ഞു തരുമ്പോഴേക്കും, ഈ വ്യവസ്ഥ തെറ്റിക്കിടക്കുന്നവർ കിടന്ന് പിറുപിറുത്തിട്ടോ, ദൈവത്തോട് മറുത്തടിച്ചിട്ടോ, കാര്യമൊന്നുമില്ല. തെറ്റിക്കിടക്കുന്ന കർമ്മത്തിന്റെ ഫലം അവരവർ അനുഭവിച്ചു തീർക്കണം. അതെന്തായാലും അനുഭവിച്ചിരിയ്ക്കും. അവരുടെ മക്കളിലൂടെയോ എങ്ങനെയെങ്കിലും അത് അനുഭവിച്ചു തീരും. എന്നിട്ട് ആ ആത്മാക്കളെ ദൈവം സ്വർഗ്ഗത്തിലോട്ട് കൊണ്ടുപോകും. ഭൂമിയിൽ മൊത്തം കഷ്ടമായിരിയ്ക്കും. അവരുടെ കണ്ണുനീർ സ്വർഗ്ഗത്തിൽ ചെല്ലുമ്പോൾ ദൈവം തുടച്ചു മാറ്റും എന്ന് പറഞ്ഞാൽ, അങ്ങ് കയറുന്നത് വരെയും കരച്ചിൽ ആയിരിയ്ക്കും. ഒരു വിഭാഗം ജനങ്ങൾ അങ്ങനെയേ പോവുകയുള്ളൂ. നമുക്ക് ഇപ്പോൾ അവരെ ഉപദേശിച്ചു നന്നാക്കാൻ ഒന്നും പറ്റില്ല.</p><p>അറിവ് എടുക്കുക, ആ അറിവെടുത്തതിനു ശേഷം എന്ത് വേണമെന്ന് അവരവർ തീരുമാനിയ്ക്കുക. പറ്റാത്തവർ, ദൈവത്തോട് പ്രാർത്ഥിയ്ക്കുക. സാഹചര്യം മാറ്റിത്തന്ന് എനിക്ക് സത്യയുഗം ആസ്വദിയ്ക്കണം അല്ലെങ്കിൽ ഭൂമിയിലെ സുഖം എനിക്ക് വരണം; എനിക്ക് ഒന്നാം പുനരുദ്ധാനത്തിൽ പങ്കു വരണമെന്ന് അവനവൻ ആഗ്രഹിച്ചാൽ, സാഹചര്യത്തിലൂടെ അത് ചെയ്യും. അല്ലാതെ എന്റെ കുടുംബം പ്രശ്നങ്ങളൊന്നുമില്ലാതെ ഇങ്ങനെ പോയാൽ മതി എന്ന് ചിന്തിയ്ക്കുന്നവർക്ക് നാളെ ഇതിന്റെയൊക്കെ ഫലം നിയമത്തിൽ അനുഭവിച്ചറിയേണ്ടതായി വരും.<br>സത്യപ്രകാശം</p>`
     },
     {
         date: "25 Oct 2026",
         fullDate: "2026 ഒക്ടോബർ 25, ചൊവ്വാഴ്ച",
         topic: "കൃപയുടെ കാലഘട്ടവും ന്യായവിധിയുടെ കാലഘട്ടവും തമ്മിൽ വ്യത്യാസമെന്ത്?",
-        pdfUrl: "https://drive.google.com/file/d/1ZEr4pxp5gxSv7SLio7n3xCC0NuERghYt/view?usp=sharing", // <-- പുതിയ ലിങ്ക് ഇവിടെ ചേർത്തിരിക്കുന്നു
+        pdfUrl: "https://drive.google.com/file/d/1ZEr4pxp5gxSv7SLio7n3xCC0NuERghYt/view?usp=sharing",
         mainPoints: [
             "കൃപയുടെ കാലഘട്ടം (2012-ന് മുമ്പ്): യോഗ്യതയോ അർഹതയോ ഇല്ലെങ്കിൽ പോലും ദൈവം കരുണയാൽ കാര്യങ്ങൾ സാധിച്ചു കൊടുത്തിരുന്ന കാലമായിരുന്നു ഇത്. അന്ന് സാധാരണക്കാർക്ക് മതഗ്രന്ഥങ്ങളിലെ അറിവുകൾ ലഭ്യമല്ലാതിരുന്നതിനാൽ തെറ്റുകൾ ആവർത്തിക്കുമ്പോഴും ദൈവം സംരക്ഷിച്ചിരുന്നു.",
             "ന്യായവിധിയുടെ കാലഘട്ടം (2012 മുതൽ): സാങ്കേതികവിദ്യയിലൂടെയും മാധ്യമങ്ങളിലൂടെയും ഇന്ന് സകലർക്കും അറിവ് ലഭ്യമാണ്. അതിനാൽ ദൈവം സൗജന്യ സംരക്ഷണം പിൻവലിക്കുകയും ന്യായവിധിയുടെ കാലഘട്ടം ആരംഭിക്കുകയും ചെയ്തു. ഇനി യോഗ്യതയുണ്ടെങ്കിലേ കാര്യങ്ങൾ നടക്കുകയുള്ളൂ; ചെറിയ തെറ്റുകൾക്ക് പോലും ഉടനടി ശിക്ഷയും ഫലവും അനുഭവിക്കേണ്ടി വരും.",
@@ -1609,12 +1912,11 @@ const dailyDiscussions = [
         conclusion: "കൃപയുടെ കാലം അവസാനിച്ചു; ഇനി ന്യായവിധിയുടെ കാലമാണ്. സൗജന്യ സംരക്ഷണം പിൻവലിക്കപ്പെട്ട ഈ കാലഘട്ടത്തിൽ, പ്രകൃതിയുടെ വ്യവസ്ഥകൾ പാലിച്ചും പശ്ചാത്തപിച്ചും യോഗ്യരായി ജീവിക്കുന്നവർക്ക് മാത്രമേ രക്ഷപ്പെടാൻ സാധിക്കൂ.",
         fullContentHtml: `<p><strong>സത്യപ്രകാശം</strong><br><strong>പഠന സംഗ്രഹം</strong><br>2026 ഒക്ടോബർ 25, ചൊവ്വാഴ്ച<br><strong>വിഷയം:</strong> കൃപയുടെ കാലഘട്ടവും ന്യായവിധിയുടെ കാലഘട്ടവും തമ്മിൽ വ്യത്യാസമെന്ത്?</p><p>2012 നു മുമ്പ് ന്യായമായിട്ടല്ല വിധി പോയിക്കൊണ്ടിരുന്നത്, അന്യായമായിട്ടാണ് പോയിക്കൊണ്ടിരുന്നത്. അതിനെയാണ് കൃപ എന്ന് പറയുന്നത്. അതായത്, ഒരുത്തന് അർഹത ഇല്ലെങ്കിൽ പോലും, അവനത് കിട്ടാനുള്ള ന്യായം ഇല്ലെങ്കിൽ പോലും, അവൻ അത് ദൈവം കൊടുക്കുന്ന ഒരു കാലഘട്ടമായിരുന്നു. 2012 മുതൽ ഇനി ന്യായവിധിയുടെ കാലഘട്ടമാണ്. അതായത് ന്യായമായേ ഇനി എല്ലാവർക്കും കാര്യങ്ങൾ നടക്കുകയുള്ളൂ. അന്യായമായി നടക്കില്ല. വെറുതെ പ്രാർത്ഥിച്ചത് കൊണ്ട് കാര്യങ്ങൾ നടക്കില്ല. അവന് അതിന് യോഗ്യതയുണ്ടോ എന്ന് നോക്കിയിട്ടേ ദൈവത്തിൽ നിന്ന് കാര്യങ്ങൾ നടന്ന് കിട്ടുകയുള്ളൂ. 300 വർഷം കഴിയുമ്പോൾ പൂർണ്ണ സത്യയുഗമാണ്. അവിടെ ന്യായവിധിയോ ശിക്ഷയോ ഒന്നുമില്ല. അതിനുമുമ്പ് അതൊക്കെ ചെയ്തു കഴിഞ്ഞിരിയ്ക്കും.</p><p>കൃപയുടെ കാലഘട്ടത്തിൽ ആര് എത്ര തെറ്റ് ചെയ്താലും അവരുടെ പ്രാർത്ഥനയ്ക്ക് ഫലം വരുമായിരുന്നു. നാളെ ഒരു സമയത്ത് അവൻ നന്നാവുമല്ലോ എന്ന് വിചാരിച്ച് പ്രാർത്ഥിയ്ക്കുന്ന ആർക്കും, അല്ലെങ്കിൽ പ്രാർത്ഥന ഇല്ലാത്തവർക്ക് പോലും; അവന്റെ വിഷമം മനസ്സിലാക്കി കാര്യങ്ങൾ ശരിയാക്കി കൊടുക്കുമായിരുന്നു.</p><p>കൃപയുടെ കാലഘട്ടത്തിൽ സകലർക്കും അറിവുകൾ ഇല്ല. ഒരു മതഗ്രന്ഥങ്ങളിലെ കാര്യങ്ങൾ പോലും ആർക്കും അറിഞ്ഞുകൂടാ. ചില അപൂർവ്വ ഗുരുക്കന്മാർക്ക് മാത്രമേ ഇത് അറിയാവൂ. അവരിത് നേരാംവണ്ണം സാധുജനങ്ങൾക്ക് പഠിപ്പിയ്ക്കാറുമില്ല. അതുകൊണ്ടാണ് കൃപയുടെ കാലഘട്ടത്തിൽ, മനുഷ്യൻ തെറ്റിന് പുറമേ തെറ്റ് ആവർത്തിച്ച് പൊയ്ക്കൊണ്ടിരിയ്ക്കുമ്പോൾ, അതിലൂടെ വരുന്ന പൈശാചിക ശക്തികളുടെ ശല്യം അല്ലെങ്കിൽ ആ കർമ്മത്തിന്റെ ഫലം അനുഭവിക്കാതെ ദൈവം അവരെ കാത്തുകൊണ്ടിരുന്നത്. ദൈവം തീരെ നിവൃത്തിയില്ലാത്തവർക്ക് മാത്രമേ കുറച്ചു കുറച്ചായിട്ട് അതിന്റെ ഫലം കൊടുത്തു കൊണ്ടിരുന്നുള്ളൂ. തീരെ രക്ഷയില്ലെന്ന് കാണുന്നവരെ നശിപ്പിച്ച്, അടുത്ത ജന്മം കൊടുത്തു കൊണ്ടു വരും. കാരണം അറിവ് കിട്ടുന്നില്ലല്ലോ!</p><p>ഒരു സ്ഥാപനത്തിന്റെ ഉടമയുടെ കീഴിൽ ജോലി ചെയ്യുന്നവരിലേക്ക് അയാളുടെ പൈശാചിക ശക്തികളുടെ സ്വാധീനം വരും. മക്കളുടെ കഴിവിനെക്കുറിച്ച് പൊങ്ങച്ചം പറയുന്നവരിലേയ്ക്കും, മാതാപിതാക്കളുടെ ശാപവാക്കുകളിലൂടെ മക്കളിലേയ്ക്കും പൈശാചിക ശക്തികളുടെ സ്വാധീനം വരും. കൃപയുടെ കാലഘട്ടം കഴിഞ്ഞതുകൊണ്ട് ഇനി: സ്വയം തൊഴിൽ കണ്ടെത്തുക, പൊങ്ങച്ചം പറയാതിരിയ്ക്കുക, ശാപവാക്കുകൾ പറയാതിരിയ്ക്കുക. ചെയ്തു പോയ തെറ്റുകൾക്ക് മനസ്സുരുകി ദൈവത്തോട് മാപ്പ് പറഞ്ഞു പശ്ചാത്തപിയ്ക്കുക.</p><p>ന്യായവിധി എന്നാൽ ശിക്ഷ മാത്രമല്ല. നന്മയാണെങ്കിലും ന്യായമായ ഒരു വിധിയെ ഇനി നടക്കുകയുള്ളൂ. ഒരുത്തന് ഇനി ഉയർച്ച വരണമെങ്കിൽ ന്യായമായ രീതിയിലേ ഉയർച്ച വരികയുള്ളൂ.</p><p>ഈ ന്യായവിധിയുടെ കാലഘട്ടത്തിൽ ഭൂമിയിൽ വച്ച് തന്നെ ഓരോരുത്തർക്കും അവരുടെ ന്യായമായി വിധിനടപ്പിലാക്കി അവരെ നന്നാക്കിയെടുക്കുകയും. നന്നാകാത്തവർക്ക് മരണശേഷം മറ്റ് മണ്ഡലങ്ങളിൽ കൊണ്ടുപോയിട്ട് വേറെ ഒരു ന്യായവിധിയും ഉണ്ട്. മരിയ്ക്കുന്നതു വരെ ഭൂമിയിൽ തോന്നിയപോലെ ജീവിച്ചിട്ട്, "മരണശേഷം ന്യായവിധി, അത് അപ്പോൾ കണ്ടോളാം" എന്ന് മനുഷ്യൻ ഇങ്ങനെ കുഴിഞ്ഞു ചിന്തിയ്ക്കുമെന്ന് ദൈവത്തിന് നേരത്തേ അറിയാം. അതുകൊണ്ട് ഭൂമിയിൽ വെച്ചു തന്നെ ശരിയ്ക്കുള്ള ന്യായമായ ശിക്ഷയും വിധിയും തുടങ്ങിയിട്ട്, മരണശേഷവും ഇതിന്റെ ബാക്കി തുടരും.</p><p>സൗജന്യ സംരക്ഷണം ദൈവം പിൻവലിയ്ക്കുമ്പോൾ ആൾക്കാർക്ക് എന്ത് കാരണം കൊണ്ടാണ് നമ്മൾക്ക് ഇത്രയും പ്രശ്നങ്ങളും വിഷയങ്ങളും എന്ന് തിരിച്ചറിയാൻ പറ്റുകയില്ല. പക്ഷേ സുജോ സാറിന്റെ മെസ്സേജ് കേൾക്കുന്ന ഒരു വ്യക്തിക്ക് എവിടെയാണ് നമ്മൾ ശരിയാകേണ്ടത് എന്നുള്ള തിരിച്ചറിവ് കിട്ടും. അപ്പോൾ അങ്ങനെ വരുന്നവർ അത് പാലിച്ചു പെട്ടെന്ന് രക്ഷപ്പെടും. ഇത്രയേ ഉള്ളൂ ഗുണം.</p><p>ഇത്രയും നാളും പലർക്കും ഒരു യോഗ്യതയും ഇല്ലാതെ പ്രാർത്ഥനയിലൂടെ കാര്യങ്ങൾ സാധിച്ചു കൊണ്ടിരുന്നത്, ഇനി അങ്ങനെ സാധിയ്ക്കില്ല. ഇനി അങ്ങനെ സാധിയ്ക്കണമെങ്കിൽ അവൻ അത്രയും ആത്മീയമായി ത്യാഗം സഹിയ്ക്കണം. ഒന്നുകിൽ ധനം നഷ്ടപ്പെടുത്തേണ്ടി വരും, ഇല്ലെങ്കിൽ ശാരീരിക പീഡനം, ഇല്ലെങ്കിൽ മാനസിക ക്ലേശം; ഇതിലൂടെ അവൻ അവനെത്തന്നെ വില കൊടുത്താൽ മാത്രമേ ഇനി കാര്യങ്ങളെല്ലാം ശരിയായി വരികയുള്ളൂ. സുജോ സാറിന്റെ മെസ്സേജുകൾ കേട്ട് കാര്യങ്ങൾ ക്രമപ്പെടുത്തി പ്രകൃതിയുടെ വ്യവസ്ഥകൾ അനുസരിച്ച് പോകുന്നവർക്ക് അങ്ങനെ വില കൊടുക്കേണ്ടി വരില്ല. എന്തെങ്കിലും വിഷമങ്ങളൊ പ്രശ്നങ്ങളൊ വരുമ്പോൾ, സുജോ സാറിന്റെ മെസ്സേജിലൂടെ മനസ്സിലാക്കിയ കാര്യങ്ങൾ പാലിച്ച്, അതിനെ അതിജീവിച്ച് മുന്നോട്ടു പോകാൻ പറ്റും.</p><p>ദൈവം ഈ കാലഘട്ടത്തിൽ സാങ്കേതികത വികസിപ്പിച്ചിട്ട് മാധ്യമങ്ങളിലൂടെ സകലർക്കും ഈ അറിവുകൾ കൊടുക്കാൻ തുടങ്ങി. കൊച്ചു കുട്ടികൾക്ക് വരെ മൊബൈലിലൂടെയും ഈ സകല അറിവും കിട്ടാൻ തുടങ്ങി. അറിവ് ഇത്രയും കിട്ടിയ സ്ഥിതിക്ക്, ധൈര്യമായിട്ട് ഇനി കൃപയുടെ കാലഘട്ടം നിർത്തുകയും ന്യായമായി വിധി ചെയ്യുകയും ചെയ്യും. കാരണം, എല്ലാവർക്കും അറിവ് കിട്ടിക്കൊണ്ടിരിയ്ക്കുകയാണ്. ഇപ്പോഴും അറിവ് കിട്ടിക്കൊണ്ടിരിപ്പുണ്ട്. ഇനി ആർക്കും ജന്മങ്ങൾ ഇല്ല.</p><p>സത്യയുഗത്തിലേയ്ക്ക് പ്രവേശിയ്ക്കുന്നവർ ദൈവത്തിന്റെ ഹിതം അനുസരിച്ച് ജീവിയ്ക്കുന്നവർ ആയിരിയ്ക്കും. അവരൊന്നിലും തെറ്റില്ല. ദൈവത്തിന്റെ നിയമം എന്താണൊ അതായിരിയ്ക്കും അവരുടെ ഇഷ്ടങ്ങളും, അതിൽ ആയിരിയ്ക്കും അവരുടെ സന്തോഷവും. അത് ചെയ്തായിരിയ്ക്കും അവർ ജീവിയ്ക്കുക. അപ്പോൾ, അവർക്ക് എവിടെയാണ് ശിക്ഷ വരുന്നത്? അവിടെ ശിക്ഷയുടെ ആവശ്യമില്ലല്ലോ!</p><p>സത്യയുഗത്തിലും മനുഷ്യന്റെ സ്വതന്ത്ര ചിന്തയിൽ ചില തെറ്റുകൾ പറ്റാം, പറ്റില്ലെന്നല്ല. നമ്മുടെ ഉള്ളിൽ തന്നെ രക്ഷയുടെ ശക്തികളും ശിക്ഷയുടെ ശക്തികളും സ്വതവേ ഉണ്ട്. നമ്മെ വഴിതെറ്റിച്ച് തെറ്റായ രീതിയിൽ കൊണ്ടുപോകുവാൻ പൈശാചിക ശക്തികൾ ഇല്ലെന്നേ ഉള്ളൂ. എവിടെയെങ്കിലും ചില തെറ്റുകൾ ചെറുതായി പറ്റുമ്പോൾ തന്നെ നമ്മുടെ ഉള്ളിൽ ശിക്ഷയുടെ ശക്തികൾ അല്പം ശിക്ഷ തരും. നമുക്ക് ബോധം വന്ന് പെട്ടെന്ന് തന്നെ നമ്മൾ ശരിയായിക്കൊള്ളും. നമ്മൾ വഴി തെറ്റി പോകില്ല. നമ്മൾ ഇന്ന് കാണുന്നതു പോലെയുള്ള ആശുപത്രി - നരകം പോലുള്ള കൊള്ള സംഘങ്ങൾ സത്യയുഗത്തിൽ ഇല്ല.</p><p>ദൈവത്തിന്റെ ആത്മാവ് പരിശുദ്ധാത്മാവ് എന്ന രീതിയിൽ ദൈവത്തോട് അടുക്കാൻ ശ്രമിയ്ക്കുന്ന സകലരിലും പ്രവേശിച്ചിട്ടുണ്ട്. അപ്പോൾ, ന്യായവിധിയുടെ ആത്മാവ് സകലരിലും ഉണ്ട്. ഈ കാലഘട്ടം മാറി ന്യായവിധിയുടെ കാലഘട്ടം ആകുമ്പോഴേയ്ക്കും, സകലരിലും ഉള്ള ആത്മാവ് എന്ന ദൈവത്തിന്റെ ചൈതന്യം തന്നെ അവരെ ന്യായം വിധിയ്ക്കും. ന്യായമായ വിധി എല്ലാവർക്കും വരും. അത് പുറമേ കാണാൻ പറ്റില്ല. അകമേ അനുഭവത്തിലൂടെയാണ് അത് തിരിച്ചറിയുന്നത്. ന്യായമായത് ചെയ്യാതെ അവർക്ക് ഒരു രക്ഷയും വരില്ല. ചെറിയ തെറ്റിനു വരെ അപ്പപ്പോൾ ശിക്ഷ കിട്ടും. അപ്പോൾ അവർക്ക് മനസ്സിലാകും, ന്യായമായത് അവർക്ക് സംഭവിച്ചുകൊണ്ടിരിപ്പുണ്ട്.</p><p>ഏതൊരു മനുഷ്യനിൽ ആണോ ദൈവത്തിന്റെ ആത്മാവ് പ്രവേശിച്ച് പ്രവർത്തിയ്ക്കുന്നത് ആ മനുഷ്യനെ ക്രിസ്തു എന്നു പറയും. ക്രിസ്തു എന്ന വാക്കിന്റെ അർത്ഥം അഭിഷിക്തൻ: ദൈവത്തിന്റെ ആത്മാവിനെ അഭിഷേകം പ്രാപിച്ചവൻ. യേശുവും ഒരു ക്രിസ്തു ആയിരുന്നു. യേശുവിന് ന്യായവിധി ശിക്ഷ നടത്താൻ പറ്റില്ല. യേശുവിന് കൃപയാണ്. യേശുവിന് കൊടുത്തിരിക്കുന്നത് ആ കുരുതിയാണ്. ആ കുരുതിയിൽ വിശ്വസിക്കുന്നവർക്ക് സൗജന്യമായിട്ട് കർമ്മങ്ങൾ ഇളവ് ചെയ്യുകയും, അങ്ങനെയൊരു ജോലിയാണ് യേശു ചെയ്യുന്നത്. യേശു അന്നും ഇന്നും ഭൂമിയിലുണ്ട്. ഈ കാലഘട്ടം അവസാനിയ്ക്കുന്നത് വരെ, അതായത് പൂർണ്ണ സത്യയുഗം ആകുന്നതുവരെ യേശു ശരീരം ആയിട്ടും അല്ലാതെയും ഭൂമിയിൽ തന്നെ കാണും.</p><p>ന്യായവിധി നടത്താൻ വരുന്ന ആ കൽക്കിയുടെ ആത്മാവും ഒരു മനുഷ്യനായിട്ടു വരുമ്പോൾ ദൈവത്തിന്റെ ആത്മാവ് പ്രവേശിയ്ക്കുന്നത് കൊണ്ട്, നമുക്ക് ആ വ്യക്തിയെയും ക്രിസ്തു എന്ന് വിളിയ്ക്കാം. പുതിയൊരു മനുഷ്യൻ പുതിയൊരു സ്ത്രീയിലൂടെ ജനിച്ച ഇത് ചെയ്യും. ആ വ്യക്തിയിലും യേശുവിൽ മുപ്പതാമത്തെ വയസ്സിൽ പ്രവേശിച്ച ദൈവത്തിന്റെ അതേ ആത്മാവ് തന്നെയായിരിയ്ക്കും ഈ ന്യായവിധി നടത്താൻ വരുന്ന ആ വ്യക്തിയിൽ പ്രവേശിച്ചിട്ട് ന്യായവിധി ശിക്ഷ നടത്തുന്നത്.</p><p>ഇപ്പോൾ കാര്യം മനസ്സിലായല്ലൊ. നിങ്ങളുടെ കുടുംബത്തിലും നിങ്ങളുടെ ദേശത്തിലും തെറ്റിദ്ധാരണകൾ പഠിച്ചു വച്ചിരിക്കുന്നവർക്ക് ശരിയായിട്ടുള്ള കാര്യങ്ങൾ പറഞ്ഞു കൊടുക്കുക. കാരണം, പറഞ്ഞു കൊടുത്താലും ഇല്ലെങ്കിലും അവർക്ക് ഇഷ്ടംപോലെ പ്രശ്നങ്ങളും വിഷയങ്ങളും കഷ്ടങ്ങളും പെരുകിപ്പെരുകി വരുമ്പോൾ താനെ അവർക്ക് മനസ്സിലായിക്കൊള്ളും. അപ്പോൾ, നിങ്ങൾ പറഞ്ഞു കൊടുത്തില്ലെങ്കിലും ദൈവം ആരെയെങ്കിലും വെച്ച് അന്ന് അവർക്ക് ഇത് അറിയിച്ചു കൊടുക്കും.<br>സത്യപ്രകാശം</p>`
     },
-
     {
         date: "22 Oct 2026",
         fullDate: "2026 ഒക്ടോബർ 22, വ്യാഴാഴ്ച",
         topic: "നമ്മൾ ദൈവത്തിൻ്റെ കൂട്ടുവേലക്കാർ \"നമ്മൾ ആരൊക്കെ?\"",
-        pdfUrl: "", // ആവശ്യമെങ്കിൽ ഇവിടെ PDF-ന്റെ Raw ലിങ്ക് നൽകാം
+        pdfUrl: "",
         mainPoints: [
             "മാതൃകയാണ് പ്രധാനം: മറ്റുള്ളവർക്ക് ദൈവത്തെക്കുറിച്ച് പറഞ്ഞു കൊടുക്കുന്നതിനേക്കാൾ ഉപരിയായി, നമ്മുടെ പ്രവർത്തിയും സംസാരവും മറ്റുള്ളവർക്ക് ഒരു ദൈവീക ചൈതന്യമുള്ള വ്യക്തിയാണെന്ന് ബോധ്യപ്പെടുത്തുന്നതായിരിക്കണം.",
             "ദൈവീക അറിവ് പകരേണ്ട രീതി: നിർബന്ധപൂർവ്വം അറിവുകൾ അടിച്ചേൽപ്പിക്കാതെ, സ്രഷ്ടാവായ ദൈവത്തെക്കുറിച്ചുള്ള തിരിച്ചറിവ് സ്വന്തം ജീവിതത്തിൽ ദൃഢമാകുമ്പോൾ സ്വാഭാവികമായും മറ്റുള്ളവരുമായി അത് പങ്കുവെക്കാൻ തോന്നും.",
@@ -1655,9 +1957,61 @@ const dailyDiscussions = [
 ];
 
 /* =====================================================================
-   2. വീഡിയോ പ്ലേലിസ്റ്റുകൾ (ALL 36 PLAYLISTS DATA) - WITH NUMBERS!
+1B. ചോദ്യോത്തരങ്ങൾ (QUESTION & ANSWERS DATA)
+    പുതിയ ചോദ്യോത്തരങ്ങൾ ചേർക്കാൻ താഴെ ഒരു പുതിയ { category, question, answer } ചേർത്താൽ മതി.
    ===================================================================== */
-const playlists = [
+let qaList = [
+    {
+        category: "മതഗ്രന്ഥങ്ങൾ",
+        question: "മതഗ്രന്ഥങ്ങളിൽ എഴുതിയിരിക്കുന്ന കാര്യങ്ങളിൽ എന്തുകൊണ്ടാണ് ആശയക്കുഴപ്പങ്ങൾ ഉണ്ടായത്?",
+        answer: "ഗ്രന്ഥങ്ങളിൽ ഉള്ളതുപോലെ ജനങ്ങൾക്ക് പറഞ്ഞു കൊടുക്കാൻ ആളുകൾ ഇല്ലാത്തതിനാൽ, ഉള്ളവർ തന്നെ അതിനെ വളച്ചൊടിച്ച് വേറെ രീതിയിൽ ആക്കി ജനങ്ങളെ വഴിതെറ്റിച്ചതാണ് കാരണം. ഉള്ളതുപോലെ പറഞ്ഞാൽ ജനങ്ങൾ വഴിതെറ്റി പോയാലോ, പള്ളിയിൽ വന്നില്ലെങ്കിലോ, വരുമാനം നിന്നു പോയാലോ എന്ന ചിന്തയാണ് ഇതിന് പിന്നിൽ പ്രവർത്തിച്ചത്."
+    },
+    {
+        category: "മതഗ്രന്ഥങ്ങൾ",
+        question: "മറ്റൊരു മതത്തിൽ പെട്ട ഒരാളോട് ആദ്യം തന്നെ മറ്റു മതങ്ങളെക്കുറിച്ച് സംസാരിക്കാമോ?",
+        answer: "പാടില്ല. ഏത് മതക്കാരനായാലും അവന്റെ മതത്തിലൂടെ തന്നെ കാര്യങ്ങൾ പരിചയപ്പെടുത്തി കൊടുക്കണം. അവൻ ആ മതത്തിലൂടെ കാര്യങ്ങൾ മനസ്സിലാക്കി, എല്ലാ മതത്തിലതും ഒറ്റ ദൈവമല്ലേ എന്ന ചിന്ത വരുമ്പോൾ മാത്രമേ അടുത്ത മതങ്ങളെക്കുറിച്ച് പറയാവൂ."
+    },
+    {
+        category: "മതഗ്രന്ഥങ്ങൾ",
+        question: "'വചനം ഭക്ഷിക്കുക' എന്നതുകൊണ്ട് എന്താണ് അർത്ഥമാക്കുന്നത്?",
+        answer: "ഗ്രന്ഥത്തിലെ വചനങ്ങൾ കാണാപ്പാഠം പഠിച്ച് മറ്റുള്ളവർക്ക് മുന്നിൽ ഉദ്ധരിച്ച് പറയുകയോ അറിവ് കാണിക്കുകയോ അല്ല; വചനം നമ്മുടെ രക്തത്തോട് രക്തമായി മാറി, ദൈവവുമായി അനുസരിച്ച് മാറാനുള്ള ശ്രമമാണ് 'വചനം ഭക്ഷിക്കുക' എന്നതുകൊണ്ട് ഉദ്ദേശിക്കുന്നത്."
+    },
+    {
+        category: "ആത്മീയത",
+        question: "സന്ദേശം കൊടുക്കുമ്പോൾ ഒരാൾ അത് തള്ളിക്കളഞ്ഞാൽ നമ്മൾ എന്തു ചെയ്യണം?",
+        answer: "അവർ അംഗീകരിച്ചില്ലെങ്കിൽ പിന്നെ നമ്മൾ ഒന്നും ചെയ്യേണ്ട; അവരുടെ കാര്യം ദൈവവും ദൂതന്മാരും നോക്കിക്കൊള്ളും. ഇനി എന്ത് ചെയ്യണം, വേറെ രീതിയിൽ പറയണോ എന്നൊന്നും ചിന്തിക്കാതെ, അതോടെ വിട്ടിട്ട് നമ്മുടെ വഴിക്ക് പോകണം."
+    },
+    {
+        category: "ആത്മീയത",
+        question: "സംഭാഷണത്തിനിടയിൽ ഒരാൾ നമ്മളെ കളിയാക്കുകയും പുച്ഛിക്കുകയും ചെയ്താൽ എങ്ങനെ പ്രതികരിക്കണം?",
+        answer: "അപ്പോൾ അവരെ പഠിപ്പിക്കാനോ തർക്കിക്കാനോ പോകരുത്. 'ക്ഷമിക്കണം, നിങ്ങൾ രക്ഷപ്പെടട്ടെ എന്ന് കരുതി പറഞ്ഞതാണ്; നിങ്ങളുടെ വിശ്വാസത്തിൽ തന്നെ തുടർന്നു പോയിക്കോളൂ, അതാണ് നിങ്ങൾക്ക് നല്ലത്, നിങ്ങൾ പറഞ്ഞതാണ് ശരി' എന്ന് പറഞ്ഞ് സമാധാനത്തോടെ അവരെ അവരുടെ വഴിക്ക് വിട്ടേക്കണം."
+    },
+    {
+        category: "ആത്മീയത",
+        question: "ഞാൻ ധാരാളം പ്രാർത്ഥിക്കുകയും ആത്മീയ പുസ്തകങ്ങൾ വായിക്കുകയും ചെയ്യുന്ന ആളാണ്. എന്നിട്ടും എനിക്ക് മനസ്സമാധാനമോ ആത്മീയ വളർച്ചയോ തോന്നാത്തത് എന്തുകൊണ്ടാണ്?",
+        answer: "നമ്മുടെ ദൈനംദിന ജീവിതത്തിലെ അടിസ്ഥാന ഉത്തരവാദിത്തങ്ങൾ (കുടുംബത്തോടുള്ള കടമ, തൊഴിലിലെ സത്യസന്ധത, മറ്റുള്ളവരോടുള്ള നീതി) കൃത്യമായി പാലിക്കാതെ എത്ര പ്രാർത്ഥിക്കുകയോ വായിക്കുകയോ ചെയ്തിട്ടും കാര്യമില്ല. വായിച്ച അറിവുകൾ ജീവിതത്തിൽ പ്രാവർത്തികമാക്കാതെ തലച്ചോറിൽ മാത്രം ശേഖരിക്കുന്നത് മനസ്സിന് ഭാരമുണ്ടാക്കും. ചെറിയ കാര്യങ്ങളിൽ സത്യസന്ധത പാലിച്ചു തുടങ്ങുമ്പോൾ തന്നെ മാറ്റം അനുഭവപ്പെടും."
+    },
+    {
+        category: "ജീവിതം & തൊഴിൽ",
+        question: "ആത്മീയതയിൽ വളരണമെങ്കിൽ വീട്ടുകാരെയും സ്വത്തുക്കളെയും ഉപേക്ഷിച്ച് ദരിദ്രനായി ജീവിക്കണോ?",
+        answer: "ഒരിക്കലും വേണ്ട. 'ആത്മാവിൽ ദരിദ്രർ' എന്നാൽ സ്വത്തുക്കൾ ഉപേക്ഷിക്കുക എന്നല്ല, മറിച്ച് 'ഉള്ളതൊന്നും എന്റേതല്ല, എല്ലാം ദൈവം തന്നതാണ്, ഞാൻ വെറുമൊരു സൂക്ഷിപ്പുകാരൻ മാത്രമാണ്' എന്ന മനോഭാവത്തോടെ ജീവിക്കുക എന്നതാണ്. സമ്പത്തുണ്ടായിരിക്കെ തന്നെ അഹങ്കാരമില്ലാതെ എളിമയോടെ ജീവിക്കുന്നവർക്ക് കുടുംബത്തോടൊപ്പം നിന്ന് തന്നെ ആത്മീയ ഉന്നതിയിൽ എത്താം."
+    },
+    {
+        category: "ജീവിതം & തൊഴിൽ",
+        question: "മറ്റൊരാളുടെ കീഴിൽ ജോലി ചെയ്യുന്നവർക്ക് ആത്മീയമായി വളരാൻ കഴിയില്ലേ?",
+        answer: "ജോലി ചെയ്യുന്നതിലല്ല പ്രശ്നം, ആ ജോലിയിൽ കള്ളത്തരങ്ങളും അനീതിയും ചെയ്യേണ്ടി വരുന്നതിലാണ്. മേലധികാരി പറയുന്ന കള്ളത്തരങ്ങൾക്ക് കൂട്ടുനിൽക്കേണ്ടി വരുമ്പോൾ നമ്മുടെ ആത്മാവ് മലിനമാകും. സത്യസന്ധമായി ജോലി ചെയ്യാൻ സാധിക്കുന്ന സാഹചര്യമാണെങ്കിൽ കുഴപ്പമില്ല; എന്നാൽ തെറ്റ് ചെയ്യാൻ നിർബന്ധിതമാകുന്ന സാഹചര്യമാണെങ്കിൽ, ആത്മീയ വളർച്ച ആഗ്രഹിക്കുന്നവർക്ക് അവിടെ തുടരാൻ സാധിക്കില്ല."
+    },
+    {
+        category: "ആത്മീയത",
+        question: "കഠിനമായ നിയമങ്ങൾ പാലിക്കാൻ കഴിയാത്ത ഒരു സാധാരണക്കാരന് എങ്ങനെയാണ് സ്വർഗ്ഗരാജ്യത്തിന് യോഗ്യനാകാൻ കഴിയുക?",
+        answer: "പിതാവായ ദൈവത്തെ പൂർണ്ണ ഹൃദയത്തോടെ സ്നേഹിക്കുക എന്നതാണ് ഏറ്റവും ലളിതമായ വഴി. ദൈവത്തെ ആത്മാർത്ഥമായി സ്നേഹിക്കുകയും തെറ്റ് ചെയ്യാൻ ഭയപ്പെടുകയും ചെയ്യുന്ന ഒരാളിൽ എല്ലാ നിയമങ്ങളും സ്വാഭാവികമായി പൂർത്തീകരിക്കപ്പെടും. അവർക്ക് ഭൂമിയിൽ തന്നെ സ്വർഗ്ഗതുല്യമായ സമാധാനം ലഭിക്കും."
+    }
+];
+
+/* =====================================================================
+2. വീഡിയോ പ്ലേലിസ്റ്റുകൾ (ALL 36 PLAYLISTS DATA) - WITH NUMBERS!
+   ===================================================================== */
+let playlists = [
 {
 name:"സാമ്പത്തിക പ്രശ്നം. കാരണവും പരിഹാരവും",
 videos:[
@@ -1792,6 +2146,9 @@ videos:[
 {
 name:"സത്യയുഗം _ ലോക അവസാനം _ മോക്ഷം",
 videos:[
+["സത്യയുഗത്തിലേക്കുള്ളവർ ഇത് തിരിച്ചറിഞ്ഞിരിക്കണം..","McVCpuE9_zU"],
+["ഇതായിരുന്നോ.. മോക്ഷം..?","ktuAJTtyzAg"],
+["ഭക്തിമാർഗ്ഗം സത്യയുഗതിൽ പ്രവേശിപ്പിക്കില്ലേ.??","EYJnEOF5JIE"],
 ["സത്യയുഗവും മോക്ഷവും തമ്മിൽ എന്ത് ബന്ധം..??","JMDgiUaY-HA"],
 ["പുതിയ ആത്മാവ് എങ്ങനെ ഉണ്ടാകുന്നു..??","PI07jElmH8c"],
 ["കാലചക്രം എന്ത്..??എങ്ങനെ..?","e4LMkeH2Uzs"],
@@ -1850,6 +2207,8 @@ videos:[
 {
 name:"ദൈവം _ സൃഷ്ടി _ പ്രകൃതി",
 videos:[
+["ശ്രമിച്ചിട്ടും വ്യവസ്ഥകൾ തെറ്റുന്നു..പ്രകൃതി കോപിക്കുമോ.?","7K0vSgwVe7Y"],
+["ഭൂമിയിലെ മനുഷ്യകൃഷി... പിന്നിലെ ചില രഹസ്യങ്ങൾ..","jvEmxk5i6M4"],
 ["ദൈവിക രഹസ്യങ്ങൾ. ഏലിയൻസ് ദൈവങ്ങൾ??","-GYNPutcWPs"],
 ["ഏലിയൻസ്.പിന്നിലെ രഹസ്യം","IAnbgEEq1jc"],
 ["ദൈവത്തിന്റെ ഉത്ഭവം.. അജ്ഞാതം.. കാരണമെന്ത്..??","C7kz41hnN4g"],
@@ -2093,6 +2452,7 @@ videos:[
 {
 name:"ഭൗതിക പ്രശ്നങ്ങൾ",
 videos:[
+["ന്യൂജനറേഷൻ ഇങ്ങനെയായി പോയോ.???","b24U0paeJV4"],
 ["സാമ്പത്തിക പരാജയത്തിനു പിന്നിലെ ചില സത്യങ്ങൾ...","Hggts6kZq2A"],
 ["മതം മാറിയവർക്ക്....ജാഗ്രത..","aPGEnkHZHFI"],
 ["ഇനി പ്രകൃതി മനുഷ്യരെ പലതും പഠിപ്പിക്കുന്ന കാലം.. സൂക്ഷിക്കുക.!","bVokI-6E-GY"],
@@ -2143,6 +2503,7 @@ videos:[
 {
 name:"പാപം _ മരണം _ പുനർജന്മം",
 videos:[
+["ശ്രമിച്ചിട്ടും വ്യവസ്ഥകൾ തെറ്റുന്നു..പ്രകൃതി കോപിക്കുമോ.?","7K0vSgwVe7Y"],
 ["ദുർമരണങ്ങൾക്ക് പിന്നിലെ ചില സത്യങ്ങൾ..","gesGWglDFv4"],
 ["മനുഷ്യജന്മത്തിനുശേഷം വീണ്ടും ജീവികളായി പുനർജനിക്കേണ്ടി വരുമോ..?","RkaXrJCE1eQ"],
 ["തീവ്രവാദികളുടെ നാശം എപ്പോൾ സംഭവിക്കും.??","UzsQqPamcTM"],
@@ -2177,7 +2538,9 @@ videos:[
 {
 name:"സമകാലീന ചിന്തകൾ",
 videos:[
-["പണക്കാർക്കും പാവപ്പെട്ടവർക്കും വെവേറെ നീതിയോ..? നാം എന്തു ചെയ്യും?","6tWhX_XSNdM"], 
+["ചെറിയ കാര്യം ഇത്രയ്ക്കും സീരിയസ് ആണോ..??","UYcjbPpqR_k"],
+["ന്യൂജനറേഷൻ ഇങ്ങനെയായി പോയോ.???","b24U0paeJV4"],
+["പണക്കാർക്കും പാവപ്പെട്ടവർക്കും വെവേറെ നീതിയോ..? നാം എന്തു ചെയ്യും?","6tWhX_XSNdM"],
 ["ദേവി ദേവന്മാരെ പ്രാർത്ഥിച്ച് ഒഴിപ്പിക്കാൻ പറ്റുമോ..??","OGN9fkEwFtE"],
 ["കാലചക്രവും... ജ്ഞാനപൂർണ്ണവും... പിന്നിലെ ചില സത്യങ്ങൾ.","W3IaqqHmU70"],
 ["സാമ്പത്തിക ഇടപാടുകൾ.. സൂക്ഷിക്കുക..","ppPknBf5lro"],
@@ -2253,6 +2616,11 @@ videos:[
 {
 name:"മനുഷ്യർക്കുള്ള ദൈവിക വ്യവസ്ഥകൾ",
 videos:[
+["ശ്രമിച്ചിട്ടും വ്യവസ്ഥകൾ തെറ്റുന്നു..പ്രകൃതി കോപിക്കുമോ.?","7K0vSgwVe7Y"],
+["സത്യയുഗത്തിലേക്കുള്ളവർ ഇത് തിരിച്ചറിഞ്ഞിരിക്കണം..","McVCpuE9_zU"],
+["ചെറിയ കാര്യം ഇത്രയ്ക്കും സീരിയസ് ആണോ..??","UYcjbPpqR_k"],
+["ന്യൂജനറേഷൻ ഇങ്ങനെയായി പോയോ.???","b24U0paeJV4"],
+["ഭൂമിയിലെ മനുഷ്യകൃഷി... പിന്നിലെ ചില രഹസ്യങ്ങൾ..","jvEmxk5i6M4"],
 ["പോസിറ്റീവ് ആകാൻ കഴിയുന്നില്ല..എന്തു ചെയ്യും??","-ZYPBewPp5U"],
 ["മനുഷ്യർക്കുള്ള വ്യവസ്ഥകൾ.. സ്നേഹം..","Q_Lt9ezTr2Q"],
 ["ആത്മാവ് ബലപ്പെടുമ്പോൾ ഭയമോ.??","Lkloj5PpPtA"],
@@ -2285,7 +2653,10 @@ videos:[
 {
 name:"കർമ്മങ്ങളും ഫലങ്ങളും",
 videos:[
-["പണക്കാർക്കും പാവപ്പെട്ടവർക്കും വെവേറെ നീതിയോ..? നാം എന്തു ചെയ്യും?","6tWhX_XSNdM"], 
+["ചെറിയ കാര്യം ഇത്രയ്ക്കും സീരിയസ് ആണോ..??","UYcjbPpqR_k"],
+["ഇതായിരുന്നോ.. മോക്ഷം..?","ktuAJTtyzAg"],
+["ന്യൂജനറേഷൻ ഇങ്ങനെയായി പോയോ.???","b24U0paeJV4"],
+["പണക്കാർക്കും പാവപ്പെട്ടവർക്കും വെവേറെ നീതിയോ..? നാം എന്തു ചെയ്യും?","6tWhX_XSNdM"],
 ["ഫലം ഇച്ഛിക്കാതെ... ഇങ്ങനെ കർമ്മം ചെയ്യുക..","u49dyuBXY_8"],
 ["ദാനധർമ്മങ്ങൾ ചെയ്യാനുള്ള സാഹചര്യമില്ല.. എന്തു ചെയ്യും..??","FzNb9RCROBU"],
 ["പരസഹായവും ദാനവും.. ശ്രദ്ധിക്കേണ്ട കാര്യങ്ങൾ..","x5YyeUztskc"],
@@ -2318,6 +2689,7 @@ videos:[
 {
 name:"ആത്മീയ വളർച്ച",
 videos:[
+["ഇതായിരുന്നോ.. മോക്ഷം..?","ktuAJTtyzAg"],
 ["ആത്മീയത്തിന്റെ ഉയർന്ന തലത്തിലെത്താൻ... പ്രയാസമോ..??","XFAdhvuNzVw"],
 ["സ്ത്രീകൾക്ക് ആത്മീയ ഉന്നതി എപ്പോൾ.? എങ്ങനെ.?","Tov9Mzhu4ZE"],
 ["സ്ത്രീകൾക്ക് സ്വന്തമായി വരുമാനം..ശരിയോ തെറ്റോ.??","IOKgiC2xdFc"],
@@ -2432,6 +2804,7 @@ videos:[
 {
 name:"ദാമ്പത്യ ജീവിതം",
 videos:[
+["ന്യൂജനറേഷൻ ഇങ്ങനെയായി പോയോ.???","b24U0paeJV4"],
 ["ദൈവം ഉദ്ദേശിക്കുന്ന വിവാഹം","UhbOepZQkp8"],
 ["ദാമ്പത്യ ജീവിതം പരാജയമോ??","mAMlYq6ilTA"],
 ["വിവാഹശേഷം ദുരിതങ്ങൾ കൂടുന്നു..??","WoRa6nuElrc"],
@@ -2444,14 +2817,15 @@ videos:[
 ];
 
 /* =====================================================================
-   3. TAB SWITCHING & HEADER TITLE/SUBTITLE UPDATE LOGIC
+3. TAB SWITCHING & HEADER TITLE/SUBTITLE UPDATE LOGIC
    ===================================================================== */
-let currentMode = "videos"; // 'videos' or 'discussions'
-
+let currentMode = "videos"; // 'videos', 'discussions', or 'qa'
 const tabVideosBtn = document.getElementById("tabVideosBtn");
 const tabDiscussionsBtn = document.getElementById("tabDiscussionsBtn");
+const tabQaBtn = document.getElementById("tabQaBtn");
 const videosSection = document.getElementById("videosSection");
 const discussionsSection = document.getElementById("discussionsSection");
+const qaSection = document.getElementById("qaSection");
 const searchBarDock = document.getElementById("searchBarDock");
 const contentWrapper = document.getElementById("contentWrapper");
 const titleEl = document.getElementById("channelTitle");
@@ -2463,54 +2837,160 @@ function switchMode(mode) {
     currentMode = mode;
     searchInput.value = "";
     searchClear.classList.remove("visible");
+    tabVideosBtn.classList.toggle("active", mode === "videos");
+    tabDiscussionsBtn.classList.toggle("active", mode === "discussions");
+    tabQaBtn?.classList.toggle("active", mode === "qa");
 
     if (mode === "videos") {
-        tabVideosBtn.classList.add("active");
-        tabDiscussionsBtn.classList.remove("active");
         videosSection.style.display = "block";
         discussionsSection.style.display = "none";
+        qaSection.style.display = "none";
         searchBarDock.style.display = "block";
         contentWrapper.classList.remove("discussions-mode");
-
-        // Update Top Banner Text for Videos
-        titleEl.textContent = "Spritual Destiny";
+        titleEl.textContent = "Spiritual Destiny";
         subEl.textContent = "SPIRITUAL KNOWLEDGE & EXPLORATION";
         filterVideos();
-    } else {
-        tabDiscussionsBtn.classList.add("active");
-        tabVideosBtn.classList.remove("active");
+    } else if (mode === "discussions") {
         videosSection.style.display = "none";
         discussionsSection.style.display = "block";
-        searchBarDock.style.display = "none"; // Hide search bar & tags on 2nd page
+        qaSection.style.display = "none";
+        searchBarDock.style.display = "none";
         contentWrapper.classList.add("discussions-mode");
         stopVideosIn(document);
-
-        // Update Top Banner Text for സത്യപ്രകാശം (Discussion Summary)
         titleEl.textContent = "സത്യപ്രകാശം";
         subEl.textContent = "വാട്സാപ്പ് ഗ്രുപ്പിലെ ചർച്ച സംഗ്രഹം";
         renderDiscussionsList();
+    } else if (mode === "qa") {
+        videosSection.style.display = "none";
+        discussionsSection.style.display = "none";
+        qaSection.style.display = "block";
+        searchBarDock.style.display = "none";
+        contentWrapper.classList.add("discussions-mode");
+        stopVideosIn(document);
+        titleEl.textContent = "ചോദ്യോത്തരങ്ങൾ";
+        subEl.textContent = "ആത്മീയ സംശയങ്ങളും ഉത്തരങ്ങളും";
+        renderQaList();
     }
-
-    updateMorph(); // Re-center header text immediately
+    updateMorph();
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
-
 tabVideosBtn.addEventListener("click", () => switchMode("videos"));
 tabDiscussionsBtn.addEventListener("click", () => switchMode("discussions"));
+tabQaBtn?.addEventListener("click", () => switchMode("qa"));
 
 /* =====================================================================
-   4. DAILY DISCUSSIONS ACCORDION LIST (MAIN POINTS + CONCLUSION + FULL PDF)
+3B. QUESTION ANSWERS RENDER & FILTER LOGIC
+   ===================================================================== */
+const qaListContainer = document.getElementById("qaListContainer");
+const qaSearchInput = document.getElementById("qaSearchInput");
+const qaSearchClear = document.getElementById("qaSearchClear");
+const qaStatus = document.getElementById("qaStatus");
+const qaCatChips = document.querySelectorAll("#qaCatsBar .topic-chip");
+let activeQaCat = "ALL";
+
+function renderQaList() {
+    if (!qaListContainer) return;
+    const query = (qaSearchInput?.value || "").trim().toLowerCase();
+    qaSearchClear?.classList.toggle("visible", query.length > 0);
+
+    const filtered = qaList.filter(item => {
+        const matchCat = activeQaCat === "ALL" || item.category === activeQaCat;
+        const matchText = !query || item.question.toLowerCase().includes(query) || item.answer.toLowerCase().includes(query);
+        return matchCat && matchText;
+    });
+
+    qaListContainer.innerHTML = "";
+    if (query || activeQaCat !== "ALL") {
+        qaStatus.style.display = "block";
+        qaStatus.textContent = filtered.length > 0
+            ? `${filtered.length} ചോദ്യോത്തരങ്ങൾ കണ്ടെത്തി`
+            : "തിരയുന്ന വിഷയത്തിൽ ചോദ്യോത്തരങ്ങൾ ഒന്നും കണ്ടെത്തിയില്ല.";
+    } else {
+        qaStatus.style.display = "none";
+    }
+
+    if (filtered.length === 0) {
+        qaListContainer.innerHTML = '<div class="qa-empty-msg">ചോദ്യോത്തരങ്ങൾ ഒന്നും കണ്ടെത്തിയില്ല.</div>';
+        return;
+    }
+
+    filtered.forEach((item, idx) => {
+        const details = document.createElement("details");
+        details.className = "qa-card";
+        details.addEventListener("toggle", () => {
+            if (details.open) {
+                qaListContainer.querySelectorAll(".qa-card").forEach(other => {
+                    if (other !== details) other.removeAttribute("open");
+                });
+            }
+        });
+
+        const shareText = `❓ *ചോദ്യം:* ${item.question}\n\n💡 *ഉത്തരം:* ${item.answer}\n\n✨ _Spiritual Destiny - ചോദ്യോത്തരങ്ങൾ_`;
+        const waUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText);
+
+        details.innerHTML = `
+            <summary>
+                <span class="qa-q-left">
+                    <span class="qa-q-num">Q${idx + 1}</span>
+                    <span class="qa-q-text-wrap">
+                        <span>${item.question}</span>
+                        <span class="qa-cat-badge">${item.category}</span>
+                    </span>
+                </span>
+                <span class="playlist-toggle"></span>
+            </summary>
+            <div class="qa-answer-body">
+                <div class="qa-answer-box">
+                    <span class="qa-answer-label">ഉത്തരം</span>
+                    <div>${item.answer}</div>
+                </div>
+                <div class="player-actions" style="margin-top: 0;">
+                    <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="whatsapp-share-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+                        <span>Share</span>
+                    </a>
+                    <button type="button" class="copy-summary-btn qa-copy-btn">📋 കോപ്പി ചെയ്യുക</button>
+                </div>
+            </div>
+        `;
+
+        const copyBtn = details.querySelector(".qa-copy-btn");
+        copyBtn.addEventListener("click", () => {
+            navigator.clipboard.writeText(shareText).then(() => {
+                const orig = copyBtn.textContent;
+                copyBtn.textContent = "✅ കോപ്പി ചെയ്തു!";
+                setTimeout(() => { copyBtn.textContent = orig; }, 2000);
+            });
+        });
+
+        qaListContainer.appendChild(details);
+    });
+}
+
+qaSearchInput?.addEventListener("input", renderQaList);
+qaSearchClear?.addEventListener("click", () => {
+    qaSearchInput.value = "";
+    renderQaList();
+    qaSearchInput.focus();
+});
+qaCatChips.forEach(chip => {
+    chip.addEventListener("click", () => {
+        activeQaCat = chip.dataset.qacat;
+        qaCatChips.forEach(c => c.classList.toggle("active", c === chip));
+        renderQaList();
+    });
+});
+
+/* =====================================================================
+4. DAILY DISCUSSIONS ACCORDION LIST (MAIN POINTS + CONCLUSION + FULL PDF)
    ===================================================================== */
 const discussionsList = document.getElementById("discussionsList");
 
 function renderDiscussionsList() {
     discussionsList.innerHTML = "";
-
     dailyDiscussions.forEach((item) => {
         const details = document.createElement("details");
         details.className = "playlist";
-
-        // Close other opened discussions when one is opened
         details.addEventListener("toggle", () => {
             if (details.open) {
                 discussionsList.querySelectorAll(".playlist").forEach((other) => {
@@ -2518,78 +2998,57 @@ function renderDiscussionsList() {
                 });
             }
         });
-
         const summary = document.createElement("summary");
-
         const topicSpan = document.createElement("span");
         topicSpan.className = "playlist-name";
         topicSpan.textContent = item.topic;
-
         const rightSpan = document.createElement("span");
         rightSpan.className = "playlist-right";
-
         const dateSpan = document.createElement("span");
         dateSpan.className = "video-count";
         dateSpan.textContent = "📅 " + item.date;
-
         const plusMinusToggle = document.createElement("span");
         plusMinusToggle.className = "playlist-toggle";
-
         rightSpan.appendChild(dateSpan);
         rightSpan.appendChild(plusMinusToggle);
-
         summary.appendChild(topicSpan);
         summary.appendChild(rightSpan);
         details.appendChild(summary);
 
-        // Expanded Body: Main Points -> Conclusion -> Full Unchanged PDF Content
         const bodyDiv = document.createElement("div");
         bodyDiv.className = "discussion-body";
-
         const pointsHtml = item.mainPoints.map(pt => `<li>${pt}</li>`).join("");
         const shareText = `✨ *സത്യപ്രകാശം - പഠന സംഗ്രഹം* ✨\n📅 *തീയതി:* ${item.fullDate}\n\n📌 *വിഷയം: ${item.topic}*\n\n📝 *ചർച്ചയുടെ പ്രധാന ആശയങ്ങൾ:*\n${item.mainPoints.map(p => "• " + p).join("\n")}\n\n💡 *ചർച്ചയുടെ നിഗമനം (Conclusion):*\n_${item.conclusion}_\n\n📄 *പൂർണ്ണ പഠന വിവരങ്ങൾ (Full Content):*\n${item.fullContentHtml.replace(/<br\s*[\/]?>/gi, "\n").replace(/<\/h4>/gi, "\n\n").replace(/<\/p>/gi, "\n\n").replace(/<[^>]+>/g, "").trim()}`;
         const waUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText);
-
-       // ഇവിടെ ഒറിജിനൽ പിഡിഎഫ് ലിങ്ക് ഉണ്ടെങ്കിൽ അത് നൽകുക, ഇല്ലെങ്കിൽ ഡമ്മി ലിങ്ക് (#) ആയിരിക്കും
         const pdfLink = item.pdfUrl && item.pdfUrl !== '#' ? item.pdfUrl : '#';
         const pdfTargetAttr = item.pdfUrl && item.pdfUrl !== '#' ? 'target="_blank" rel="noopener noreferrer"' : 'onclick="event.preventDefault(); alert(\'PDF ലിങ്ക് ഉടൻ ലഭ്യമാക്കുന്നതാണ്!\');"';
 
         bodyDiv.innerHTML = `
             <span class="disc-date-day">📅 ${item.fullDate}</span>
-
-                <!-- ഡമ്മി ലിങ്ക് ആണെങ്കിൽ അതേ പേജിൽ നിൽക്കും, ഒറിജിനൽ ലിങ്ക് ഉണ്ടെങ്കിൽ പുതിയ ടാബിൽ തുറക്കും -->
-                <a href="${pdfLink}" ${pdfTargetAttr} class="download-pdf-btn">
-                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                    <span>Download PDF</span>
-                </a>
-
+            <a href="${pdfLink}" ${pdfTargetAttr} class="download-pdf-btn">
+                <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                <span>Download PDF</span>
+            </a>
             <div class="disc-summary-box">
                 <h3 class="disc-section-heading">📝 ചർച്ചയുടെ പ്രധാന ആശയങ്ങൾ</h3>
                 <ul class="disc-main-points">${pointsHtml}</ul>
             </div>
-
             <div class="disc-conclusion-box">
                 <div class="disc-conclusion-title">💡 ചർച്ചയുടെ നിഗമനം (Conclusion)</div>
                 <p class="disc-conclusion-text">${item.conclusion}</p>
             </div>
-
             <div class="full-pdf-box">
                 <div class="full-pdf-header">📄 പൂർണ്ണ പഠന വിവരങ്ങൾ</div>
                 <div class="full-pdf-text">${item.fullContentHtml}</div>
             </div>
-
             <div class="player-actions" style="margin-top: 0;">
                 <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="whatsapp-share-btn">
                     <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
                     <span>Share</span>
                 </a>
-                
-
-
                 <button type="button" class="copy-summary-btn">📋 സംഗ്രഹം കോപ്പി ചെയ്യുക</button>
             </div>
         `;
-        
 
         const copyBtn = bodyDiv.querySelector(".copy-summary-btn");
         copyBtn.addEventListener("click", () => {
@@ -2604,11 +3063,10 @@ function renderDiscussionsList() {
         discussionsList.appendChild(details);
     });
 }
-
 renderDiscussionsList();
 
 /* =====================================================================
-   5. FAVORITES & VIDEO PLAYLISTS LOGIC
+5. FAVORITES & VIDEO PLAYLISTS LOGIC
    ===================================================================== */
 const FAV_STORAGE_KEY = "sujo_rajan_saved_videos_v1";
 let savedVideoIds = new Set();
@@ -2618,7 +3076,6 @@ try {
         savedVideoIds = new Set(JSON.parse(rawSaved));
     }
 } catch (e) {}
-
 let showOnlyFavorites = false;
 
 function persistFavorites() {
@@ -2627,12 +3084,10 @@ function persistFavorites() {
     } catch (e) {}
     updateFavBadge();
 }
-
 function updateFavBadge() {
     const badge = document.getElementById("favCountBadge");
     if (badge) badge.textContent = savedVideoIds.size;
 }
-
 function stopVideosIn(container) {
     container.querySelectorAll(".video-player.show").forEach(p => {
         p.classList.remove("show");
@@ -2644,11 +3099,13 @@ function stopVideosIn(container) {
 }
 
 const library = document.getElementById("library");
+const defaultPlaylistOrder = playlists.map(p => p.name);
 
-playlists.forEach((playlist, index) => {
+function renderVideoLibrary() {
+    library.innerHTML = "";
+    playlists.forEach((playlist, index) => {
     const details = document.createElement("details");
     details.className = "playlist";
-
     details.addEventListener("toggle", () => {
         const isSearching = document.getElementById("searchInput").value.trim().length > 0 || showOnlyFavorites;
         if (details.open) {
@@ -2666,55 +3123,42 @@ playlists.forEach((playlist, index) => {
     });
 
     const summary = document.createElement("summary");
-
     const name = document.createElement("span");
     name.className = "playlist-name";
     name.innerHTML = `<span style="color: #d8b66f; margin-right: 6px; font-weight: 700;">${index + 1}.</span> ${playlist.name}`;
-
     const right = document.createElement("span");
     right.className = "playlist-right";
-
     const count = document.createElement("span");
     count.className = "video-count";
     count.dataset.total = playlist.videos.length;
     count.textContent = playlist.videos.length + " Videos";
-
     const toggle = document.createElement("span");
     toggle.className = "playlist-toggle";
-
     right.appendChild(count);
     right.appendChild(toggle);
-
     summary.appendChild(name);
     summary.appendChild(right);
-
     details.appendChild(summary);
 
     const videoList = document.createElement("div");
     videoList.className = "video-list";
-
     playlist.videos.forEach((video, vIndex) => {
         const videoTitle = video[0];
         const videoId = video[1];
-
         const item = document.createElement("div");
         item.className = "video-item";
         item.dataset.videoId = videoId;
 
         const row = document.createElement("div");
         row.className = "video-row";
-
         const button = document.createElement("button");
         button.className = "video-title";
         button.type = "button";
-
         const play = document.createElement("span");
         play.className = "play";
         play.textContent = "▶";
-
         const title = document.createElement("span");
         title.innerHTML = `<span style="color: #aebdd1; margin-right: 6px; font-size: 13px; font-weight: 600;">${vIndex + 1}.</span> ${videoTitle}`;
-
         button.appendChild(play);
         button.appendChild(title);
 
@@ -2730,7 +3174,6 @@ playlists.forEach((playlist, index) => {
             favBtn.textContent = "☆";
             favBtn.title = "Save ചെയ്യുക";
         }
-
         favBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             const nowSaved = !savedVideoIds.has(videoId);
@@ -2749,37 +3192,29 @@ playlists.forEach((playlist, index) => {
                 filterVideos();
             }
         });
-
         row.appendChild(button);
         row.appendChild(favBtn);
 
         const player = document.createElement("div");
         player.className = "video-player";
-
         button.addEventListener("click", () => {
             const isAlreadyOpen = player.classList.contains("show");
             stopVideosIn(document);
-
             if (!isAlreadyOpen) {
                 button.classList.add("active");
                 player.classList.add("show");
-
                 const youtubeUrl = "https://www.youtube.com/watch?v=" + encodeURIComponent(videoId);
-
                 const frame = document.createElement("div");
                 frame.className = "video-frame";
-
                 const iframe = document.createElement("iframe");
                 iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(videoId);
                 iframe.title = videoTitle;
                 iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
                 iframe.allowFullscreen = true;
-
                 frame.appendChild(iframe);
 
                 const actions = document.createElement("div");
                 actions.className = "player-actions";
-
                 const waShare = document.createElement("a");
                 waShare.className = "whatsapp-share-btn";
                 const shareMessage = `✨ *${videoTitle}*\n\n${youtubeUrl}`;
@@ -2797,23 +3232,20 @@ playlists.forEach((playlist, index) => {
 
                 actions.appendChild(waShare);
                 actions.appendChild(link);
-
                 player.appendChild(frame);
                 player.appendChild(actions);
             }
         });
-
         item.appendChild(row);
         item.appendChild(player);
-
         videoList.appendChild(item);
     });
-
     details.appendChild(videoList);
     library.appendChild(details);
-});
-
-updateFavBadge();
+    });
+    updateFavBadge();
+}
+renderVideoLibrary();
 
 /* Instant Search + Quick Topic Tags + Favorites Filter Logic */
 const searchStatus = document.getElementById("searchStatus");
@@ -2832,7 +3264,6 @@ function filterVideos() {
     const query = searchInput.value.trim().toLowerCase();
     searchClear.classList.toggle("visible", query.length > 0 || showOnlyFavorites);
     syncChipStates();
-
     const allPlaylists = library.querySelectorAll(".playlist");
     let totalMatchedVideos = 0;
 
@@ -2856,13 +3287,11 @@ function filterVideos() {
         const isPlaylistNameMatch = query.length > 0 && playlistName.includes(query);
         const items = pl.querySelectorAll(".video-item");
         let matchedInPlaylist = 0;
-
         items.forEach((item) => {
             const titleText = item.querySelector(".video-title span:last-child").textContent.toLowerCase();
             const vidId = item.dataset.videoId;
             const matchesText = !query || isPlaylistNameMatch || titleText.includes(query);
             const matchesFav = !showOnlyFavorites || savedVideoIds.has(vidId);
-
             if (matchesText && matchesFav) {
                 item.style.display = "";
                 matchedInPlaylist++;
@@ -2872,7 +3301,6 @@ function filterVideos() {
                 stopVideosIn(item);
             }
         });
-
         const countEl = pl.querySelector(".video-count");
         if (matchedInPlaylist > 0) {
             pl.style.display = "";
@@ -2898,15 +3326,12 @@ function filterVideos() {
 }
 
 searchInput.addEventListener("input", filterVideos);
-
 searchClear.addEventListener("click", () => {
     searchInput.value = "";
     showOnlyFavorites = false;
     filterVideos();
     searchInput.focus();
 });
-
-// Quick Topic Chips Click
 topicChips.forEach(chip => {
     chip.addEventListener("click", () => {
         showOnlyFavorites = false;
@@ -2919,8 +3344,6 @@ topicChips.forEach(chip => {
         filterVideos();
     });
 });
-
-// Saved Favorites Chip Click
 favFilterBtn.addEventListener("click", () => {
     showOnlyFavorites = !showOnlyFavorites;
     if (showOnlyFavorites) {
@@ -2933,7 +3356,6 @@ favFilterBtn.addEventListener("click", () => {
 const backToTopBtn = document.getElementById("backToTop");
 const progressRingFill = document.getElementById("progressRingFill");
 const ringCircumference = 2 * Math.PI * 22;
-
 backToTopBtn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
 });
@@ -2967,33 +3389,27 @@ function updateMorph() {
     const ease = progress * (2 - progress);
     const headerW = header.clientWidth;
 
-    // 1. Header Height & Border Radius
     const startH = isMobile ? 205 : 235;
     const endH = isMobile ? 62 : 70;
     const currentH = lerp(startH, endH, ease);
     header.style.height = currentH + "px";
     header.style.borderRadius = lerp(isMobile ? 12 : 16, 12, ease) + "px";
 
-    // 2. Logo Size & Position
     const startLogo = isMobile ? 75 : 92;
     const endLogo = isMobile ? 40 : 46;
     const curLogo = lerp(startLogo, endLogo, ease);
-
     const startLogoX = (headerW - startLogo) / 2;
     const endLogoX = isMobile ? 12 : 18;
     const curLogoX = lerp(startLogoX, endLogoX, ease);
-
     const startLogoY = isMobile ? 18 : 24;
     const endLogoY = (endH - endLogo) / 2;
     const curLogoY = lerp(startLogoY, endLogoY, ease);
-
     logo.style.width = curLogo + "px";
     logo.style.height = curLogo + "px";
     logo.style.left = curLogoX + "px";
     logo.style.top = curLogoY + "px";
 
-    // 3. Text Font Sizes
-    const isDiscussion = currentMode === "discussions";
+    const isDiscussion = currentMode === "discussions" || currentMode === "qa";
     const startTitleSize = isMobile ? (isDiscussion ? 22 : 23) : (isDiscussion ? 28 : 29);
     const endTitleSize = isMobile ? 15 : 18;
     titleEl.style.fontSize = lerp(startTitleSize, endTitleSize, ease) + "px";
@@ -3003,7 +3419,6 @@ function updateMorph() {
     subEl.style.fontSize = lerp(startSubSize, endSubSize, ease) + "px";
     subEl.style.marginTop = lerp(isMobile ? 5 : 8, 2, ease) + "px";
 
-    // 4. Text Alignment & Position
     if (ease > 0.5) {
         textBox.style.alignItems = "flex-start";
         textBox.style.textAlign = "left";
@@ -3016,19 +3431,15 @@ function updateMorph() {
 
     const textW = textBox.offsetWidth;
     const textH = textBox.offsetHeight;
-
     const startTextX = (headerW - textW) / 2;
     const endTextX = endLogoX + endLogo + (isMobile ? 10 : 14);
     const curTextX = lerp(startTextX, endTextX, ease);
-
     const startTextY = startLogoY + startLogo + (isMobile ? 10 : 12);
     const endTextY = (endH - textH) / 2;
     const curTextY = lerp(startTextY, endTextY, ease);
-
     textBox.style.left = curTextX + "px";
     textBox.style.top = curTextY + "px";
 
-    // 5. Divider Line Fade Out
     lineEl.style.opacity = Math.max(0, 1 - ease * 2.5);
 }
 
@@ -3042,12 +3453,134 @@ function onScrollOrResize() {
         isTicking = true;
     }
 }
-
 window.addEventListener("scroll", onScrollOrResize, { passive: true });
 window.addEventListener("resize", onScrollOrResize, { passive: true });
-
 updateMorph();
-</script>
 
+/* =====================================================================
+6. SLIDE-OUT MENU DRAWER LOGIC
+   ===================================================================== */
+const videoTabMenuBtn = document.getElementById("videoTabMenuBtn");
+const transWindow = document.getElementById("transWindow");
+const transWindowBackdrop = document.getElementById("transWindowBackdrop");
+const closeTransWindowBtn = document.getElementById("closeTransWindowBtn");
+
+function openTransWindow() {
+    transWindow?.classList.add("open");
+    transWindowBackdrop?.classList.add("open");
+}
+function closeTransWindow() {
+    transWindow?.classList.remove("open");
+    transWindowBackdrop?.classList.remove("open");
+}
+
+videoTabMenuBtn?.addEventListener("click", openTransWindow);
+closeTransWindowBtn?.addEventListener("click", closeTransWindow);
+transWindowBackdrop?.addEventListener("click", closeTransWindow);
+
+document.getElementById("winBtnVideoLibrary")?.addEventListener("click", () => {
+    closeTransWindow();
+    switchMode("videos");
+});
+document.getElementById("winBtnSamgraham")?.addEventListener("click", () => {
+    closeTransWindow();
+    switchMode("discussions");
+});
+document.getElementById("winBtnQuestionAnswers")?.addEventListener("click", () => {
+    closeTransWindow();
+    switchMode("qa");
+});
+
+/* =====================================================================
+7. AUTO-LOAD FROM GOOGLE SHEETS (VIDEOS & Q&A)
+   ===================================================================== */
+async function loadVideosFromSheet() {
+    if (!VIDEOS_CSV_URL || !VIDEOS_CSV_URL.trim()) return;
+    try {
+        const url = VIDEOS_CSV_URL.trim() + (VIDEOS_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const text = await res.text();
+        const rows = parseCSV(text);
+        if (rows.length < 2) return;
+
+        const mapByPlaylist = new Map();
+        defaultPlaylistOrder.forEach(name => mapByPlaylist.set(name, []));
+
+        // Skip header row (index 0)
+        for (let i = 1; i < rows.length; i++) {
+            const cols = rows[i];
+            if (!cols || cols.length < 3) continue;
+            const plCell = (cols[0] || "").trim();
+            const title = (cols[1] || "").trim();
+            const link = (cols[2] || "").trim();
+            const vidId = extractYouTubeId(link);
+            if (!plCell || !vidId) continue;
+
+            const cleanTitle = title || "YouTube Video";
+            const plNames = plCell.split(",").map(s => s.trim()).filter(Boolean);
+            plNames.forEach(plName => {
+                if (!mapByPlaylist.has(plName)) {
+                    mapByPlaylist.set(plName, []);
+                }
+                const list = mapByPlaylist.get(plName);
+                if (!list.some(v => v[1] === vidId)) {
+                    list.push([cleanTitle, vidId]);
+                }
+            });
+        }
+
+        const updatedPlaylists = [];
+        mapByPlaylist.forEach((vids, name) => {
+            if (vids.length > 0) {
+                updatedPlaylists.push({ name, videos: vids });
+            }
+        });
+
+        if (updatedPlaylists.length > 0) {
+            playlists = updatedPlaylists;
+            renderVideoLibrary();
+            if (currentMode === "videos") filterVideos();
+        }
+    } catch (err) {
+        console.warn("Google Sheet Videos load failed, using built-in list:", err);
+    }
+}
+
+async function loadQaFromSheet() {
+    if (!QA_CSV_URL || !QA_CSV_URL.trim()) return;
+    try {
+        const url = QA_CSV_URL.trim() + (QA_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const text = await res.text();
+        const rows = parseCSV(text);
+        if (rows.length < 2) return;
+
+        const updatedQa = [];
+        for (let i = 1; i < rows.length; i++) {
+            const cols = rows[i];
+            if (!cols || cols.length < 3) continue;
+            const category = (cols[0] || "ആത്മീയത").trim();
+            const question = (cols[1] || "").trim();
+            const answer = (cols[2] || "").trim();
+            if (question && answer) {
+                updatedQa.push({ category, question, answer });
+            }
+        }
+
+        if (updatedQa.length > 0) {
+            qaList = updatedQa;
+            if (currentMode === "qa") renderQaList();
+        }
+    } catch (err) {
+        console.warn("Google Sheet Q&A load failed, using built-in list:", err);
+    }
+}
+
+loadVideosFromSheet();
+loadQaFromSheet();
+
+</script>
 </body>
 </html>
