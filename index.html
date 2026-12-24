@@ -1192,16 +1192,6 @@ body{padding:7px}
     gap: 5px;
     min-width: 0;
 }
-.qa-cat-badge {
-    align-self: flex-start;
-    padding: 2px 9px;
-    border-radius: 50px;
-    background: rgba(29, 78, 216, 0.22);
-    border: 1px solid rgba(96, 165, 250, 0.4);
-    color: #93c5fd;
-    font-size: 11px;
-    font-weight: 600;
-}
 .qa-answer-body {
     padding: 15px 18px 16px;
     border-top: 1px solid rgba(143, 168, 201, 0.18);
@@ -1322,12 +1312,6 @@ body{padding:7px}
                 <span class="search-icon">🔍</span>
                 <input type="text" id="qaSearchInput" class="qa-search-input" placeholder="ചോദ്യങ്ങൾ തിരയുക (ഉദാ: പ്രാർത്ഥന, വചനം, മതം, ജോലി)..." aria-label="ചോദ്യങ്ങൾ തിരയുക">
                 <button type="button" id="qaSearchClear" class="search-clear" title="തിരയൽ മായ്ക്കുക">&times;</button>
-            </div>
-            <div class="qa-cats-bar" id="qaCatsBar">
-                <button type="button" class="topic-chip active" data-qacat="ALL">എല്ലാം</button>
-                <button type="button" class="topic-chip" data-qacat="ആത്മീയത">ആത്മീയത</button>
-                <button type="button" class="topic-chip" data-qacat="മതഗ്രന്ഥങ്ങൾ">മതഗ്രന്ഥങ്ങൾ</button>
-                <button type="button" class="topic-chip" data-qacat="ജീവിതം & തൊഴിൽ">ജീവിതം &amp; തൊഴിൽ</button>
             </div>
         </div>
         <div id="qaStatus" class="search-status"></div>
@@ -2194,47 +2178,38 @@ let dailyDiscussions = [...builtInDiscussions];
    ===================================================================== */
 let qaList = [
     {
-        category: "മതഗ്രന്ഥങ്ങൾ",
         question: "മതഗ്രന്ഥങ്ങളിൽ എഴുതിയിരിക്കുന്ന കാര്യങ്ങളിൽ എന്തുകൊണ്ടാണ് ആശയക്കുഴപ്പങ്ങൾ ഉണ്ടായത്?",
         answer: "ഗ്രന്ഥങ്ങളിൽ ഉള്ളതുപോലെ ജനങ്ങൾക്ക് പറഞ്ഞു കൊടുക്കാൻ ആളുകൾ ഇല്ലാത്തതിനാൽ, ഉള്ളവർ തന്നെ അതിനെ വളച്ചൊടിച്ച് വേറെ രീതിയിൽ ആക്കി ജനങ്ങളെ വഴിതെറ്റിച്ചതാണ് കാരണം. ഉള്ളതുപോലെ പറഞ്ഞാൽ ജനങ്ങൾ വഴിതെറ്റി പോയാലോ, പള്ളിയിൽ വന്നില്ലെങ്കിലോ, വരുമാനം നിന്നു പോയാലോ എന്ന ചിന്തയാണ് ഇതിന് പിന്നിൽ പ്രവർത്തിച്ചത്."
     },
     {
-        category: "മതഗ്രന്ഥങ്ങൾ",
         question: "മറ്റൊരു മതത്തിൽ പെട്ട ഒരാളോട് ആദ്യം തന്നെ മറ്റു മതങ്ങളെക്കുറിച്ച് സംസാരിക്കാമോ?",
         answer: "പാടില്ല. ഏത് മതക്കാരനായാലും അവന്റെ മതത്തിലൂടെ തന്നെ കാര്യങ്ങൾ പരിചയപ്പെടുത്തി കൊടുക്കണം. അവൻ ആ മതത്തിലൂടെ കാര്യങ്ങൾ മനസ്സിലാക്കി, എല്ലാ മതത്തിലതും ഒറ്റ ദൈവമല്ലേ എന്ന ചിന്ത വരുമ്പോൾ മാത്രമേ അടുത്ത മതങ്ങളെക്കുറിച്ച് പറയാവൂ."
     },
     {
-        category: "മതഗ്രന്ഥങ്ങൾ",
         question: "'വചനം ഭക്ഷിക്കുക' എന്നതുകൊണ്ട് എന്താണ് അർത്ഥമാക്കുന്നത്?",
         answer: "ഗ്രന്ഥത്തിലെ വചനങ്ങൾ കാണാപ്പാഠം പഠിച്ച് മറ്റുള്ളവർക്ക് മുന്നിൽ ഉദ്ധരിച്ച് പറയുകയോ അറിവ് കാണിക്കുകയോ അല്ല; വചനം നമ്മുടെ രക്തത്തോട് രക്തമായി മാറി, ദൈവവുമായി അനുസരിച്ച് മാറാനുള്ള ശ്രമമാണ് 'വചനം ഭക്ഷിക്കുക' എന്നതുകൊണ്ട് ഉദ്ദേശിക്കുന്നത്."
     },
     {
-        category: "ആത്മീയത",
         question: "സന്ദേശം കൊടുക്കുമ്പോൾ ഒരാൾ അത് തള്ളിക്കളഞ്ഞാൽ നമ്മൾ എന്തു ചെയ്യണം?",
         answer: "അവർ അംഗീകരിച്ചില്ലെങ്കിൽ പിന്നെ നമ്മൾ ഒന്നും ചെയ്യേണ്ട; അവരുടെ കാര്യം ദൈവവും ദൂതന്മാരും നോക്കിക്കൊള്ളും. ഇനി എന്ത് ചെയ്യണം, വേറെ രീതിയിൽ പറയണോ എന്നൊന്നും ചിന്തിക്കാതെ, അതോടെ വിട്ടിട്ട് നമ്മുടെ വഴിക്ക് പോകണം."
     },
     {
-        category: "ആത്മീയത",
         question: "സംഭാഷണത്തിനിടയിൽ ഒരാൾ നമ്മളെ കളിയാക്കുകയും പുച്ഛിക്കുകയും ചെയ്താൽ എങ്ങനെ പ്രതികരിക്കണം?",
         answer: "അപ്പോൾ അവരെ പഠിപ്പിക്കാനോ തർക്കിക്കാനോ പോകരുത്. 'ക്ഷമിക്കണം, നിങ്ങൾ രക്ഷപ്പെടട്ടെ എന്ന് കരുതി പറഞ്ഞതാണ്; നിങ്ങളുടെ വിശ്വാസത്തിൽ തന്നെ തുടർന്നു പോയിക്കോളൂ, അതാണ് നിങ്ങൾക്ക് നല്ലത്, നിങ്ങൾ പറഞ്ഞതാണ് ശരി' എന്ന് പറഞ്ഞ് സമാധാനത്തോടെ അവരെ അവരുടെ വഴിക്ക് വിട്ടേക്കണം."
     },
     {
-        category: "ആത്മീയത",
         question: "ഞാൻ ധാരാളം പ്രാർത്ഥിക്കുകയും ആത്മീയ പുസ്തകങ്ങൾ വായിക്കുകയും ചെയ്യുന്ന ആളാണ്. എന്നിട്ടും എനിക്ക് മനസ്സമാധാനമോ ആത്മീയ വളർച്ചയോ തോന്നാത്തത് എന്തുകൊണ്ടാണ്?",
         answer: "നമ്മുടെ ദൈനംദിന ജീവിതത്തിലെ അടിസ്ഥാന ഉത്തരവാദിത്തങ്ങൾ (കുടുംബത്തോടുള്ള കടമ, തൊഴിലിലെ സത്യസന്ധത, മറ്റുള്ളവരോടുള്ള നീതി) കൃത്യമായി പാലിക്കാതെ എത്ര പ്രാർത്ഥിക്കുകയോ വായിക്കുകയോ ചെയ്തിട്ടും കാര്യമില്ല. വായിച്ച അറിവുകൾ ജീവിതത്തിൽ പ്രാവർത്തികമാക്കാതെ തലച്ചോറിൽ മാത്രം ശേഖരിക്കുന്നത് മനസ്സിന് ഭാരമുണ്ടാക്കും. ചെറിയ കാര്യങ്ങളിൽ സത്യസന്ധത പാലിച്ചു തുടങ്ങുമ്പോൾ തന്നെ മാറ്റം അനുഭവപ്പെടും."
     },
     {
-        category: "ജീവിതം & തൊഴിൽ",
         question: "ആത്മീയതയിൽ വളരണമെങ്കിൽ വീട്ടുകാരെയും സ്വത്തുക്കളെയും ഉപേക്ഷിച്ച് ദരിദ്രനായി ജീവിക്കണോ?",
         answer: "ഒരിക്കലും വേണ്ട. 'ആത്മാവിൽ ദരിദ്രർ' എന്നാൽ സ്വത്തുക്കൾ ഉപേക്ഷിക്കുക എന്നല്ല, മറിച്ച് 'ഉള്ളതൊന്നും എന്റേതല്ല, എല്ലാം ദൈവം തന്നതാണ്, ഞാൻ വെറുമൊരു സൂക്ഷിപ്പുകാരൻ മാത്രമാണ്' എന്ന മനോഭാവത്തോടെ ജീവിക്കുക എന്നതാണ്. സമ്പത്തുണ്ടായിരിക്കെ തന്നെ അഹങ്കാരമില്ലാതെ എളിമയോടെ ജീവിക്കുന്നവർക്ക് കുടുംബത്തോടൊപ്പം നിന്ന് തന്നെ ആത്മീയ ഉന്നതിയിൽ എത്താം."
     },
     {
-        category: "ജീവിതം & തൊഴിൽ",
         question: "മറ്റൊരാളുടെ കീഴിൽ ജോലി ചെയ്യുന്നവർക്ക് ആത്മീയമായി വളരാൻ കഴിയില്ലേ?",
         answer: "ജോലി ചെയ്യുന്നതിലല്ല പ്രശ്നം, ആ ജോലിയിൽ കള്ളത്തരങ്ങളും അനീതിയും ചെയ്യേണ്ടി വരുന്നതിലാണ്. മേലധികാരി പറയുന്ന കള്ളത്തരങ്ങൾക്ക് കൂട്ടുനിൽക്കേണ്ടി വരുമ്പോൾ നമ്മുടെ ആത്മാവ് മലിനമാകും. സത്യസന്ധമായി ജോലി ചെയ്യാൻ സാധിക്കുന്ന സാഹചര്യമാണെങ്കിൽ കുഴപ്പമില്ല; എന്നാൽ തെറ്റ് ചെയ്യാൻ നിർബന്ധിതമാകുന്ന സാഹചര്യമാണെങ്കിൽ, ആത്മീയ വളർച്ച ആഗ്രഹിക്കുന്നവർക്ക് അവിടെ തുടരാൻ സാധിക്കില്ല."
     },
     {
-        category: "ആത്മീയത",
         question: "കഠിനമായ നിയമങ്ങൾ പാലിക്കാൻ കഴിയാത്ത ഒരു സാധാരണക്കാരന് എങ്ങനെയാണ് സ്വർഗ്ഗരാജ്യത്തിന് യോഗ്യനാകാൻ കഴിയുക?",
         answer: "പിതാവായ ദൈവത്തെ പൂർണ്ണ ഹൃദയത്തോടെ സ്നേഹിക്കുക എന്നതാണ് ഏറ്റവും ലളിതമായ വഴി. ദൈവത്തെ ആത്മാർത്ഥമായി സ്നേഹിക്കുകയും തെറ്റ് ചെയ്യാൻ ഭയപ്പെടുകയും ചെയ്യുന്ന ഒരാളിൽ എല്ലാ നിയമങ്ങളും സ്വാഭാവികമായി പൂർത്തീകരിക്കപ്പെടും. അവർക്ക് ഭൂമിയിൽ തന്നെ സ്വർഗ്ഗതുല്യമായ സമാധാനം ലഭിക്കും."
     }
@@ -3150,14 +3125,12 @@ tabQaBtn?.addEventListener("click", () => switchMode("qa"));
 tabTipsBtn?.addEventListener("click", () => switchMode("tips"));
 
 /* =====================================================================
-3B. QUESTION ANSWERS RENDER & FILTER LOGIC
+3B. QUESTION ANSWERS RENDER & SEARCH LOGIC
    ===================================================================== */
 const qaListContainer = document.getElementById("qaListContainer");
 const qaSearchInput = document.getElementById("qaSearchInput");
 const qaSearchClear = document.getElementById("qaSearchClear");
 const qaStatus = document.getElementById("qaStatus");
-const qaCatChips = document.querySelectorAll("#qaCatsBar .topic-chip");
-let activeQaCat = "ALL";
 
 function renderQaList() {
     if (!qaListContainer) return;
@@ -3165,13 +3138,11 @@ function renderQaList() {
     qaSearchClear?.classList.toggle("visible", query.length > 0);
 
     const filtered = qaList.filter(item => {
-        const matchCat = activeQaCat === "ALL" || item.category === activeQaCat;
-        const matchText = !query || item.question.toLowerCase().includes(query) || item.answer.toLowerCase().includes(query);
-        return matchCat && matchText;
+        return !query || item.question.toLowerCase().includes(query) || item.answer.toLowerCase().includes(query);
     });
 
     qaListContainer.innerHTML = "";
-    if (query || activeQaCat !== "ALL") {
+    if (query) {
         qaStatus.style.display = "block";
         qaStatus.textContent = filtered.length > 0
             ? `${filtered.length} ചോദ്യോത്തരങ്ങൾ കണ്ടെത്തി`
@@ -3205,7 +3176,6 @@ function renderQaList() {
                     <span class="qa-q-num">Q${idx + 1}</span>
                     <span class="qa-q-text-wrap">
                         <span>${item.question}</span>
-                        <span class="qa-cat-badge">${item.category}</span>
                     </span>
                 </span>
                 <span class="playlist-toggle"></span>
@@ -3244,14 +3214,6 @@ qaSearchClear?.addEventListener("click", () => {
     renderQaList();
     qaSearchInput.focus();
 });
-qaCatChips.forEach(chip => {
-    chip.addEventListener("click", () => {
-        activeQaCat = chip.dataset.qacat;
-        qaCatChips.forEach(c => c.classList.toggle("active", c === chip));
-        renderQaList();
-    });
-});
-
 
 /* =====================================================================
 3C. SPIRITUAL TIPS RENDER & FILTER LOGIC
@@ -3987,15 +3949,26 @@ async function loadQaFromSheet() {
         const rows = parseCSV(text);
         if (rows.length < 2) return;
 
+        const header0 = ((rows[0] && rows[0][0]) || "").trim().toLowerCase();
+        const header1 = ((rows[0] && rows[0][1]) || "").trim().toLowerCase();
+        const hasCategoryCol = header0 === "category" || header0 === "വിഭാഗം" || header1 === "question" || header1 === "ചോദ്യം";
+
         const updatedQa = [];
         for (let i = 1; i < rows.length; i++) {
             const cols = rows[i];
-            if (!cols || cols.length < 3) continue;
-            const category = (cols[0] || "ആത്മീയത").trim();
-            const question = (cols[1] || "").trim();
-            const answer = (cols[2] || "").trim();
+            let question = "";
+            let answer = "";
+            if (hasCategoryCol) {
+                if (!cols || cols.length < 3) continue;
+                question = (cols[1] || "").trim();
+                answer = (cols[2] || "").trim();
+            } else {
+                if (!cols || cols.length < 2) continue;
+                question = (cols[0] || "").trim();
+                answer = (cols[1] || "").trim();
+            }
             if (question && answer) {
-                updatedQa.push({ category, question, answer });
+                updatedQa.push({ question, answer });
             }
         }
 
